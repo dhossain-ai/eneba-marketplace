@@ -35,3 +35,7 @@ Never release or alter keys in paid orders through admin. Inventory import accep
 
 ## Implemented foundation (2026-12-17)
 The sole migration workflow is supabase/migrations with idempotent supabase/seed.sql. Public client grants are revoked and RLS enabled on marketplace tables. Runtime Go access currently requires a trusted direct/pooler PostgreSQL role; establish a dedicated least-privilege role before public release. Wishlist is optional and has no table in the foundation migration.
+
+## Catalog search (2026-12-17)
+Migration `20261217000200_catalog_search.sql` enables PostgreSQL `pg_trgm` and indexes product titles. Catalog search uses case-insensitive substring and trigram word similarity. Active products without a purchasable offer remain visible with null price unless a price range is specified. The additive seed includes fictional gift cards and an unavailable offer; its key inserts are scoped to named demo products and sellers.
+Migration `20261217000300_catalog_demo_artwork.sql` updates only the five named fictional seed products when their previous demo artwork is unchanged. The linked development database has this migration; no reset was performed.

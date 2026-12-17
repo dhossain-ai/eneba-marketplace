@@ -36,3 +36,6 @@ Coverage and documented redactions:
 ```
 
 If using a native Markdown export, retain its format; the index is enough metadata. The coding agent may help archive captured files and update the index, but owner verifies completeness. The current bundle includes this guide only, not a transcript. Do not submit a generated summary as the requested full AI conversation history.
+
+## Phase 3 session capture (2026-12-17)
+The local Codex rollout `01a28577-296d-7131-a680-57155e4dd7e8` was located by matching the Phase 3 prompt. A private raw JSONL snapshot and a verbatim user/assistant message extract were saved under `C:\Users\mdsha\Documents\KeyDistrict-AI-History\2026-12-17-phase3-raw.jsonl` and `2026-12-17-phase3-messages.md`. The raw snapshot contains tool events; the Markdown contains actual user and assistant text, not a summary. The session was still active at capture, so the final messages are missing: recopy/export after it closes, compare first and last messages, and review for secrets before submission. The Codex CLI help exposed resume and local rollout inspection but no dedicated transcript export command. Earlier planning and review sessions remain uncaptured.

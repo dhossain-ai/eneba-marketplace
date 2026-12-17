@@ -17,3 +17,12 @@ Prioritize business integrity and required user journeys. Use Go unit/integratio
 For concurrency assert DB invariants, not only HTTP responses. Automated tests should assert state before/after failed transactions and key allocation counts; run race checks when practical. Frontend lint/typecheck/build, Go format/vet/test, migrations/seed repeatability. Track actual tool versions and commands in README. Run targeted tests per task and full release suite at gates. Redact sensitive values from test logs.
 
 Evidence format: date, task/commit, environment, exact command or manual steps, actual result and counts where known, artifact/screenshot path, unresolved failures, not-run checks and reason. No invented passing results. Reviewer may request reproduction or independent audit before approval. Final report maps R01–R09 from REQUIREMENTS to evidence.
+
+## Phase 3 browser checks still required
+The supported computer-use runtime was unavailable in the 2026-12-17 session, and an automated Chrome process launch was rejected by the execution policy. The saved mobile screenshot is cropped and is not viewport evidence. With the API and frontend running, use a browser's device toolbar at 320px and 390px CSS width:
+
+1. Open `/products`, inspect that the page has no horizontal overflow, toggle Filters with mouse and keyboard, and select Steam and Europe. Confirm cards, controls and focus are usable.
+2. Add a search, a price bound and a sort; reload, then use Back and Forward. Confirm URL, search text, controls and results agree each time. Use Next/Previous with enough results, and check pagination state the same way.
+3. From the homepage follow All games, Steam, Gift cards, Deals and both Explore all links; confirm each destination's URL and results. Submit the global search and check its results.
+4. Search for a nonsense term and verify the no-results guidance. With a local test proxy or browser network interception, return an empty product list and then a failed products response; verify the distinct empty and error messages. Restore normal network behavior afterwards. Also test a failed facets response.
+5. Repeat at desktop width, record CSS viewport sizes and screenshots, and check keyboard focus and clear filters. A screenshot captured from a wider viewport does not satisfy the mobile check.
