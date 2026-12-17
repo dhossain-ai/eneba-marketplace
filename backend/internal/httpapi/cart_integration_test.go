@@ -143,6 +143,12 @@ func TestCartIntegration(t *testing.T) {
 	if w := call("POST", "/api/v1/checkout/quote", fmt.Sprintf(`{"accepted_prices":[{"offer_id":"%s","price_cents":1299}]}`, offer), a); w.Code != 200 || !bytes.Contains(w.Body.Bytes(), []byte(`"ready":false`)) {
 		t.Fatalf("stale acceptance: %d %s", w.Code, w.Body.String())
 	}
+	if _, err := db.Exec(ctx, `update public.sellers set active=false where id='30000000-0000-0000-0000-000000000004'`); err != nil {
+		t.Fatal(err)
+	}
+	if w := call("POST", "/api/v1/checkout/quote", fmt.Sprintf(`{"accepted_prices":[{"offer_id":"%s","price_cents":1399}]}`, offer), a); w.Code != 200 || !bytes.Contains(w.Body.Bytes(), []byte(`"stock_unavailable":true`)) {
+		t.Fatalf("inactive seller: %d %s", w.Code, w.Body.String())
+	}
 	var allocated int
 	err = db.QueryRow(ctx, `select count(*) from public.digital_keys where allocated_order_item_id is not null`).Scan(&allocated)
 	if err != nil || allocated != 0 {
