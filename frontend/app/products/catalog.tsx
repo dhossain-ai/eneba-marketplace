@@ -4,7 +4,7 @@ import Link from "next/link";
 import {CartLink} from "../cart-store";
 import {useSearchParams,useRouter} from "next/navigation";
 import {ProductCard,type Product} from "../components";
-const api=process.env.NEXT_PUBLIC_API_BASE_URL??"http://localhost:8080";
+const api=process.env.NEXT_PUBLIC_API_BASE_URL!;
 type Facet={slug:string;label:string};
 export default function Catalog(){const params=useSearchParams(),router=useRouter();const query=params.toString();const [products,setProducts]=useState<Product[]>([]),[total,setTotal]=useState(0),[loading,setLoading]=useState(true),[error,setError]=useState(false),[facets,setFacets]=useState<{platforms:Facet[];regions:Facet[]}>({platforms:[],regions:[]}),[facetError,setFacetError]=useState(false);
 useEffect(()=>{const c=new AbortController();setLoading(true);setError(false);fetch(`${api}/api/v1/products?${query}`,{signal:c.signal}).then(async r=>{if(!r.ok)throw Error();return r.json()}).then(j=>{setProducts(j.data);setTotal(j.meta.total);setLoading(false)}).catch(()=>{if(!c.signal.aborted){setError(true);setLoading(false)}});return()=>c.abort()},[query]);

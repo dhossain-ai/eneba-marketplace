@@ -5,7 +5,7 @@ import Link from "next/link";
 import {usePathname,useRouter} from "next/navigation";
 import {addItem,cartCount,parseCart,type Item} from "./cart-logic";
 export type {Item} from "./cart-logic";
-export const api=process.env.NEXT_PUBLIC_API_BASE_URL??"http://localhost:8080";
+export const api=process.env.NEXT_PUBLIC_API_BASE_URL!;
 const url=process.env.NEXT_PUBLIC_SUPABASE_URL,key=process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY;
 export const supabase=url&&key?createClient(url,key):null;
 const guestKey="keydistrict-cart-v1", pendingKey="keydistrict-cart-merge-v1", ownerKey="keydistrict-cart-unresolved-owner-v1";

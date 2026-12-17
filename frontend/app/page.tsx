@@ -4,7 +4,7 @@ import {useEffect,useState} from "react";
 import Link from "next/link";
 import {CartLink} from "./cart-store";
 import {BannerCard,ProductCard,type Banner,type Product} from "./components";
-const api=process.env.NEXT_PUBLIC_API_BASE_URL??"http://localhost:8080";
+const api=process.env.NEXT_PUBLIC_API_BASE_URL!;
 
 type State<T>={loading:boolean;data:T[];error:boolean};
 function useSection<T>(path:string){const [state,setState]=useState<State<T>>({loading:true,data:[],error:false});useEffect(()=>{const controller=new AbortController();fetch(`${api}/api/v1/home/${path}`,{signal:controller.signal}).then(async r=>{if(!r.ok)throw Error();return (await r.json()).data as T[]}).then(data=>setState({loading:false,data,error:false})).catch(()=>{if(!controller.signal.aborted)setState({loading:false,data:[],error:true})});return()=>controller.abort()},[path]);return state}
