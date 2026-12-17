@@ -22,6 +22,8 @@ func write(w http.ResponseWriter, code int, v any) {
 }
 func (a API) Handler() http.Handler {
 	mux := http.NewServeMux()
+	mux.HandleFunc("GET /api/v1/orders", a.orders)
+	mux.HandleFunc("GET /api/v1/orders/{id}", a.order)
 	mux.HandleFunc("POST /api/v1/checkout", a.checkout)
 	mux.HandleFunc("GET /api/v1/cart", a.getCart)
 	mux.HandleFunc("POST /api/v1/cart/merge", a.mergeCart)
