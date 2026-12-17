@@ -1,21 +1,24 @@
 "use client";
-import { useEffect, useState } from "react";
-import { createClient, type SupabaseClient } from "@supabase/supabase-js";
-const api = process.env.NEXT_PUBLIC_API_BASE_URL ?? "http://localhost:8080";
-const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
-const key = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY;
-const supabase: SupabaseClient | null = url && key ? createClient(url, key) : null;
-export default function Home() {
- const [status,setStatus]=useState("Checking API…");
- const [product,setProduct]=useState("Loading demo product…");
- const [account,setAccount]=useState("Signed out");
- const [email,setEmail]=useState(""); const [password,setPassword]=useState(""); const [message,setMessage]=useState("");
- useEffect(()=>{
-  fetch(`${api}/healthz`).then(r=>{if(!r.ok)throw Error();setStatus("API available")}).catch(()=>setStatus("API unavailable"));
-  fetch(`${api}/api/v1/foundation/product`).then(r=>{if(!r.ok)throw Error();return r.json()}).then(j=>setProduct(`${j.data.title} — €${(j.data.from_price_cents/100).toFixed(2)}`)).catch(()=>setProduct("Database product unavailable"));
-  if(supabase){supabase.auth.getSession().then(({data})=>{if(data.session) void loadMe(data.session.access_token)});const {data:listener}=supabase.auth.onAuthStateChange((_event,session)=>{if(session)void loadMe(session.access_token);else setAccount("Signed out")});return()=>listener.subscription.unsubscribe()}
- },[]);
- async function loadMe(token:string){try{const r=await fetch(`${api}/api/v1/me`,{headers:{Authorization:`Bearer ${token}`}});if(!r.ok)throw Error();const j=await r.json();setAccount(`Signed in as ${j.data.role}`)}catch{setAccount("Authenticated API unavailable")}}
- async function act(mode:"signUp"|"signIn"){if(!supabase){setMessage("Configure Supabase environment first");return}const result=mode==="signUp"?await supabase.auth.signUp({email,password}):await supabase.auth.signInWithPassword({email,password});setMessage(result.error?.message??(mode==="signUp"?"Registration submitted; check email if confirmation is enabled":"Signed in"))}
- return <main className="mx-auto max-w-xl p-8"><h1 className="text-3xl font-bold">KeyDistrict</h1><p>Technical foundation</p><p role="status">{status}</p><p>{product}</p><section className="mt-8 space-y-3"><h2 className="text-xl">Account</h2><p>{account}</p><label className="block">Email<input className="block border p-2" type="email" value={email} onChange={e=>setEmail(e.target.value)}/></label><label className="block">Password<input className="block border p-2" type="password" value={password} onChange={e=>setPassword(e.target.value)}/></label><button className="mr-3 border p-2" onClick={()=>void act("signUp")}>Register</button><button className="mr-3 border p-2" onClick={()=>void act("signIn")}>Sign in</button><button className="border p-2" onClick={()=>void supabase?.auth.signOut()}>Sign out</button><p role="status">{message}</p></section></main>;
-}
+import {useEffect,useState} from "react";
+import {createClient,type SupabaseClient} from "@supabase/supabase-js";
+import Link from "next/link";
+import {BannerCard,ProductCard,type Banner,type Product} from "./components";
+const api=process.env.NEXT_PUBLIC_API_BASE_URL??"http://localhost:8080";
+const url=process.env.NEXT_PUBLIC_SUPABASE_URL,key=process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY;
+const supabase:SupabaseClient|null=url&&key?createClient(url,key):null;
+type State<T>={loading:boolean;data:T[];error:boolean};
+function useSection<T>(path:string){const [state,setState]=useState<State<T>>({loading:true,data:[],error:false});useEffect(()=>{const controller=new AbortController();fetch(`${api}/api/v1/home/${path}`,{signal:controller.signal}).then(async r=>{if(!r.ok)throw Error();return (await r.json()).data as T[]}).then(data=>setState({loading:false,data,error:false})).catch(()=>{if(!controller.signal.aborted)setState({loading:false,data:[],error:true})});return()=>controller.abort()},[path]);return state}
+function Products({state,label}:{state:State<Product>;label:string}){if(state.loading)return <div className="skeleton-grid" role="status" aria-label={`Loading ${label}`}>{Array.from({length:6},(_,i)=><div className="skeleton-card" key={i}/>)}</div>;if(state.error)return <p className="status-box" role="alert">{label} are unavailable right now. Please try again later.</p>;if(!state.data.length)return <p className="status-box">No {label.toLowerCase()} are available right now.</p>;return <div className="product-grid">{state.data.map(p=><ProductCard key={p.id} product={p}/>)}</div>}
+export default function Home(){
+const banners=useSection<Banner>("banners"),best=useSection<Product>("best-sellers"),deals=useSection<Product>("deals");
+const [account,setAccount]=useState("Signed out"),[open,setOpen]=useState(false),[email,setEmail]=useState(""),[password,setPassword]=useState(""),[message,setMessage]=useState("");
+useEffect(()=>{if(!supabase)return;supabase.auth.getSession().then(({data})=>{if(data.session)void loadMe(data.session.access_token)});const {data:listener}=supabase.auth.onAuthStateChange((_event,session)=>{if(session)void loadMe(session.access_token);else setAccount("Signed out")});return()=>listener.subscription.unsubscribe()},[]);
+async function loadMe(token:string){try{const r=await fetch(`${api}/api/v1/me`,{headers:{Authorization:`Bearer ${token}`}});if(!r.ok)throw Error();const j=await r.json();setAccount(`Signed in as ${j.data.role}`)}catch{setAccount("Authenticated API unavailable")}}
+async function act(mode:"signUp"|"signIn"){if(!supabase){setMessage("Configure Supabase environment first");return}const result=mode==="signUp"?await supabase.auth.signUp({email,password}):await supabase.auth.signInWithPassword({email,password});setMessage(result.error?.message??(mode==="signUp"?"Registration submitted; check email if confirmation is enabled":"Signed in"))}
+return <><header className="site-header"><div className="header-main shell"><Link className="brand" href="/" aria-label="KeyDistrict home"><span className="brand-mark">K<span>✦</span></span><span>KEY<span>DISTRICT</span></span></Link><form className="search" action="/products"><label className="sr-only" htmlFor="global-search">Search games</label><input id="global-search" name="q" placeholder="Search games, gift cards and more"/><button type="submit" aria-label="Search">⌕</button></form><div className="header-actions"><button onClick={()=>setOpen(!open)} aria-expanded={open} aria-controls="account-panel">♙ <span>Account</span></button><a href="/cart" aria-label="Cart, 0 items">♧ <span>Cart</span><span className="cart-count">0</span></a></div></div><nav className="nav shell" aria-label="Main navigation"><a href="/products">All games</a><a href="/products?platform=steam">Steam</a><a href="/products?kind=gift_card">Gift cards</a><a href="/products?sort=price_asc">Deals</a></nav></header>
+{open&&<section className="account-panel" id="account-panel" aria-label="Account"><h2>Account</h2><p>{account}</p><label>Email<input type="email" value={email} onChange={e=>setEmail(e.target.value)}/></label><label>Password<input type="password" value={password} onChange={e=>setPassword(e.target.value)}/></label><div className="account-buttons"><button onClick={()=>void act("signIn")}>Sign in</button><button onClick={()=>void act("signUp")}>Register</button><button onClick={()=>void supabase?.auth.signOut()}>Sign out</button></div><p role="status">{message}</p></section>}
+<main className="shell"><div className="intro"><div><span className="eyebrow">WELCOME TO YOUR NEXT ADVENTURE</span><h1>Play more. Spend less.</h1><p>Discover digital game keys from independent sellers.</p></div><span className="intro-pill">⚡ Digital delivery</span></div>
+<section aria-label="Featured promotions" className="hero-section">{banners.loading?<div className="banner-skeleton" role="status">Loading promotions…</div>:banners.error?<p className="status-box" role="alert">Promotions are unavailable right now.</p>:banners.data.length?<div className="banner-grid">{banners.data.map(b=><BannerCard key={b.id} banner={b}/>)}</div>:<p className="status-box">No promotions are available right now.</p>}</section>
+<section className="market-section"><div className="section-heading"><h2>Best sellers</h2><a href="/products">Explore all →</a></div><Products state={best} label="Best sellers"/></section>
+<section className="market-section"><div className="section-heading"><h2>Deals worth discovering</h2><a href="/products?sort=price_asc">Explore all →</a></div><Products state={deals} label="Deals"/></section></main><footer><div className="shell"><strong>KEYDISTRICT</strong><span>Fictional marketplace demo · Prices in EUR</span></div></footer></>}
+
