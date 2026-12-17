@@ -17,7 +17,7 @@ Source: Eneba Intern Assignment 2027 (provided PDF). Complete within seven days 
 
 ## Approved extensions, after required flows
 - Game keys and gift cards (gift-card denominations represented as products/variants); list actual supported platforms and regions from data.
-- Wishlist for signed-in users; seeded seller ratings clearly demo data. No fabricated live customer feedback.
+- Optional wishlist for signed-in users; seeded seller ratings clearly demo data. No fabricated live customer feedback.
 - Minimal admin: authorized operator manages products, sellers, offers, key inventory, homepage blocks and views orders. No seller portal; avoid refunds or editing paid orders.
 - Demo content/artwork: original or appropriately licensed assets with attribution where applicable; fictional sellers and demonstration keys. Actual reference prices mean explicit reference values for demo products, not fabricated claims about live market discounts.
 - Out of scope: live payments, real redemption, marketplace payouts, seller self-registration, multi-currency, complicated recommender systems, microservices, real reviews, production-grade fraud and refund workflows.

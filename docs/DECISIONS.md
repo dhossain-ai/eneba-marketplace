@@ -7,7 +7,7 @@ Baseline 2026-12-17. Approved entries reflect recovered planning; working defaul
 | D01 | Approved | KeyDistrict name, original purple/yellow UI inspired by Eneba, EUR only, Steam, no duplicated nav/currency selector, actual reference-price discounts | DESIGN_SYSTEM |
 | D02 | Approved | Next.js/React/TS, Tailwind/customized shadcn, Go REST, Supabase PostgreSQL/Auth/Storage, monorepo, Vercel + Render targets; aligns assignment | ARCHITECTURE |
 | D03 | Approved | URL filters/search, guest cart survives login, price-change communication, idempotent checkout | REQUIREMENTS |
-| D04 | Approved | Digital game keys/gift cards, admin-managed sellers/offers/inventory, wishlist and demo seeded ratings, simulated payments | REQUIREMENTS |
+| D04 | Approved | Digital game keys/gift cards, admin-managed sellers/offers/inventory and demo seeded ratings, simulated payments; wishlist is optional after mandatory flows | REQUIREMENTS |
 | D05 | Approved | 13 focused docs; separate progress, decisions and complete AI transcript; small Git commits, model/session selection and reviewer gates | AGENTS, ai-history/README |
 | D06 | Working default | Go modular monolith, distinct homepage query/endpoint per block rather than microservices | ARCHITECTURE |
 | D07 | Working default | Server-verified Supabase tokens and server-managed role; DB access via Go | ARCHITECTURE |

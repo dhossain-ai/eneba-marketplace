@@ -1,24 +1,18 @@
-# Implementation plan — milestone gates
+# Implementation plan — vertical-slice roadmap
 
-No milestone is marked implemented without verified evidence. Each phase broken into focused tasks, small commits and review gates. Actual task prompts provided by technical partner; use AGENTS workflow. Deadline: seven days from assignment receipt; confirm remaining time, protect final deployment buffer.
+Mandatory assignment requirements R01–R09 take priority over approved extensions. Each phase depends on prior gates; do not mark complete without recorded evidence.
 
-| Phase | Deliverable / gate | Model recommendation |
-|---|---|---|
-| 0 Documentation | 13 docs reviewed, original brief mapped, logs identified, repo status checked | Cheap/medium, reviewer for gaps |
-| 1 Foundation/DB/auth | frontend + Go skeleton, configuration, local run, migrations, safe demo seed, provider auth, protected endpoint, CI baseline, early host smoke | Routine cheap/medium; schema/auth strong/high |
-| 2 Design system | tokens, shell, responsive header/search, cards, shared states; mobile/desktop screenshots and checks | Cheap/medium; design review |
-| 3 Homepage/catalog/search | backend-driven blocks, URL state, filters, sorting, partial/typo search, pagination and responsive storefront | Cheap/medium; search edge cases strong if needed |
-| 4 Product/offers | detail, compare sellers and regions, stock, add-to-cart states | Cheap/medium |
-| 5 Cart/checkout/keys | guest merge, quote, explicit price reconfirmation, atomic idempotent simulated checkout, order keys, concurrency tests | Strong/high; independent sensitive review |
-| 6 Account/admin | history, wishlist, minimal admin protected CRUD and inventory/home content; ensure no exposure | Routine cheap/medium; authorization strong/high |
-| 7 Quality/security/UX | regression, critical failure scenarios, authorization, mobile/a11y, explainable code and fix defects | Strong review; cheap routine test work |
-| 8 Deployment/submission | reproducible public stack, signed-out smoke, required links, full transcript audit, demo walkthrough | Cheap/medium; strong if deployment/debugging warrants |
+| Phase | Scope and dependencies | Targeted verification | Measurable completion gate |
+|---|---|---|---|
+| 0 — Planning and documentation | Assignment mapped to requirements; approved stack, scope and risks documented. Prerequisite for all phases. | Docs cross-check, Git baseline and transcript coverage review. | Required docs agree; scope and acceptance IDs traceable; repository state recorded. |
+| 1 — Working technical foundation | Monorepo, local frontend and Go API, Supabase PostgreSQL migrations/seed, Supabase Auth, token validation and protected DB-backed read path. Prerequisite for all application phases. | Frontend lint/typecheck/build; Go fmt/vet/tests; migration+seed on isolated project; DB read; auth valid/missing/invalid/expired; role denial; integrated FE→API→DB and FE→Auth→API. | Clean reproducible local setup; reviewed non-destructive migrations and idempotent demo seed; verified health, database and authenticated endpoints; secrets ignored. |
+| 2 — Database-backed homepage and design system | Requires Phase 1. Build responsive shell/tokens and homepage banner, best sellers, deals from separate API/database reads. | Endpoint/service tests, independent empty/error/loading states, desktop/mobile and accessibility checks. | R01 and R08 pass; no hardcoded promotional/catalog data; three blocks fail/load independently. |
+| 3 — Functional catalog and search | Requires Phase 2 and seeded catalog. | API filtering/sort/pagination/search tests; URL refresh/back/share and invalid filter checks; no-results states. | R02/R03 pass with stable pagination and responsive catalog. |
+| 4 — Product details, seller offers and guest cart | Requires Phase 3. | Detail/offer availability and price tests; guest cart persistence and stale/invalid offer cases. | R04 and guest-cart portion of R05 pass; server stock/price authoritative. |
+| 5 — Complete purchasing journey and digital key delivery | Requires Phases 1 and 4, with reviewed schema constraints. | Price-change/reconfirm, rollback, duplicate idempotency, concurrent allocation, ownership and key secrecy tests. | R05/R06 pass end-to-end using simulated payment and unique fictional keys only. |
+| 6 — Customer account and admin | Requires Phase 1 auth and Phase 5 ownership model. Wishlist is optional and subordinate to R01–R09. | Customer isolation, role denial, admin authorization, safe inventory/content management tests. | Required customer profile/history and minimum safe admin scope work; optional wishlist only after core criteria. |
+| 7 — Quality and release readiness | Requires Phases 2–6. | Full regression, security/accessibility/mobile checks, production builds and isolated integration tests. | R01–R08 pass; known defects have owners; no unresolved critical/high release blocker. |
+| 8 — Deployment and submission | Requires Phase 7 and verified provider constraints. | Public signed-out smoke, deployed commit/config checks, transcript and submission checklist. | R09 passes; URLs, commit, demo guidance and complete AI history are verified and recorded. |
 
-Parallelize only independent work in separate branches/worktrees when owner approves. Do not lose time on unnecessary infrastructure. First build a vertical slice through Go+DB+frontend early, rather than polishing static pages that hide integration risk.
-
-## Definition of task done
-Acceptance met, diff scoped, tests or manual evidence with limitations, docs/progress updated, logical commit (if authorized), transcript preserved, reviewer accepts or identifies specific remaining verification. Phase completion requires all core gate evidence, not merely code generation.
-
-## First implementation prompt skeleton
-Goal: inspect existing repository, bootstrap Phase 1A only. Read AGENTS, PROGRESS, ARCHITECTURE, DEPLOYMENT, relevant DECISIONS. Preserve existing files/config and Git state. Establish frontend and Go API skeleton with health endpoint, environment examples, local run instructions, package locks and baseline tests. No production deploy, auth, schema or commerce logic in this task unless already present; report existing work and conflicts. Verify local builds/tests and record commands; update PROGRESS and README setup with observed facts. Commit only scoped changes if authorized. Report diff, evidence, blockers and next action.
-Use routine coding model/medium; fresh session reading docs and actual repo. Reviewer gates later schema/auth tasks separately.
+## Delivery rule
+Work in small reviewable commits. Preserve existing data; never reset a shared project. Test migrations and seeds against an isolated/test project first. Record skipped checks and transcript gaps honestly in PROGRESS. Wishlist, polish and other extensions must not displace mandatory assignment requirements.
