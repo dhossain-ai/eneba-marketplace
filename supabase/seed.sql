@@ -34,7 +34,7 @@ on conflict(product_id,seller_id) do nothing;
 insert into public.digital_keys(offer_id,demo_code)
 select o.id,'DEMO-'||upper(replace(p.slug,'-',''))||'-'||lpad(n::text,4,'0')
 from public.offers o join public.products p on p.id=o.product_id cross join generate_series(1,5) n
-where p.slug<>'nebula-quest-demo' on conflict(demo_code) do nothing;
+where p.slug in ('ember-vault','orbit-fall','moss-and-moon','chrome-horizon','echoes-of-aster','lantern-isle','rift-runner','solar-drift') and o.seller_id=(select id from public.sellers where display_name='Arcade Harbor') on conflict(demo_code) do nothing;
 insert into public.home_section_products(section,product_id,sort_order)
 select v.section,p.id,v.sort_order from (values
  ('best_sellers','ember-vault',2),('best_sellers','orbit-fall',3),('best_sellers','moss-and-moon',4),('best_sellers','chrome-horizon',5),('best_sellers','echoes-of-aster',6),('best_sellers','lantern-isle',7),
@@ -45,3 +45,13 @@ update public.home_banners set image_url='/banners/nebula.svg' where title='Disc
 insert into public.home_banners(title,image_url,target_path,sort_order)
 select 'Enter the Ember Vault','/banners/ember.svg','/products/ember-vault',2
 where not exists(select 1 from public.home_banners where title='Enter the Ember Vault');
+
+-- Fictional catalog additions; no existing product, offer or key is overwritten.
+insert into public.products(slug,title,description,kind,platform_id,region_id,artwork_url,reference_price_cents)
+select v.slug,v.title,'Fictional demonstration product',v.kind,pl.id,rg.id,'/covers/catalog-demo.svg',v.ref
+from (values ('arcade-credit-10','Arcade Credit 10','gift_card','xbox','global','ember-vault',1200),('arcade-credit-25','Arcade Credit 25','gift_card','xbox','europe','orbit-fall',2800),('starlight-pass','Starlight Pass','game_key','gog','europe','solar-drift',4999),('quiet-frontier','Quiet Frontier','game_key','steam','global','lantern-isle',1499),('lost-circuit','Lost Circuit','game_key','epic','global','chrome-horizon',1999)) v(slug,title,kind,platform,region,art,ref)
+join public.platforms pl on pl.slug=v.platform join public.regions rg on rg.slug=v.region on conflict(slug) do nothing;
+insert into public.offers(product_id,seller_id,price_cents)
+select p.id,s.id,v.price from (values ('arcade-credit-10',999),('arcade-credit-25',2399),('starlight-pass',3999),('quiet-frontier',899),('lost-circuit',1499)) v(slug,price) join public.products p on p.slug=v.slug join public.sellers s on s.display_name='Arcade Harbor' on conflict(product_id,seller_id) do nothing;
+insert into public.digital_keys(offer_id,demo_code)
+select o.id,'DEMO-CATALOG-'||upper(replace(p.slug,'-',''))||'-'||n from public.offers o join public.products p on p.id=o.product_id join public.sellers s on s.id=o.seller_id cross join generate_series(1,3) n where p.slug in ('arcade-credit-10','arcade-credit-25','starlight-pass','quiet-frontier') and s.display_name='Arcade Harbor' on conflict(demo_code) do nothing;
