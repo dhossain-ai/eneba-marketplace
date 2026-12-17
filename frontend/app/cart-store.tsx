@@ -2,6 +2,7 @@
 import {createContext,useCallback,useContext,useEffect,useMemo,useRef,useState} from "react";
 import {createClient,type Session} from "@supabase/supabase-js";
 import Link from "next/link";
+import {usePathname} from "next/navigation";
 import {addItem,cartCount,parseCart,type Item} from "./cart-logic";
 export type {Item} from "./cart-logic";
 export const api=process.env.NEXT_PUBLIC_API_BASE_URL??"http://localhost:8080";
@@ -27,4 +28,6 @@ export function CartProvider({children}:{children:React.ReactNode}){
  return <Context.Provider value={{session,loading,error,lines,guest,unresolved,add,setQuantity,removeUnresolved,request}}>{children}</Context.Provider>
 }
 export function useCart(){const c=useContext(Context);if(!c)throw Error("Missing cart provider");return c}
-export function CartLink(){const {session,lines,guest}=useCart();const count=session?lines.reduce((n,i)=>n+i.quantity,0):cartCount(guest);return <Link href="/cart" aria-label={`Cart, ${count} items`}>♧ <span>Cart</span> <span className="cart-count">{count}</span></Link>}
+export function CartLink(){const {session,lines,guest}=useCart();const count=session?lines.reduce((n,i)=>n+i.quantity,0):cartCount(guest);return <><AccountLink/><Link href="/cart" aria-label={`Cart, ${count} items`}>♧ <span>Cart</span> <span className="cart-count">{count}</span></Link></>}
+
+export function AccountLink(){const {session}=useCart();const path=usePathname();const href=session||path==="/account"?"/account":`/account?next=${encodeURIComponent(path)}`;return <Link href={href}>{session?"My account":"Sign in"}</Link>}

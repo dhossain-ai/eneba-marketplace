@@ -5,6 +5,7 @@ import { useParams } from "next/navigation";
 import { useEffect, useState } from "react";
 import { CartLink, useCart } from "../cart-store";
 import { euros } from "../components";
+import { hasNextPage } from "../account-navigation";
 
 type Summary = {
   order_id: string;
@@ -93,8 +94,9 @@ function Purchases({ id }: { id?: string }) {
   if (Array.isArray(data))
     return (
       <>
+        <Link href="/account" className="order-link">← Account overview</Link>
         <h1>My orders</h1>
-        {!data.length && <p>No purchases on this page.</p>}
+        {!data.length && <p>No purchases yet. <Link className="order-link" href="/products">Explore games</Link> to get started.</p>}
         {data.map((order) => (
           <Link
             className="offer-row"
@@ -106,7 +108,7 @@ function Purchases({ id }: { id?: string }) {
           </Link>
         ))}
         {page > 1 && <button onClick={() => change(page - 1)}>Previous</button>}
-        {page * 12 < total && (
+        {hasNextPage(page, 12, total) && (
           <button onClick={() => change(page + 1)}>Next</button>
         )}
       </>
@@ -163,7 +165,7 @@ export default function Orders() {
         ) : (
           <p>
             {error}{" "}
-            <Link href="/cart" className="order-link">
+            <Link href={`/account?next=${encodeURIComponent(id ? `/orders/${id}` : "/orders")}`} className="order-link">
               Sign in to view your orders
             </Link>
           </p>

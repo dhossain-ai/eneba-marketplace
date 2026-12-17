@@ -5,11 +5,11 @@ import Link from "next/link";
 import {
   api,
   CartLink,
-  supabase,
   useCart,
   type Offer,
   type Item,
 } from "../cart-store";
+import { AuthForm } from "../auth-form";
 import { subtotal } from "../cart-logic";
 import { euros, type Product } from "../components";
 type GuestLine = {
@@ -49,8 +49,6 @@ function CartContents() {
   } = useCart();
   const [resolved, setResolved] = useState<GuestLine[]>([]),
     [checking, setChecking] = useState(false),
-    [email, setEmail] = useState(""),
-    [password, setPassword] = useState(""),
     [message, setMessage] = useState(""),
     [quote, setQuote] = useState<Quote | null>(null);
   useEffect(() => {
@@ -156,22 +154,6 @@ function CartContents() {
       busy.current = false;
       setPaying(false);
     }
-  }
-  async function signin(mode: "signIn" | "signUp") {
-    if (!supabase) {
-      setMessage("Sign-in is unavailable.");
-      return;
-    }
-    const result =
-      mode === "signIn"
-        ? await supabase.auth.signInWithPassword({ email, password })
-        : await supabase.auth.signUp({ email, password });
-    setMessage(
-      result.error?.message ??
-        (result.data.session
-          ? "Signed in."
-          : "Check your email to confirm your account, then return to your cart."),
-    );
   }
   async function getQuote(accept = false) {
     setChecking(true);
@@ -346,24 +328,7 @@ function CartContents() {
         {!loading && !session && (
           <section>
             <h2>Sign in to continue to checkout</h2>
-            <label>
-              Email
-              <input
-                type="email"
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-              />
-            </label>
-            <label>
-              Password
-              <input
-                type="password"
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-              />
-            </label>
-            <button onClick={() => void signin("signIn")}>Sign in</button>{" "}
-            <button onClick={() => void signin("signUp")}>Register</button>
+            <AuthForm returnTo="/cart" />
           </section>
         )}
         {session && !pending && (
