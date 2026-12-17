@@ -21,3 +21,6 @@ Open validations: final mobile mockup exact values not confirmed; inspect existi
 
 ## Log template
 Append ID/date, status (proposed/approved/rejected/superseded), decision, alternatives considered, rationale, consequence, approving owner/reference, canonical doc/commit. For supersession reference prior ID and update canonical doc. Minor implementation details do not need an ADR.
+
+## Phase 5A implementation detail (2026-12-17)
+D09 working default implemented with a persistent owner/operation merge record and stock-bounded partial acceptance; unresolved guest quantities remain associated with the customer until removed. Quotes are transient and acceptance applies only to the returned review, not a reservation or authorization for a future order. Phase 5B must revalidate all prices, quantities and inventory transactionally. Legacy guest lines without a price snapshot require confirmation of the current price.

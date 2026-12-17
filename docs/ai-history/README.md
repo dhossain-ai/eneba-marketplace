@@ -44,3 +44,10 @@ The local Codex rollout `01a28577-296d-7131-a680-57155e4dd7e8` was located by ma
 A private raw snapshot of session `01a28587-ef4a-7070-b8dd-4f07c347799b` was copied to `C:\Users\mdsha\Documents\KeyDistrict-AI-History\2026-12-17-phase4-raw.jsonl`. It was captured during the session and excludes later messages; recapture after closure, verify completeness and review for sensitive material. Earlier missing sessions remain outstanding.
 
 Phase 4 continuation: the same private raw rollout snapshot was refreshed after the migration, API and cart-logic checks. It is still an active-session snapshot and cannot contain the final response; recapture after closure and verify the full conversation and sensitive material. Prior planning and review sessions remain uncaptured.
+
+Phase 4 recapture: the private raw snapshot was recopied after closure; its last assistant message is marked `final_answer`. Owner review for complete coverage and sensitive material remains pending.
+
+## Phase 5A session capture (2026-12-17)
+Session `01a285b2-2898-7df0-b2de-d53b05cac500`: private raw snapshot at `C:\Users\mdsha\Documents\KeyDistrict-AI-History\2026-12-17-phase5a-raw.jsonl`. It was captured during the session and excludes subsequent messages including the final response. Recapture after closure and verify complete prompt/response coverage and sensitive material before submission. The earlier planning/review gaps remain.
+
+Phase 5A continuation: the same private session snapshot was refreshed after the continuation. It remains an active-session snapshot; recapture after closure to include the final response, verify first and last messages, and review for sensitive material. Earlier planning/review gaps remain.
