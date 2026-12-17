@@ -32,3 +32,6 @@ Checkout request carries explicit accepted items/quantities/prices and idempoten
 4. Commit then return order. On any failure rollback all effects; retry transaction only for bounded transient conflicts under same key. Concurrent requests must have no oversell, double allocation, partial order or duplicate successful checkout. Failed simulation must allocate nothing; user may retry explicitly.
 
 Never release or alter keys in paid orders through admin. Inventory import accepts only scoped fictional demo keys with unique constraint and count feedback; only unallocated keys can be retired if feature implemented. Expose owner keys only via protected order detail; no raw identifiers in analytics. Keep DB role grants/auth constraints, migrations and seed isolated from live customer data. Seed re-run must be safe and not reset paid orders.
+
+## Implemented foundation (2026-12-17)
+The sole migration workflow is supabase/migrations with idempotent supabase/seed.sql. Public client grants are revoked and RLS enabled on marketplace tables. Runtime Go access currently requires a trusted direct/pooler PostgreSQL role; establish a dedicated least-privilege role before public release. Wishlist is optional and has no table in the foundation migration.
