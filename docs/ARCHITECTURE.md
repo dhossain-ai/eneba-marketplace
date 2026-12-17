@@ -36,3 +36,6 @@ Catalog, server-authoritative totals, atomic checkout and ID ownership rules are
 
 ## Developer ergonomics
 Pin versions once initialized; use Go module and frontend package lock, consistent scripts, environment validation, migrations and reproducible seeds. Establish local health and CI early. Keep host adapters thin; deploy frontend/backend separately from same repo. The technical partner verifies actual configuration before release.
+
+## Phase 1 implementation
+Supabase CLI owns migration history in supabase/migrations. Go uses a server-only PostgreSQL connection, pgx pool, and Supabase ES256/RS256 JWKS validation for protected endpoints. The browser uses only the Supabase publishable key. Local auth UI and database read are temporary integration checks.
