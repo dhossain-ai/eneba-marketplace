@@ -43,3 +43,21 @@ func TestCartPreflightAllowsWrites(t *testing.T) {
 		t.Fatalf("unexpected preflight: %d %v", w.Code, w.Header())
 	}
 }
+
+func TestCORSExplicitOrigins(t *testing.T) {
+	api := API{Origin: "https://example.test, http://localhost:3000, *"}
+	for _, tc := range []struct{ origin, want string }{
+		{"https://example.test", "https://example.test"},
+		{"http://localhost:3000", "http://localhost:3000"},
+		{"https://evil.test", ""},
+		{"*", ""},
+	} {
+		w := httptest.NewRecorder()
+		r := httptest.NewRequest("OPTIONS", "/healthz", nil)
+		r.Header.Set("Origin", tc.origin)
+		api.Handler().ServeHTTP(w, r)
+		if got := w.Header().Get("Access-Control-Allow-Origin"); got != tc.want {
+			t.Errorf("origin %q: got %q, want %q", tc.origin, got, tc.want)
+		}
+	}
+}

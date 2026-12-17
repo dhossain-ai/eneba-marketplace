@@ -77,11 +77,16 @@ func (a API) Handler() http.Handler {
 		write(w, 200, map[string]any{"data": map[string]bool{"admin": true}})
 	})
 	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-		if a.Origin != "" && strings.EqualFold(r.Header.Get("Origin"), a.Origin) {
-			w.Header().Set("Access-Control-Allow-Origin", a.Origin)
-			w.Header().Set("Vary", "Origin")
+		w.Header().Add("Vary", "Origin")
+		for _, allowed := range strings.Split(a.Origin, ",") {
+			allowed = strings.TrimSpace(allowed)
+			if allowed == "" || allowed == "*" || !strings.EqualFold(r.Header.Get("Origin"), allowed) {
+				continue
+			}
+			w.Header().Set("Access-Control-Allow-Origin", allowed)
 			w.Header().Set("Access-Control-Allow-Headers", "Authorization, Content-Type, Idempotency-Key")
 			w.Header().Set("Access-Control-Allow-Methods", "GET, PUT, POST, OPTIONS")
+			break
 		}
 		if r.Method == http.MethodOptions {
 			w.WriteHeader(204)
