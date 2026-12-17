@@ -40,6 +40,7 @@ Role-switching: product manager for scope, architect for boundaries, UI/UX desig
 
 ## Git and handoff
 - Inspect diff and status before staging. Stage intended files explicitly. Make small logical commits, e.g. `feat(catalog): add URL-driven filters`, `test(checkout): cover duplicate retries`, `docs: record checkout decision`. Include directly relevant tests/docs with feature changes. Avoid mixed-purpose commits, blanket staging with unknown files, history rewrites and force pushes.
+- Before staging, inspect tracked, untracked and ignored generated files. Never stage browser profiles, dependency trees, build outputs or secrets; preserve lockfiles and migrations. If generated files are tracked, remove only those paths from the index after verifying them.
 - Commit when the owner/task authorizes commits; otherwise propose the message. Push only when authorized; never imply remote sync without verification.
 - Update PROGRESS after each task: date, model/session ID or log path, task, files/commit, verification, limitations, blockers and exact next action. Update DECISIONS only for meaningful decisions with status/why; keep detailed specification in its canonical document.
 - Capture the user's prompts and assistant responses in full for every project AI session, including planning/reviews; follow [AI history procedure](docs/ai-history/README.md). Progress summaries are not full transcripts. Preserve raw exports privately; do not commit secrets or unrelated personal material. Mark missing transcript coverage explicitly.

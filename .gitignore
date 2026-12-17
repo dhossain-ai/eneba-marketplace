@@ -38,3 +38,4 @@ npm-debug.log*
 Thumbs.db
 
 supabase/.temp/
+chrome-test-profile/
