@@ -60,3 +60,12 @@ Phase 5A continuation: the same private session snapshot was refreshed after the
 | 01a285cc-09fd-7d63-9c65-0cac547f450c | OpenAI GPT-6 Codex | 2026-12-17 22:57 | Phase 5B 2eb8541 through 01a1d92 and docs | 2026-12-17-phase5b-raw.jsonl, -messages.md and -request.txt attachment | Active snapshot, recapture after closure to include final answer |
 
 Check completeness and sensitive material privately before submission. Earlier planning and review gaps remain.
+
+## Phase 5B recapture and Phase 6A (2026-12-17)
+
+| Session | Provider/model | Task | Private evidence | Coverage |
+|---|---|---|---|---|
+| 01a285cc-09fd-7d63-9c65-0cac547f450c | OpenAI GPT-6 Codex | Phase 5B | `2026-12-17-phase5b-raw.jsonl`, `2026-12-17-phase5b-messages.md` | Recaptured after closure; final assistant message marked final_answer. Owner must review completeness and sensitive material. |
+| 01a285d9-d609-7bd3-b207-257a04a972b1 | OpenAI GPT-6 Codex | Phase 6A | `2026-12-17-phase6a-raw.jsonl`, `2026-12-17-phase6a-messages.md` | Active-session snapshot; later messages and final response require recapture after closure. Owner must review completeness and sensitive material. |
+
+Evidence is private under `C:\Users\mdsha\Documents\KeyDistrict-AI-History`. Earlier planning/review gaps remain; this index is not a transcript.

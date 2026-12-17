@@ -33,3 +33,7 @@ Shell/Header/Search, navigation, banner, section heading/carousel or grid, Produ
 Desktop concept direction approved; final mobile visual validation and exact tokens not confirmed in retrieved planning. Validate implementation screenshots at 320/390/768/1024/1440px with long names, price changes, filters, keyboard and slow/error states. Obtain owner approval for significant visual deviations; no extra design cycles for trivial adjustments.
 
 Homepage refinement: product grids show up to six items per section; card titles wrap, artwork titles fit their bounds, and card spacing is compact. Browser viewport checks at 390, 768 and 1440 CSS pixels showed no document overflow. Screenshots are in docs/screenshots/refined-{390,768,1440}.png.
+
+## Phase 6A account experience (2026-12-17)
+
+The account page uses the existing Supabase session and Go order endpoints, shows the session email and three most recent order summaries, and links to owner-protected order details for keys. Account navigation is shared with the cart control. Sign-in and registration use one form on the account and cart pages; confirmation redirects require the target site URL to be allowed in Supabase Auth. Local return paths are validated; the existing cart merge and checkout flow remain authoritative. Browser and accessibility acceptance remains pending as documented in TESTING.
