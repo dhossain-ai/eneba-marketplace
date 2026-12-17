@@ -69,3 +69,7 @@ Check completeness and sensitive material privately before submission. Earlier p
 | 01a285d9-d609-7bd3-b207-257a04a972b1 | OpenAI GPT-6 Codex | Phase 6A | `2026-12-17-phase6a-raw.jsonl`, `2026-12-17-phase6a-messages.md` | Active-session snapshot; later messages and final response require recapture after closure. Owner must review completeness and sensitive material. |
 
 Evidence is private under `C:\Users\mdsha\Documents\KeyDistrict-AI-History`. Earlier planning/review gaps remain; this index is not a transcript.
+
+## Phase 6A recapture and Phase 8A readiness (2026-12-17)
+
+Phase 6A `01a285d9-d609-7bd3-b207-257a04a972b1` raw rollout was recopied to the existing private `2026-12-17-phase6a-raw.jsonl` after closure; its last assistant response is marked `final_answer`. The previous message extract was not regenerated; owner must verify completeness and sensitive material. Recent Phase 8A raw session snapshots were copied privately with `phase8a-` prefixes. The active session snapshot cannot include its final response and requires recapture after closure. Earlier planning/review gaps remain.

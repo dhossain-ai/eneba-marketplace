@@ -14,11 +14,10 @@ For Supabase email auth, set Site URL to `http://localhost:3000` and add `http:/
 `supabase link --project-ref mzdbwggbtricsghgyrgj` links the existing development project. Inspect its identity and existing state before applying changes. `supabase db push --dry-run` previews migrations; `supabase db push --include-seed` applies the sole migration directory `supabase/migrations` and idempotent `supabase/seed.sql`. Use an isolated project for future migration tests before deploying to shared or production databases. Never reset existing data.
 
 ## Run
-From `backend`, run `go run ./cmd/api`. From the repository root in another terminal, run `npm --prefix frontend run dev`. Open http://localhost:3000. The temporary screen shows API availability, one database-backed product, and registration/sign-in/sign-out with a protected `/api/v1/me` request. `/healthz` is public. The Go API requires a working database at startup.
+From `backend`, run `go run ./cmd/api`. From the repository root in another terminal, run `npm --prefix frontend run dev`. Open http://localhost:3000. The application includes the homepage, catalog, product details, cart, checkout and account pages. `/healthz` is public. The Go API requires a working database at startup.
 
 ## Checks
 `npm --prefix frontend run lint`, `npm --prefix frontend run typecheck`, `npm --prefix frontend run build`; from `backend`: `gofmt -l cmd internal`, `go vet ./...`, `go test ./...`. `supabase migration list` and `supabase inspect db table-stats --linked` inspect remote migration and demo data state.
 
 ## Status
-See [Progress](docs/PROGRESS.md). Live Go/database/frontend read and password sign-in/authenticated API access have been verified. Public email registration is blocked by the Supabase email send rate limit (HTTP 429); retry after the quota resets or configure a suitable test SMTP provider. Three npm audit findings remain (PostCSS and Sharp transitive dependencies); do not apply a forced major Next.js upgrade without review.
-
+See [Progress](docs/PROGRESS.md). Live Go/database/frontend read and password sign-in/authenticated API access have been verified. Public email registration is blocked by the Supabase email send rate limit (HTTP 429); retry after the quota resets or configure a suitable test SMTP provider. For planned Vercel, Render and Supabase setup, see [Deployment](docs/DEPLOYMENT.md). No public deployment has been verified.
