@@ -41,25 +41,7 @@ func TestCartIntegration(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	key, err := rsa.GenerateKey(rand.Reader, 2048)
-	if err != nil {
-		t.Fatal(err)
-	}
-	jwks := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, _ *http.Request) {
-		json.NewEncoder(w).Encode(map[string]any{"keys": []any{map[string]string{"kid": "test", "kty": "RSA", "n": base64.RawURLEncoding.EncodeToString(key.N.Bytes()), "e": base64.RawURLEncoding.EncodeToString(big.NewInt(int64(key.E)).Bytes())}}})
-	}))
-	defer jwks.Close()
-	v := auth.Verifier{Issuer: "test-issuer", Audience: "authenticated", JWKSURL: jwks.URL}
-	handler := (API{DB: db, Auth: v}).Handler()
-	token := func(user string) string {
-		tok := jwt.NewWithClaims(jwt.SigningMethodRS256, jwt.RegisteredClaims{Issuer: v.Issuer, Audience: jwt.ClaimStrings{v.Audience}, Subject: user, ExpiresAt: jwt.NewNumericDate(time.Now().Add(time.Hour))})
-		tok.Header["kid"] = "test"
-		s, e := tok.SignedString(key)
-		if e != nil {
-			t.Fatal(e)
-		}
-		return s
-	}
+	handler, token := signedAPI(t, db)
 	a, b := token(userA), token(userB)
 	call := func(method, path, body, access string) *httptest.ResponseRecorder {
 		r := httptest.NewRequest(method, path, bytes.NewBufferString(body))
@@ -154,4 +136,27 @@ func TestCartIntegration(t *testing.T) {
 	if err != nil || allocated != 0 {
 		t.Fatalf("quote allocated stock: %d %v", allocated, err)
 	}
+}
+
+func signedAPI(t *testing.T, db *pgxpool.Pool) (http.Handler, func(string) string) {
+	key, err := rsa.GenerateKey(rand.Reader, 2048)
+	if err != nil {
+		t.Fatal(err)
+	}
+	jwks := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, _ *http.Request) {
+		json.NewEncoder(w).Encode(map[string]any{"keys": []any{map[string]string{"kid": "test", "kty": "RSA", "n": base64.RawURLEncoding.EncodeToString(key.N.Bytes()), "e": base64.RawURLEncoding.EncodeToString(big.NewInt(int64(key.E)).Bytes())}}})
+	}))
+	t.Cleanup(jwks.Close)
+	v := auth.Verifier{Issuer: "test-issuer", Audience: "authenticated", JWKSURL: jwks.URL}
+	handler := (API{DB: db, Auth: v}).Handler()
+	token := func(user string) string {
+		tok := jwt.NewWithClaims(jwt.SigningMethodRS256, jwt.RegisteredClaims{Issuer: v.Issuer, Audience: jwt.ClaimStrings{v.Audience}, Subject: user, ExpiresAt: jwt.NewNumericDate(time.Now().Add(time.Hour))})
+		tok.Header["kid"] = "test"
+		s, e := tok.SignedString(key)
+		if e != nil {
+			t.Fatal(e)
+		}
+		return s
+	}
+	return handler, token
 }
