@@ -31,7 +31,7 @@ export function Products() {
           active: form.has("active"),
         })}>
         <label>Product title<input name="title" defaultValue={product?.title} maxLength={150} required /></label>
-        <label>Storefront slug<input name="slug" defaultValue={product?.slug} maxLength={100} pattern="[a-z0-9]+(-[a-z0-9]+)*" required /></label>
+        <label>Storefront slug<input name="slug" defaultValue={product?.slug} readOnly={!!product} maxLength={100} pattern="[a-z0-9]+(-[a-z0-9]+)*" required /></label>
         <label className="admin-wide">Description<textarea name="description" rows={4} maxLength={4000} defaultValue={product?.description} /></label>
         <SelectField name="kind" label="Kind" value={product?.kind ?? "game_key"}
           options={[{ id: "game_key", label: "Game key" }, { id: "gift_card", label: "Gift card" }]} />

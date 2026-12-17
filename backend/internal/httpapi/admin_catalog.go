@@ -54,9 +54,9 @@ func (a API) saveAdminProduct(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	if id, ok := adminID(w, r); ok {
-		a.adminSave(w, r, `update public.products set slug=$1,title=$2,description=$3,kind=$4,
+		a.adminSave(w, r, `update public.products set title=$2,description=$3,kind=$4,
 			platform_id=$5,region_id=$6,artwork_url=$7,reference_price_cents=$8,active=$9,updated_at=now()
-			where id=$10 returning id`, append(args, id)...)
+			where id=$10 and slug=$1 returning id`, append(args, id)...)
 	}
 }
 

@@ -110,6 +110,8 @@ func TestAdminIntegration(t *testing.T) {
 	call(admin, "POST", "/admin/products", strings.Replace(product, "71000000", "73000000", 1), 422, "INVALID_INPUT")
 	productID := idFrom(call(admin, "POST", "/admin/products", product, 201, "id"))
 	call(admin, "POST", "/admin/products", product, 409, "DUPLICATE")
+	call(admin, "PUT", "/admin/products/"+productID, strings.Replace(product, "admin-demo", "changed-slug", 1), 404, "NOT_FOUND")
+	call("", "GET", "/products/admin-demo", "", 200, "Original description")
 	call(admin, "PUT", "/admin/products/"+productID, strings.Replace(product, "Original description", "Edited description", 1), 200, productID)
 	call("", "GET", "/products/admin-demo", "", 200, "Edited description")
 
