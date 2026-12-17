@@ -28,3 +28,7 @@ D09 working default implemented with a persistent owner/operation merge record a
 ## Phase 5B implementation (2026-12-17)
 
 D08 implemented under the approved simulated checkout scope. The existing PAID order is the payment record because there is no external charge or separate settlement lifecycle. Successful attempts persist the canonical request hash and order reference. Rejected attempts roll back completely. The browser keeps an uncertain attempt in account-scoped tab storage across reload and reauthentication. Closing the tab or clearing storage can lose the retry reference. Check order history before starting another purchase. See DATABASE and API_CONTRACT.
+
+## Phase 8A.2 runtime database role (2026-12-17)
+
+The owner approved using the existing `postgres` login for the initial Render deployment after read-only inspection found table ownership, `BYPASSRLS`, `CREATEROLE` and `CREATEDB`. Its Render connection requires TLS. A dedicated runtime role remains a final-release security task. See DEPLOYMENT for the live configuration.
