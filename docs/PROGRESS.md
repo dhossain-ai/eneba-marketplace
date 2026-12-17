@@ -17,3 +17,12 @@ Planning/review transcript exports are pending. Full current session export is u
 
 ## Exact next action
 Enter the session-pooler PostgreSQL URI into ignored `backend/.env` as `DATABASE_URL` (from Supabase Dashboard → Connect; URL-encode password and use `sslmode=require`). Then launch Go and frontend, verify live product and auth flows, test role denial, and record results. Configure local auth Site URL/redirect URLs in Supabase Dashboard. Do not start Phase 2 until the integrated Phase 1 gate passes.
+
+## Live Phase 1 integration verification (2026-12-17)
+The ignored `backend/.env` now has a session-pooler `DATABASE_URL`; the Go API started on port 8080 and connected to Supabase PostgreSQL. `GET /healthz` returned 200/ok. `GET /api/v1/foundation/product` returned the seeded Nebula Quest at 1799 EUR cents. The Next.js dev server returned 200; headless Chrome rendered “API available”, Nebula Quest, €17.99 and the signed-out state from browser-side requests. A request from the configured frontend origin also succeeded.
+
+A disposable user created through Supabase's admin test API signed in with password. A real Supabase access token produced `customer` from `/api/v1/me`; `/api/v1/admin/check` returned 403; Supabase sign-out succeeded and the disposable user was deleted. Missing tokens returned 401 on both protected routes. Prior synthetic JWT tests cover invalid and expired tokens. No credentials or tokens were printed.
+
+Public email registration could not pass: a signup attempt returned HTTP 429 `over_email_send_rate_limit` from Supabase Auth. This is a provider email quota blocker, not proof that registration works. Do not mark Phase 1 fully complete until signup succeeds after the quota resets or owner configures an appropriate test SMTP provider. The temporary frontend auth UI has not been exercised end to end for signup/sign-in buttons in a browser; its browser-rendered data path and Supabase API/Go auth path were verified separately.
+
+Current Git status after this record: see latest commit. AI transcript full export remains pending; this record is only a summary.

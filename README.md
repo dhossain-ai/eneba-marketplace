@@ -20,4 +20,5 @@ From `backend`, run `go run ./cmd/api`. From the repository root in another term
 `npm --prefix frontend run lint`, `npm --prefix frontend run typecheck`, `npm --prefix frontend run build`; from `backend`: `gofmt -l cmd internal`, `go vet ./...`, `go test ./...`. `supabase migration list` and `supabase inspect db table-stats --linked` inspect remote migration and demo data state.
 
 ## Status
-See [Progress](docs/PROGRESS.md). Live API and auth integration still require a configured local `DATABASE_URL`. Three npm audit findings remain (PostCSS and Sharp transitive dependencies); do not apply a forced major Next.js upgrade without review.
+See [Progress](docs/PROGRESS.md). Live Go/database/frontend read and password sign-in/authenticated API access have been verified. Public email registration is blocked by the Supabase email send rate limit (HTTP 429); retry after the quota resets or configure a suitable test SMTP provider. Three npm audit findings remain (PostCSS and Sharp transitive dependencies); do not apply a forced major Next.js upgrade without review.
+
