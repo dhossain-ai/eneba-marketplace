@@ -24,3 +24,7 @@ Append ID/date, status (proposed/approved/rejected/superseded), decision, altern
 
 ## Phase 5A implementation detail (2026-12-17)
 D09 working default implemented with a persistent owner/operation merge record and stock-bounded partial acceptance; unresolved guest quantities remain associated with the customer until removed. Quotes are transient and acceptance applies only to the returned review, not a reservation or authorization for a future order. Phase 5B must revalidate all prices, quantities and inventory transactionally. Legacy guest lines without a price snapshot require confirmation of the current price.
+
+## Phase 5B implementation (2026-12-17)
+
+D08 implemented under the approved simulated checkout scope. The existing PAID order is the payment record because there is no external charge or separate settlement lifecycle. Successful attempts persist the canonical request hash and order reference. Rejected attempts roll back completely. The browser keeps an uncertain attempt in account-scoped tab storage across reload and reauthentication. Closing the tab or clearing storage can lose the retry reference. Check order history before starting another purchase. See DATABASE and API_CONTRACT.
