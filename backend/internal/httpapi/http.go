@@ -22,6 +22,9 @@ func write(w http.ResponseWriter, code int, v any) {
 }
 func (a API) Handler() http.Handler {
 	mux := http.NewServeMux()
+	mux.HandleFunc("GET /api/v1/home/banners", a.homeBanners)
+	mux.HandleFunc("GET /api/v1/home/best-sellers", a.homeProducts("best_sellers"))
+	mux.HandleFunc("GET /api/v1/home/deals", a.homeProducts("deals"))
 	mux.HandleFunc("GET /healthz", func(w http.ResponseWriter, r *http.Request) { write(w, 200, map[string]string{"status": "ok"}) })
 	mux.HandleFunc("GET /api/v1/foundation/product", func(w http.ResponseWriter, r *http.Request) {
 		var slug, title string
