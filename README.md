@@ -1,15 +1,23 @@
 # KeyDistrict
 
-An independent, Eneba-inspired digital gaming marketplace developed for the Eneba Intern Assignment 2027. It is not affiliated with Eneba. Simulated payments and fictional demonstration keys only.
+Independent gaming marketplace foundation for the Eneba Intern Assignment 2027. Simulated payments and fictional demonstration keys only.
 
-## Local setup
+## Prerequisites
+Node.js 22+, npm, Go 1.25+, and a Supabase project. The Supabase CLI is used for migrations. The current development project reference is `mzdbwggbtricsghgyrgj`.
 
-Prerequisites: Node.js 22+ with npm, and Go 1.23+.
+## Local configuration
+Run `npm install --prefix frontend`. Copy `frontend/.env.example` to `frontend/.env.local` and set the project URL, **publishable** key and local Go API URL. Copy `backend/.env.example` to `backend/.env` and set the same project URL, `ALLOWED_ORIGIN=http://localhost:3000`, and `DATABASE_URL` from Supabase Dashboard → Connect → connection string. For Windows and Render, use the session pooler connection string if direct IPv6 is unavailable; append `sslmode=require`. URL-encode special characters in the database password. Keep both actual env files local and ignored by Git. Never use a service-role key in the frontend.
 
-Install frontend dependencies with `npm install --prefix frontend`. Copy `frontend/.env.example` to `frontend/.env.local`; set `NEXT_PUBLIC_API_BASE_URL` to the backend URL (default `http://localhost:8080`). The backend reads `PORT` (default `8080`).
+For Supabase email auth, set Site URL to `http://localhost:3000` and add `http://localhost:3000/**` to redirect URLs in Authentication → URL Configuration. Email confirmation may require checking the test mailbox before sign-in.
 
-Start the API in one terminal with `cd backend; go run ./cmd/api`. Start the frontend in another with `npm --prefix frontend run dev`. Open http://localhost:3000; the temporary page reports backend health status.
+## Database
+`supabase link --project-ref mzdbwggbtricsghgyrgj` links the existing development project. Inspect its identity and existing state before applying changes. `supabase db push --dry-run` previews migrations; `supabase db push --include-seed` applies the sole migration directory `supabase/migrations` and idempotent `supabase/seed.sql`. Use an isolated project for future migration tests before deploying to shared or production databases. Never reset existing data.
 
-Checks: `npm --prefix frontend run lint`, `npm --prefix frontend run typecheck`, `npm --prefix frontend run build`; backend: `cd backend; gofmt -w cmd internal; go vet ./...; go test ./...`.
+## Run
+From `backend`, run `go run ./cmd/api`. From the repository root in another terminal, run `npm --prefix frontend run dev`. Open http://localhost:3000. The temporary screen shows API availability, one database-backed product, and registration/sign-in/sign-out with a protected `/api/v1/me` request. `/healthz` is public. The Go API requires a working database at startup.
 
-See [Progress](docs/PROGRESS.md) and [documentation index](docs/ai-history/README.md).
+## Checks
+`npm --prefix frontend run lint`, `npm --prefix frontend run typecheck`, `npm --prefix frontend run build`; from `backend`: `gofmt -l cmd internal`, `go vet ./...`, `go test ./...`. `supabase migration list` and `supabase inspect db table-stats --linked` inspect remote migration and demo data state.
+
+## Status
+See [Progress](docs/PROGRESS.md). Live API and auth integration still require a configured local `DATABASE_URL`. Three npm audit findings remain (PostCSS and Sharp transitive dependencies); do not apply a forced major Next.js upgrade without review.
