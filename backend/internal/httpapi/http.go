@@ -22,6 +22,7 @@ func write(w http.ResponseWriter, code int, v any) {
 }
 func (a API) Handler() http.Handler {
 	mux := http.NewServeMux()
+	mux.HandleFunc("POST /api/v1/checkout", a.checkout)
 	mux.HandleFunc("GET /api/v1/cart", a.getCart)
 	mux.HandleFunc("POST /api/v1/cart/merge", a.mergeCart)
 	mux.HandleFunc("POST /api/v1/checkout/quote", a.checkoutQuote)
@@ -77,7 +78,7 @@ func (a API) Handler() http.Handler {
 		if a.Origin != "" && strings.EqualFold(r.Header.Get("Origin"), a.Origin) {
 			w.Header().Set("Access-Control-Allow-Origin", a.Origin)
 			w.Header().Set("Vary", "Origin")
-			w.Header().Set("Access-Control-Allow-Headers", "Authorization, Content-Type")
+			w.Header().Set("Access-Control-Allow-Headers", "Authorization, Content-Type, Idempotency-Key")
 			w.Header().Set("Access-Control-Allow-Methods", "GET, PUT, POST, OPTIONS")
 		}
 		if r.Method == http.MethodOptions {

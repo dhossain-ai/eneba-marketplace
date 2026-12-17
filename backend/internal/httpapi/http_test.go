@@ -19,6 +19,7 @@ func TestCartRequiresAuthentication(t *testing.T) {
 		{"GET", "/api/v1/cart", ""},
 		{"PUT", "/api/v1/cart/items/00000000-0000-0000-0000-000000000001", `{"quantity":1,"seen_price_cents":100}`},
 		{"POST", "/api/v1/cart/merge", `{}`},
+		{"POST", "/api/v1/checkout", "{}"},
 		{"POST", "/api/v1/checkout/quote", `{}`},
 	} {
 		t.Run(tc.method, func(t *testing.T) {
@@ -36,7 +37,7 @@ func TestCartPreflightAllowsWrites(t *testing.T) {
 	r := httptest.NewRequest("OPTIONS", "/api/v1/cart/items/00000000-0000-0000-0000-000000000001", nil)
 	r.Header.Set("Origin", "https://example.test")
 	(API{Origin: "https://example.test"}).Handler().ServeHTTP(w, r)
-	if w.Code != 204 || !strings.Contains(w.Header().Get("Access-Control-Allow-Methods"), "PUT") {
+	if !strings.Contains(w.Header().Get("Access-Control-Allow-Headers"), "Idempotency-Key") || w.Code != 204 || !strings.Contains(w.Header().Get("Access-Control-Allow-Methods"), "PUT") {
 		t.Fatalf("unexpected preflight: %d %v", w.Code, w.Header())
 	}
 }
