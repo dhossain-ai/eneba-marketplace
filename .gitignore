@@ -1,12 +1,40 @@
+# Dependencies
 node_modules/
+**/node_modules/
+
+# Next.js / frontend build output
 .next/
+**/.next/
 out/
+**/out/
 dist/
+**/dist/
 coverage/
+*.tsbuildinfo
+
+# Go build output
+/bin/
+**/bin/
+*.exe
+*.test
+*.out
+
+# Local configuration and secrets
 .env
 .env.*
 !.env.example
+!.env.*.example
+
+# Logs, caches, temporary files
 *.log
-.DS_Store
+npm-debug.log*
+.cache/
+.turbo/
+
+# IDE and OS files
 .idea/
 .vscode/
+.DS_Store
+Thumbs.db
+
+supabase/.temp/
