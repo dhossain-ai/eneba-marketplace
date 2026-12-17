@@ -13,3 +13,30 @@ func TestHealthz(t *testing.T) {
 		t.Fatalf("unexpected response: %d %s", r.Code, r.Body.String())
 	}
 }
+
+func TestCartRequiresAuthentication(t *testing.T) {
+	for _, tc := range []struct{ method, path, body string }{
+		{"GET", "/api/v1/cart", ""},
+		{"PUT", "/api/v1/cart/items/00000000-0000-0000-0000-000000000001", `{"quantity":1,"seen_price_cents":100}`},
+		{"POST", "/api/v1/cart/merge", `{}`},
+		{"POST", "/api/v1/checkout/quote", `{}`},
+	} {
+		t.Run(tc.method, func(t *testing.T) {
+			w := httptest.NewRecorder()
+			(API{}).Handler().ServeHTTP(w, httptest.NewRequest(tc.method, tc.path, strings.NewReader(tc.body)))
+			if w.Code != 401 || !strings.Contains(w.Body.String(), `"UNAUTHORIZED"`) || w.Header().Get("Cache-Control") != "no-store" {
+				t.Fatalf("unexpected response: %d %s", w.Code, w.Body.String())
+			}
+		})
+	}
+}
+
+func TestCartPreflightAllowsWrites(t *testing.T) {
+	w := httptest.NewRecorder()
+	r := httptest.NewRequest("OPTIONS", "/api/v1/cart/items/00000000-0000-0000-0000-000000000001", nil)
+	r.Header.Set("Origin", "https://example.test")
+	(API{Origin: "https://example.test"}).Handler().ServeHTTP(w, r)
+	if w.Code != 204 || !strings.Contains(w.Header().Get("Access-Control-Allow-Methods"), "PUT") {
+		t.Fatalf("unexpected preflight: %d %v", w.Code, w.Header())
+	}
+}
