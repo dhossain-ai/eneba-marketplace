@@ -1,0 +1,30 @@
+# Design system — KeyDistrict
+
+## Confirmed direction
+Original KeyDistrict brand; distinct Eneba-inspired gaming marketplace. Purple identity with yellow CTAs, strong information hierarchy, dense but readable desktop catalog, restrained radii, consistent spacing, compact portrait cover images, authentic price hierarchy. Avoid excessive gradients, animation and redundant navigation. EUR only. Steam activation available. Show actual stored reference-price comparisons only when higher than current price. No Eneba logo/name as customer-facing branding.
+
+## Working tokens (proposed baseline; not sampled from mockup)
+| Token | Value |
+|---|---|
+| brand / main background | #35116C |
+| dark background | #241044 |
+| elevated surface | #43217C |
+| card surface | #2E1753 |
+| text primary | #FFFFFF |
+| text muted | #D9CCE9 |
+| border | #765AA4 |
+| CTA / CTA text | #F8E34F / #23123A |
+| link/focus | #DCC8FF |
+| success | #9BE3AE |
+| error | #FFB8B8 |
+
+Define semantic CSS variables; tune after actual contrast checks. Typography working default: Inter or equivalent modern sans; system fallback. Desktop H1 32–40px, H2 24–28px, card title 14–16px, body 16px, meta minimum 12–14px, price bold 20–24px. Mobile H1 26–32px. Use 4px spacing scale (4, 8, 12, 16, 24, 32, 48, 64), radius 4–8px, no unnecessary shadows. Use tabular price numerals.
+
+## Responsive
+Working breakpoints: 640/768/1024/1280px; six columns at wide desktop if legible, 3–4 intermediate and 2 mobile, single only when narrow or user zoom requires. Max content width ~1440px with centered layout and 12–24px gutters. Avoid horizontal overflow at 320px. Desktop header logo, single global search, navigable categories, account and cart. Mobile compact logo/account/cart, search prominent, menu for navigation; no duplicate platform shortcuts or currency selector. Filters accessible through a labeled mobile drawer with applied count and clear/apply actions; URL remains canonical. Hero uses cropped responsive artwork and legible text; no tiny desktop banner shrink. Product title wrap/clamp with accessible full name. Price current prominent; reference struck through, discount computed from same unit values. Platform/region and availability semantic text.
+
+## Reusable components
+Shell/Header/Search, navigation, banner, section heading/carousel or grid, ProductCard, PriceDisplay, PlatformTag, RegionTag, FilterPanel, SortSelect, Pagination, OfferRow, CartLine, checkout summary, form fields/auth dialog or page, StatusAlert, LoadingSkeleton, EmptyState, confirmation dialog, admin table/form. Use primitives customized to tokens, not raw default shadcn aesthetic. Interaction states hover, focus-visible, disabled, busy, error, success. Keyboard navigation, meaningful names, logical tab order, contrast, text zoom, reduced motion, touch targets ~44px, screen-reader announcements for async status. Avoid color-only meaning.
+
+## Validation gate
+Desktop concept direction approved; final mobile visual validation and exact tokens not confirmed in retrieved planning. Validate implementation screenshots at 320/390/768/1024/1440px with long names, price changes, filters, keyboard and slow/error states. Obtain owner approval for significant visual deviations; no extra design cycles for trivial adjustments.

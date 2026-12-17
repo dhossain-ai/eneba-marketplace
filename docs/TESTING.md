@@ -1,0 +1,19 @@
+# Testing and acceptance evidence
+
+Prioritize business integrity and required user journeys. Use Go unit/integration tests, frontend targeted unit/component tests, and a small browser E2E suite (Playwright or equivalent); choice of runner and commands documented once installed. Integration tests need a real isolated PostgreSQL instance/schema to exercise locks and constraints; mocks alone are insufficient. Seed test accounts and fake keys; never reset shared/live data. Verify CI reproducibly.
+
+| Gate | Required scenarios |
+|---|---|
+| Homepage/catalog/search | Each block backend-driven; independent error/empty; filter/sort URL round-trip/back; partial + typo; pagination bounds/stable sort; out-of-stock display |
+| Product/pricing | Compare offers; correct seller/platform/region; current/reference cents and valid discounts; no reference -> no discount; no phantom inventory |
+| Auth | Register/sign-in/sign-out; missing/expired/wrong issuer/invalid signature token rejected; customer cannot admin; user A cannot read user B cart/orders/keys; no role escalation; private cache isolation |
+| Cart | Guest add, reload, login merge, repeat merge, sign-out account isolation; quantity limits; stale stock and stale prices communicated |
+| Checkout | Success total and exact unique allocation; out-of-stock no effects; changed price requires consent; simulation failure and DB error rollback; same actor/key+payload replay, same key different payload conflict; different actors independent; concurrent same-key only one order; distinct-key competition for final stock cannot oversell; timeout after commit recoverable |
+| Orders | Owner-only history/detail, immutable snapshots despite later offer edits, no raw codes in public/admin listings or logs |
+| Admin | Role guard on direct endpoint, server validation, duplicate keys rejected, deactivate safely, allocated keys cannot be edited/removed, home content visible via API |
+| UX/accessibility | Mobile 320/390, tablet, desktop 1440; no overflow; readable prices and forms; keyboard and focus states; form errors; slow/failed request and duplicate taps |
+| Release | production public URL from incognito, register/login, search, product, checkout fake key, refresh/history, backend health, no secrets, documented demo/admin access |
+
+For concurrency assert DB invariants, not only HTTP responses. Automated tests should assert state before/after failed transactions and key allocation counts; run race checks when practical. Frontend lint/typecheck/build, Go format/vet/test, migrations/seed repeatability. Track actual tool versions and commands in README. Run targeted tests per task and full release suite at gates. Redact sensitive values from test logs.
+
+Evidence format: date, task/commit, environment, exact command or manual steps, actual result and counts where known, artifact/screenshot path, unresolved failures, not-run checks and reason. No invented passing results. Reviewer may request reproduction or independent audit before approval. Final report maps R01–R09 from REQUIREMENTS to evidence.

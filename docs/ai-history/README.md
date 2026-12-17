@@ -1,0 +1,38 @@
+# AI history — Eneba submission evidence
+
+Eneba requires full agent conversation history (both prompts and responses), as Markdown or a conversation link. Progress/decisions/task summaries are deliberately separate and NOT a substitute. Include planning, product/design discussion, implementation, troubleshooting, review and AI-assisted testing across all providers/models used for this assignment. Keep visible tool/command results where export provides them; do not fabricate invisible reasoning or missing messages. Capture what the user and agent actually exchanged.
+
+## Procedure
+1. Before coding, recover the existing Assignment Plan and technical review chats via available full conversation export/copy or accessible share link. Preserve full visible message order and attachments references when available. Do not reconstruct from summaries.
+2. At each AI session start record provider/model (as shown), date/time with timezone, session ID/link, task/branch. Name e.g. `2026-12-17_01-planning.md`, `2026-12-17_02-phase1-bootstrap.md`. A continuation can append to the existing session file or use sequential parts.
+3. Use official export/save feature if available, or copy all visible user prompts and assistant responses including earlier messages. Preserve any native raw export privately as original evidence; convert to readable Markdown without summarizing or replacing. For coding agents with local transcript files use supported export or verified local copy; exact path/format depends on version/client. Do not assume agent can access its own full conversation, especially after compaction. Owner independently checks earliest/latest messages and all parts.
+4. Append only new material at checkpoints and archive when session closes or model/provider changes. Do not overwrite or duplicate prior content unless making a verified full export. Maintain the index below with coverage and related commit/task. Also record capture status in PROGRESS.
+5. Keep raw exports private outside public Git until reviewed. Do not export unrelated chats or disclose credentials, access tokens, personal data or actual keys. Avoid entering secrets in chats at all. If a necessary sensitive value already appears, preserve original securely and replace only that value in submission copy with explicit [REDACTED: type] marker; note redaction, do not silently omit whole exchanges.
+6. Before submission verify every project session captured, all prompts/responses present, chronological order, share links work for evaluator without your account or use sanitized Markdown files. If incomplete, record gap honestly and recover if possible. Submit transcripts through the requested method; no need to put private raw data in a public repo. Provide actual Markdown bundle or links to Eneba along with GitHub/public app.
+
+## Session index (update as work proceeds)
+| Session | Provider/model | Date | Task/commit | Evidence location | Coverage |
+|---|---|---|---|---|---|
+| Assignment Plan | ChatGPT, actual model to confirm | 2026-12-17 | planning | export/link pending | not captured in bundle |
+| Technical partner/review & docs | ChatGPT, actual model to confirm | 2026-12-17 | review and documentation | export/link pending | not captured in bundle |
+
+## Transcript structure (only metadata wrapper; actual messages verbatim)
+```markdown
+# Session title
+Date/time:
+Provider/model:
+Session ID or link:
+Task/commit:
+Coverage and documented redactions:
+
+## User — timestamp if available
+[Verbatim prompt]
+
+## Assistant — timestamp if available
+[Verbatim response]
+
+## Tool output — if available
+[Verbatim visible output, preserve attribution]
+```
+
+If using a native Markdown export, retain its format; the index is enough metadata. The coding agent may help archive captured files and update the index, but owner verifies completeness. The current bundle includes this guide only, not a transcript. Do not submit a generated summary as the requested full AI conversation history.

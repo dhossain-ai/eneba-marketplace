@@ -1,0 +1,34 @@
+# Database — PostgreSQL logical contract
+
+Working schema defaults, to implement in migrations and review before coding checkout. Use UUID IDs, UTC timestamptz, integer EUR cents (not floats), foreign keys, explicit constraints and indexes. Use precise names/types in generated migrations and keep this doc aligned. All prices are nonnegative; purchasable offers must have positive price. Snapshot purchase facts. Avoid hard delete for referenced catalog records.
+
+| Table | Core fields / relationships |
+|---|---|
+| profiles | id = verified auth subject (FK auth.users where appropriate), display_name, server-managed role customer/admin, timestamps |
+| platforms | id, unique slug, label (Steam included) |
+| regions | id, unique slug, label |
+| products | id, unique slug, title, description, kind game_key/gift_card, platform_id, region_id, artwork_url, reference_price_cents nullable, active, timestamps |
+| sellers | id, display_name, rating_demo nullable (bounded), active |
+| offers | id, product_id, seller_id, price_cents, active, timestamps; unique product/seller for simple scope |
+| digital_keys | id, offer_id, unique demo_code, created_at, allocated_order_item_id nullable, allocated_at nullable; consistency CHECK and FK |
+| carts | user_id unique, updated_at |
+| cart_items | cart_id, offer_id, quantity positive bounded, last_seen_price_cents, unique(cart_id, offer_id) |
+| orders | id, user_id, status PAID for successful simulated orders, total_cents, currency EUR, created_at |
+| order_items | id, order_id, offer_id, product_title/platform/region/seller snapshots, unit_price_cents, quantity |
+| checkout_requests | user_id, idempotency_key, request_hash, order_id nullable, created_at; unique(user_id,idempotency_key) |
+| wishlist_items | user_id, product_id, unique pair, created_at |
+| home_banners | id, title, image_url, link target, active, sort_order |
+| home_section_products | section (best_sellers, deals), product_id, sort_order, active; unique(section,product_id) |
+
+Use seller rating and product reference price only as seeded demo facts. Cheapest available active offer and per-offer stock derive from unallocated keys; no separately mutable stock counter. Discount = (reference-current)/reference only if reference>current and greater than zero; frontend may format rounded display, server supplies authoritative amounts. Catalog query must avoid N+1, offer price ranges based on purchasable offer semantics, region/platform filter indexed. Add indexes on product active/platform/region, offer product/active, unallocated keys by offer (partial), orders owner/date, items parent, headline search; choose PostgreSQL trigram extension/index if supported, fallback deterministic partial matching and document limitation. Never expose demo_code in public stock/admin listing or logs.
+
+## Cart and checkout
+Guest cart local storage: offer IDs, quantities and last seen prices only; scope signed-in cart to actor. On login merge guest and server quantities with bounded stock-aware validation; report rejected/adjusted quantities, clear guest cart only after successful merge (retry-safe merge via stable operation ID or replace/ack strategy). Signed-out view must not reveal previous user's cart/keys.
+
+Checkout request carries explicit accepted items/quantities/prices and idempotency key (see API). In one DB transaction:
+1. Claim unique actor/idempotency key, lock/resolve existing row. Same canonical request hash replays recorded order; different hash conflicts. Check replay before cart/state validation so a successful retry works after cart is cleared.
+2. Lock relevant cart/offer rows and select only available keys, in deterministic offer/key order. Revalidate offer/product/seller active, authoritative price, requested quantity, accepted cart snapshot and sufficient available keys. Reject changes with structured conflict; no order or allocation on failure.
+3. Insert order and immutable order items, allocate exactly quantity keys with conditional updates or locked rows; ensure affected count matches. Simulate success without external calls, then mark PAID and record request/order relationship in the same transaction. Clear only purchased cart lines consistently.
+4. Commit then return order. On any failure rollback all effects; retry transaction only for bounded transient conflicts under same key. Concurrent requests must have no oversell, double allocation, partial order or duplicate successful checkout. Failed simulation must allocate nothing; user may retry explicitly.
+
+Never release or alter keys in paid orders through admin. Inventory import accepts only scoped fictional demo keys with unique constraint and count feedback; only unallocated keys can be retired if feature implemented. Expose owner keys only via protected order detail; no raw identifiers in analytics. Keep DB role grants/auth constraints, migrations and seed isolated from live customer data. Seed re-run must be safe and not reset paid orders.

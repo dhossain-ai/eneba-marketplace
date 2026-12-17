@@ -1,0 +1,23 @@
+# Decisions — index and change log
+
+Baseline 2026-12-17. Approved entries reflect recovered planning; working defaults are author recommendations suitable for review/implementation, not a claim that the owner previously explicitly approved every detail. Canonical details live in linked docs. Do not duplicate specifications here.
+
+| ID | Status | Decision / reason | Authority |
+|---|---|---|---|
+| D01 | Approved | KeyDistrict name, original purple/yellow UI inspired by Eneba, EUR only, Steam, no duplicated nav/currency selector, actual reference-price discounts | DESIGN_SYSTEM |
+| D02 | Approved | Next.js/React/TS, Tailwind/customized shadcn, Go REST, Supabase PostgreSQL/Auth/Storage, monorepo, Vercel + Render targets; aligns assignment | ARCHITECTURE |
+| D03 | Approved | URL filters/search, guest cart survives login, price-change communication, idempotent checkout | REQUIREMENTS |
+| D04 | Approved | Digital game keys/gift cards, admin-managed sellers/offers/inventory, wishlist and demo seeded ratings, simulated payments | REQUIREMENTS |
+| D05 | Approved | 13 focused docs; separate progress, decisions and complete AI transcript; small Git commits, model/session selection and reviewer gates | AGENTS, ai-history/README |
+| D06 | Working default | Go modular monolith, distinct homepage query/endpoint per block rather than microservices | ARCHITECTURE |
+| D07 | Working default | Server-verified Supabase tokens and server-managed role; DB access via Go | ARCHITECTURE |
+| D08 | Working default | Integer EUR cents, key-derived stock, immutable purchase snapshots; atomic checkout lock + unique idempotency constraints | DATABASE |
+| D09 | Working default | Local guest cart, signed-in server cart and retry-safe merge; explicit quote and accept snapshot | DATABASE, API_CONTRACT |
+| D10 | Working default | REST v1 interface and bounded pagination, partial + fuzzy name search | API_CONTRACT |
+| D11 | Working default | Proposed color tokens/responsive values; validate mobile implementation, preserve approved direction | DESIGN_SYSTEM |
+| D12 | Working default | Core flows ahead of extensions, phased gates, isolated DB integration plus E2E | IMPLEMENTATION_PLAN, TESTING |
+
+Open validations: final mobile mockup exact values not confirmed; inspect existing repo/branch; verify free-tier options and actual auth setup before deploy; confirm deadline, transcript availability and any unrecorded final technical approvals. No decisions here indicate implementation completed.
+
+## Log template
+Append ID/date, status (proposed/approved/rejected/superseded), decision, alternatives considered, rationale, consequence, approving owner/reference, canonical doc/commit. For supersession reference prior ID and update canonical doc. Minor implementation details do not need an ADR.
