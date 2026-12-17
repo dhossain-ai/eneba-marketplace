@@ -61,14 +61,16 @@ function Purchases({ id }: { id?: string }) {
   const [page, setPage] = useState(1);
   const [data, setData] = useState<Summary[] | Detail | null>(null);
   const [error, setError] = useState("");
+  const [total, setTotal] = useState(0);
   useEffect(() => {
     let active = true;
     const path = id
       ? "/orders/" + encodeURIComponent(id)
       : `/orders?page=${page}&limit=12`;
-    request(path)
+    request(path, "GET", undefined, undefined, true)
       .then((result) => {
-        if (active) setData(result as Summary[] | Detail);
+        const response = result as { data: Summary[] | Detail; meta?: { total: number } };
+        if (active) { setData(response.data); setTotal(response.meta?.total ?? 0); }
       })
       .catch((e) => {
         if (active) setError(e.message);
@@ -104,7 +106,7 @@ function Purchases({ id }: { id?: string }) {
           </Link>
         ))}
         {page > 1 && <button onClick={() => change(page - 1)}>Previous</button>}
-        {data.length === 12 && (
+        {page * 12 < total && (
           <button onClick={() => change(page + 1)}>Next</button>
         )}
       </>
