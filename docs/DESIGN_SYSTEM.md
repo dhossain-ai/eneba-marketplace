@@ -31,3 +31,5 @@ Shell/Header/Search, navigation, banner, section heading/carousel or grid, Produ
 
 ## Validation gate
 Desktop concept direction approved; final mobile visual validation and exact tokens not confirmed in retrieved planning. Validate implementation screenshots at 320/390/768/1024/1440px with long names, price changes, filters, keyboard and slow/error states. Obtain owner approval for significant visual deviations; no extra design cycles for trivial adjustments.
+
+Homepage refinement: product grids show up to six items per section; card titles wrap, artwork titles fit their bounds, and card spacing is compact. Browser viewport checks at 390, 768 and 1440 CSS pixels showed no document overflow. Screenshots are in docs/screenshots/refined-{390,768,1440}.png.
