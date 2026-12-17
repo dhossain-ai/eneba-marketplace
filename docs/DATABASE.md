@@ -51,4 +51,31 @@ The cart row FOR UPDATE serializes checkout with PUT and merge. Checkout locks t
 
 PAID on the order records simulated success. Each snapshot stores title, platform, region, seller, quantity and unit cents. In offer order, each allocation selects unassigned keys by ascending key UUID with LIMIT and FOR UPDATE. A waiting buyer rechecks availability after the winner commits. Each conditional update must affect exactly the requested quantity. Only after all allocations does checkout delete the matching cart contents, verify the count and attach the order to the claim. Commit publishes everything together. A decline, shortage or statement error rolls back all writes. An uncertain commit requires the same request on retry.
 
-The API exposes no paid-item edits. Snapshot immutability and the rule against reassigning allocated codes depend on trusted database writers. Future inventory work must preserve them.
+The API exposes no paid-item edits. Order item snapshots are preserved by the write paths. Phase 6B also adds a database trigger that protects allocated key rows.
+
+
+## Phase 6B administration
+
+The admin API writes to the existing catalog and homepage tables. Platform and region are selected from existing reference rows. Seller ratings remain seeded demo data. An offer retains its original product and seller pair after creation. Product, seller, offer and homepage visibility use the existing active flags. Checkout continues to read the current eligibility, prices and stock and to write its existing purchase snapshots. Later catalog and offer edits preserve those snapshots.
+
+The database-wide unique constraint on `digital_keys.demo_code` detects repeated codes within an import or across offers. Go normalizes and inserts the batch in one transaction. If a code conflicts, Go rolls back the batch and returns a duplicate error without the code. Counts come from key allocation state. Active offers with 1–4 available keys are low stock, and zero available keys means out of stock. Migration `20261218000100_protect_allocated_demo_keys.sql` allows initial allocation and rejects later row updates and deletes. The admin API exposes count-only inventory and no key mutation endpoints beyond import.
+
+### Assign the first administrator
+
+1. Obtain owner approval for one dedicated operator account and verify the target Supabase environment. The operator creates and confirms their account through the existing Supabase Auth flow. Public sign-up creates a customer account.
+2. In the target project's Supabase Auth user list, independently verify the approved account's exact user UUID and confirmed email. Use the project's trusted SQL editor with an authorized database operator. Substitute the verified values in the single statement below. It changes only an exact, confirmed match. Confirm that the statement returns the expected UUID and role.
+
+   ```sql
+   insert into public.profiles (id, role)
+   select id, 'admin'
+   from auth.users
+   where id = '<approved-auth-user-uuid>'::uuid
+     and email = '<verified-operator-email>'
+     and email_confirmed_at is not null
+   on conflict (id) do update set role = excluded.role
+   returning id, role;
+   ```
+
+3. Sign in as the operator and open `/admin`. Confirm a separate customer remains denied. To revoke access, a trusted operator can update that exact profile UUID to `customer` after verifying the account and environment. Go checks the stored role on subsequent requests.
+
+Store any operator details privately. Apply the migration through normal environment review before enabling Phase 6B. The implementation and tests require no live role or inventory changes.

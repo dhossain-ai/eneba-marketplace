@@ -54,3 +54,20 @@ Manual browser acceptance remains required, using isolated test accounts and fic
 4. Add guest items, refresh, sign in from the cart, and verify merge, badge and checkout continuation. Repeat after email confirmation and with unavailable items. Exercise keyboard focus and all controls at 320px, 390px, tablet and desktop; check for overflow and capture screenshots without codes or credentials.
 
 Browser automation was not available in this session. Earlier registration quota, earlier browser acceptance, transcript review, dependency and release gates remain open.
+
+
+## Phase 6B administration
+
+Use two fresh disposable PostgreSQL databases with the minimal `auth.users` fixture and `anon` and `authenticated` roles, then apply all repository migrations to each. The existing cart and checkout suites use `KEYDISTRICT_TEST_DATABASE_URL`. The admin mutation suite uses a different database set in `KEYDISTRICT_ADMIN_TEST_DATABASE_URL`. The suites use fixed fixture IDs and perform real writes, including simulated orders, so use fresh databases for each run. They skip when their corresponding variable is unset.
+
+Phase 6B verification on PostgreSQL 17 Alpine used two separate databases in a loopback-only Docker container. `go test -count=1 -v ./...` passed, including customer and anonymous rejection across the admin routes, client profile write denial, catalog creation and editing, offer and invalid-input checks, atomic duplicate rejection, allocated key update and delete rejection, snapshot and owner isolation checks, banner ordering and visibility, and best-seller and deal propagation through public endpoints. `go vet ./...`, `npm run lint`, `npm run typecheck`, `node --test tests/*.test.mjs` (9 tests) and `npm run build` passed. The frontend build used placeholder public settings. The tests used signed test JWTs and separate PostgreSQL databases.
+
+### Outstanding browser acceptance
+
+Run in an isolated environment using authorized disposable admin and customer accounts.
+
+- Open `/admin` signed out, then sign in as a customer and confirm access is denied. Sign in as an admin, switch accounts or sign out in another tab, and confirm the workspace clears.
+- Navigate all seven sections at 320, 390, 768 and desktop widths. Check keyboard focus, horizontal table scrolling, long product names, form errors, loading and retry states, and status announcements.
+- Create and edit a product and seller, add an offer, change its price, import fictional keys and retry a duplicate import. Confirm low/out-of-stock labels and verify the new price and availability as a customer.
+- Complete one simulated purchase, then deactivate catalog records. Confirm the admin listing shows the original products, sellers and totals and the customer receipt retains its key and snapshots.
+- Add and reorder banners and product placements, hide a visible item, then reload the storefront and verify the rendered change. The existing storefront renders up to six products per section and uses a single banner on narrow screens.

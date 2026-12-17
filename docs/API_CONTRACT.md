@@ -23,9 +23,9 @@ Working defaults; implement with typed frontend clients and documented examples.
 | GET /wishlist | Customer | saved products |
 | PUT /wishlist/{productId} | Customer | idempotent add |
 | DELETE /wishlist/{productId} | Customer | idempotent remove |
-| GET/POST/PATCH /admin/products, /admin/sellers, /admin/offers | Admin | list/create/update with IDs on PATCH; deactivate instead of destructive delete |
-| GET/POST /admin/offers/{id}/keys | Admin | counts/masked listings, import demo keys; never list purchased raw codes |
-| GET/PATCH /admin/home/{section} | Admin | ordered content management |
+| GET/POST/PUT /admin/products, /admin/sellers, /admin/offers | Admin | list/create/update with IDs on PUT; deactivate instead of destructive delete |
+| GET/POST /admin/offers/{id}/keys | Admin | inventory counts and fictional key import |
+| GET/POST/PUT /admin/home/… | Admin | ordered content management |
 | GET /admin/orders | Admin | view order metadata; no raw keys required |
 
 Sign-up, sign-in, session refresh and sign-out use Supabase Auth SDK; not duplicate password handling in Go. Admin privileges never granted by registration payload.
@@ -59,3 +59,23 @@ Authenticated routes use `Cache-Control: no-store`. POST /checkout uses the snap
 201 and replay 200 return `data: {order_id,status:"PAID",total_cents,currency:"EUR"}`. SHA-256 covers the parsed request sorted by normalized offer ID including the decline flag. A different valid payload for a committed actor/key returns 409 IDEMPOTENCY_CONFLICT. Failed transactions retain no claim. Other 409 codes include CART_CHANGED, PRICE_CHANGED, STOCK_UNAVAILABLE, PAYMENT_FAILED and TOTAL_TOO_LARGE. Invalid input returns 400, invalid authentication 401. On network failure or 503 retain the same key and payload. The cart page saves these in per-account sessionStorage before submission. A new review after definitive rejection starts a new attempt.
 
 GET /orders returns newest first with `data` summaries (receipt fields plus created_at) and `meta` page, limit and total. Default page 1, limit 12, maxima 10000 and 100. GET /orders/{id} returns one summary with items containing offer_id, product_title, platform_label, region_label, seller_name, unit_price_cents, quantity and keys. Invalid, missing and other-owner IDs return 404. Only this detail response contains codes.
+
+
+## Phase 6B admin API
+
+All paths below start with `/api/v1/admin`. Go verifies the Supabase bearer token and looks up `public.profiles.role` on every request. Signed-in customers and users without a profile receive 403. Missing or invalid tokens receive 401. Responses carry `Cache-Control: no-store`. `GET /check` returns `data: {admin: true}` for authorized users.
+
+| Path | Methods | Fields and behavior |
+|---|---|---|
+| `/overview` | GET | Counts for active products and sellers, all paid orders, plus available keys and low/out-of-stock offers among active products, sellers and offers. |
+| `/classifications` | GET | Supported platforms and regions with IDs, slugs and labels, including values unused by active products. |
+| `/products`, `/products/{id}` | GET list, POST create, PUT update | `slug`, `title`, `description`, `kind`, `platform_id`, `region_id`, nullable `artwork_url` and `reference_price_cents`, and `active`. The list includes platform and region labels. |
+| `/sellers`, `/sellers/{id}` | GET list, POST create, PUT update | `display_name` and `active`. The list also includes read-only `rating_demo`. |
+| `/offers`, `/offers/{id}` | GET list, POST create, PUT update | Create with `product_id`, `seller_id`, positive integer `price_cents` and `active`. Updates accept price and active status. The list includes product and seller names, eligibility and key counts. |
+| `/offers/{id}/keys` | GET, POST | GET returns `available_quantity` and `allocated_quantity`. POST accepts `{keys: [...]}` and returns `{imported: n}`. One duplicate aborts the entire batch with 409. |
+| `/orders` | GET | Latest first, 25 orders per page. Optional `page` from 1 to 10000 and `ref` for a case-insensitive UUID prefix. Includes ID, timestamp, status, currency, total and item snapshots with product, seller, quantity and unit cents. Returns pagination metadata. |
+| `/home/banners`, `/home/banners/{id}` | GET list, POST create, PUT update | `title`, nullable `image_url`, `target_path`, nonnegative integer `sort_order` and `active`. The target accepts `/`, `/products` and `/products/{slug}`. |
+| `/home/best-sellers`, `/home/deals` | GET | Lists product placements, including hidden placements and placements whose product is inactive. |
+| `/home/{section}/{productId}` | PUT | Adds or updates the placement with `sort_order` and `active`. Section accepts `best-sellers` or `deals`. |
+
+Collection endpoints other than orders return the complete administrative list for the demo catalog. Updates submit the editable fields as a single record. Creates return 201 with `data.id` and updates return 200 with `data.id`. Invalid JSON or unsupported fields return 400, invalid field values or references return 422, missing records return 404, and uniqueness conflicts return 409. Artwork accepts local image paths and HTTPS references that fit the storefront image fields. Inventory import accepts 1–200 fictional codes per request, trimmed and uppercased before validation. Each begins with `DEMO-`, consists of hyphen-separated alphanumeric segments and is at most 64 characters. Orders use existing purchase snapshots. Admin API responses omit raw key values and order owner identifiers.

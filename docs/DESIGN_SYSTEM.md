@@ -37,3 +37,8 @@ Homepage refinement: product grids show up to six items per section; card titles
 ## Phase 6A account experience (2026-12-17)
 
 The account page uses the existing Supabase session and Go order endpoints, shows the session email and three most recent order summaries, and links to owner-protected order details for keys. Account navigation is shared with the cart control. Sign-in and registration use one form on the account and cart pages; confirmation redirects require the target site URL to be allowed in Supabase Auth. Local return paths are validated; the existing cart merge and checkout flow remain authoritative. Browser and accessibility acceptance remains pending as documented in TESTING.
+
+
+## Phase 6B admin interface
+
+The `/admin` workspace uses the existing KeyDistrict purple surfaces and yellow primary actions. Its sidebar becomes wrapping navigation on narrow screens. Management tables preserve column labels in a keyboard-focusable scrolling region. Stock and visibility states use text labels, form errors appear beside the save controls, and successful writes refresh the affected list. The order view presents immutable purchase facts. The storefront keeps its existing layouts and homepage sections.

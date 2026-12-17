@@ -77,3 +77,10 @@ Phase 6A `01a285d9-d609-7bd3-b207-257a04a972b1` raw rollout was recopied to the 
 ## Phase 8A.2 deployment conversation (2026-12-17)
 
 Session `01a285ea-73d7-74b3-a287-10742cce49db` has a private message extract and original request attachment under `KeyDistrict-AI-History` as `2026-12-17-phase8a2-messages.md` and `2026-12-17-phase8a2-request.txt`. The extract excludes tool events and unrelated browser observations and redacts login codes. Refresh the extract after closure to include the final response. Review completeness before submission. Earlier transcript gaps remain.
+
+
+## Phase 6B archive update (2026-12-18)
+
+- The previous closed Codex rollout `01a285ea-73d7-74b3-a287-10742cce49db` includes the GitHub Actions continuation and ends with a final answer. Recaptured the raw rollout and verbatim text messages privately as `2026-12-18-vercel-actions-raw.jsonl` and `2026-12-18-vercel-actions-messages.md`.
+- Phase 6B rollout `01a28618-ed11-7310-8273-dbd21f36ef60` has private active snapshots `2026-12-18-phase6b-raw.jsonl` and `2026-12-18-phase6b-messages.md`. Recapture after closure to include the final answer.
+- Evidence remains under the existing private KeyDistrict AI history directory. Review coverage and sensitive material before submission. Earlier gaps remain open.
