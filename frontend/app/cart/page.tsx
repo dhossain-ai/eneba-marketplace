@@ -115,12 +115,14 @@ function CartContents() {
   async function pay(fail = false) {
     if (!session || busy.current || (!pending && !quote?.ready)) return;
     busy.current = true;
+    let submitted = false;
     setPaying(true);
     setMessage("");
     try {
       const attempt = pending ?? purchaseAttempt(quote!.items, fail);
       sessionStorage.setItem(storageKey, JSON.stringify(attempt));
       setPending(attempt);
+      submitted = true;
       const result = (await request(
         "/checkout",
         "POST",
@@ -146,7 +148,9 @@ function CartContents() {
         setMessage(e.message);
       } else {
         setMessage(
-          "Payment outcome unknown. Check your orders or retry this same attempt.",
+          submitted || pending
+            ? "Payment outcome unknown. Check your orders or retry this same attempt."
+            : "Checkout could not start. Enable tab storage to allow safe retries.",
         );
       }
       busy.current = false;
@@ -433,8 +437,10 @@ function CartContents() {
           </>
         )}
         {message && <p role="status">{message}</p>}
+        {session && message && !pending && (
+          <button onClick={() => window.location.reload()}>Refresh cart</button>
+        )}
       </main>
     </>
   );
 }
-
