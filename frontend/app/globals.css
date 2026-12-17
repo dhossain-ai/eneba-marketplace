@@ -9,3 +9,6 @@
 @media(max-width:350px){.header-actions{gap:5px}.brand>span:last-child{font-size:13px}.labels span{font-size:10px}}
 @media(prefers-reduced-motion:reduce){.product-card,.skeleton-card{transition:none;animation:none}}
 
+
+/* Homepage refinements */
+html,body{min-width:0}.header-main,.search,.product-card,.banner,.banner-content{min-width:0}.search button{flex:0 0 50px}.section-heading h2{font-weight:800;letter-spacing:-.02em}.section-heading{align-items:center;margin-bottom:20px;gap:12px}.section-heading a{white-space:nowrap}.card-content h3{display:block;min-height:0;overflow:visible;overflow-wrap:anywhere;margin:10px 0 0}.price{margin-top:10px}.cover{aspect-ratio:4/4.5}.cover img{object-fit:cover}.banner-content{background:linear-gradient(90deg,#211039e8,#211039b8 75%,transparent);width:100%;max-width:70%}.banner h2{font-weight:800}.product-grid{align-items:stretch}@media(max-width:760px){.header-main{grid-template-columns:minmax(0,1fr) auto}.banner-content{max-width:85%}}@media(max-width:520px){.product-grid,.skeleton-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.product-card{min-width:0}.price{gap:4px}.banner-content{max-width:90%}.section-heading h2{font-size:21px}}
