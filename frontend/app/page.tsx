@@ -1,12 +1,11 @@
 "use client";
 import {useEffect,useState} from "react";
-import {createClient,type SupabaseClient} from "@supabase/supabase-js";
+
 import Link from "next/link";
-import {CartLink} from "./cart-store";
+import {CartLink,supabase} from "./cart-store";
 import {BannerCard,ProductCard,type Banner,type Product} from "./components";
 const api=process.env.NEXT_PUBLIC_API_BASE_URL??"http://localhost:8080";
-const url=process.env.NEXT_PUBLIC_SUPABASE_URL,key=process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY;
-const supabase:SupabaseClient|null=url&&key?createClient(url,key):null;
+
 type State<T>={loading:boolean;data:T[];error:boolean};
 function useSection<T>(path:string){const [state,setState]=useState<State<T>>({loading:true,data:[],error:false});useEffect(()=>{const controller=new AbortController();fetch(`${api}/api/v1/home/${path}`,{signal:controller.signal}).then(async r=>{if(!r.ok)throw Error();return (await r.json()).data as T[]}).then(data=>setState({loading:false,data,error:false})).catch(()=>{if(!controller.signal.aborted)setState({loading:false,data:[],error:true})});return()=>controller.abort()},[path]);return state}
 function Products({state,label}:{state:State<Product>;label:string}){if(state.loading)return <div className="skeleton-grid" role="status" aria-label={`Loading ${label}`}>{Array.from({length:6},(_,i)=><div className="skeleton-card" key={i}/>)}</div>;if(state.error)return <p className="status-box" role="alert">{label} are unavailable right now. Please try again later.</p>;if(!state.data.length)return <p className="status-box">No {label.toLowerCase()} are available right now.</p>;return <div className="product-grid">{state.data.slice(0,6).map(p=><ProductCard key={p.id} product={p}/>)}</div>}
