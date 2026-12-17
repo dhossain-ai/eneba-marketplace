@@ -113,3 +113,13 @@ GPT-6 Codex session `01a28618-ed11-7310-8273-dbd21f36ef60`. Implemented the Go a
 Verification passed with `go test -count=1 -v ./...` on two disposable PostgreSQL 17 databases, `go vet ./...`, frontend lint, type checking, production build with placeholder public settings, and nine existing frontend tests. The integration suites covered authorization, catalog updates, inventory import and allocation integrity, checkout and receipt isolation, and homepage propagation. Browser acceptance and real Supabase sign-in for Phase 6B remain open. Next action is the isolated browser checklist in TESTING, followed by review of the migration and first-admin procedure before any deployment.
 
 Phase 6B is on `feature/phase-6b`, based on `origin/main` at `b154168`. The deferred commits `017de41` and `e51d573` are preserved on local `deployment/vercel-deferred`; the original checkout retains its local `.gitignore` edit and `.vercel/` directory. The previous closed deployment session was recaptured privately. The Phase 6B records are active snapshots and require a final recapture after closure. Earlier transcript coverage gaps remain listed in the history index.
+
+## Phase 6B integration (2026-12-18)
+
+GPT-6.1 Codex. Product updates now retain the existing slug, and the admin editor displays it read-only after creation. Targeted isolated PostgreSQL admin and checkout integration tests passed. Frontend lint and typecheck passed. Supabase linked migration 20261218000100 applied successfully; migration history matches and the allocated-key trigger was verified enabled. No purchase, key allocation, account, or role was changed.
+
+The integrated application commit f4a9880 was pushed to origin/main. The original main checkout remains on the two deferred deployment commits with its pre-existing local changes; deployment/vercel-deferred preserves those commits. The integration worktree uses integration/phase-6b.
+
+Vercel CLI deploy failed with “Not authorized” while signed in as shahadat99x. The stable frontend /admin returned 404. Render health, homepage content, catalog, product and offers returned 200, and unsigned /admin/check returned 401, but the new /admin/overview returned 404 during the initial check. Render's deployment of the new backend requires verification. The existing account and storefront pages returned 200. No administrator was created.
+
+The prior Phase 6B rollout was recopied privately, though its last visible assistant phase was commentary and completeness requires review. This session requires private capture after closure. Next action is restore Vercel access to the existing eneba6/keydistrict project, deploy the integrated frontend, verify Render has deployed f4a9880, and repeat the Phase 6B live smoke checks.
