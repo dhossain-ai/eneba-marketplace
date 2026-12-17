@@ -62,20 +62,7 @@ func (a API) Handler() http.Handler {
 		w.Header().Set("Cache-Control", "no-store")
 		write(w, 200, map[string]any{"data": map[string]string{"id": sub, "role": role}})
 	})
-	mux.HandleFunc("GET /api/v1/admin/check", func(w http.ResponseWriter, r *http.Request) {
-		sub, err := a.Auth.Verify(r.Context(), r.Header.Get("Authorization"))
-		if err != nil {
-			write(w, 401, map[string]any{"error": map[string]string{"code": "UNAUTHORIZED", "message": "Valid sign-in required"}})
-			return
-		}
-		var role string
-		err = a.DB.QueryRow(r.Context(), `select role from public.profiles where id=$1`, sub).Scan(&role)
-		if err != nil || role != "admin" {
-			write(w, 403, map[string]any{"error": map[string]string{"code": "FORBIDDEN", "message": "Admin role required"}})
-			return
-		}
-		write(w, 200, map[string]any{"data": map[string]bool{"admin": true}})
-	})
+	mux.Handle("/api/v1/admin/", a.adminRoutes())
 	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		w.Header().Add("Vary", "Origin")
 		for _, allowed := range strings.Split(a.Origin, ",") {
