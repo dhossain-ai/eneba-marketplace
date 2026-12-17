@@ -1,5 +1,8 @@
 # Design system — KeyDistrict
 
+## Phase 2 implementation (2026-12-17)
+The storefront uses semantic CSS variables in `frontend/app/globals.css` for background, surfaces, borders, text and yellow CTA. Shared `ProductCard`, `PriceDisplay` and `BannerCard` are in `frontend/app/components.tsx`. Product sections use a six column desktop grid, four columns below 1100px, three below 760px and two below 520px. Original SVG covers and banner art are under `frontend/public`. Prices use EUR formatting; discount labels are computed from the API's stored reference and lowest available offer prices. The header has one search field and one navigation row. Account controls retain the Phase 1 Supabase flow. Screenshots: `docs/screenshots/phase2-desktop.png` and `phase2-mobile.png`. The mobile Chrome capture appears cropped from a wider layout, so a true device-emulated 390px review remains open.
+
 ## Confirmed direction
 Original KeyDistrict brand; distinct Eneba-inspired gaming marketplace. Purple identity with yellow CTAs, strong information hierarchy, dense but readable desktop catalog, restrained radii, consistent spacing, compact portrait cover images, authentic price hierarchy. Avoid excessive gradients, animation and redundant navigation. EUR only. Steam activation available. Show actual stored reference-price comparisons only when higher than current price. No Eneba logo/name as customer-facing branding.
 

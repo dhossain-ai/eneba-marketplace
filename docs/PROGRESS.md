@@ -1,5 +1,12 @@
 # Progress — read first after AGENTS.md
 
+## Phase 2 implementation (2026-12-17)
+Implemented Go database-backed `/api/v1/home/banners`, `/best-sellers`, and `/deals`, using active rows and purchasable offer prices. Added eight fictional demo products, original local SVG artwork and two banners through idempotent seed SQL; applied the seed directly to the linked development database after `supabase db push --include-seed` only updated its seed hash. Replaced the technical frontend with responsive KeyDistrict homepage and shared pricing/card/banner components. The Phase 1 account flow remains present.
+
+Verification: Go `go test ./...` passed. Frontend `npm run lint`, `typecheck`, `build` passed after fixing one lint error; final lint must be rerun after replacing the cover image element. Live API returned 2 banners, 7 best sellers and 7 deals, with first product at 1799 cents; frontend returned HTTP 200 and a desktop screenshot visibly rendered database content. Chrome mobile screenshot was cropped from a wider viewport and does not prove a true 390px layout. Controlled data update test, explicit empty/error browser checks and end-to-end account browser retest remain pending. Public registration still awaits Supabase email quota relief; npm audit still has 3 earlier findings. Full AI transcript capture remains pending per `docs/ai-history/README.md`.
+
+Exact next action: finish targeted Phase 2 verification of responsive viewport, data mutation propagation, empty/error states and auth browser behavior before accepting this milestone. Phase 3 has not begun.
+
 Last updated: 2026-12-17. Phase 1 code and remote development database foundation are implemented; end-to-end Go/database/auth checks remain pending a local database connection string.
 
 ## Current status
