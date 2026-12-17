@@ -1,26 +1,17 @@
 # Progress — read first after AGENTS.md
 
-Last updated: 2026-12-17 (documentation baseline). Owner reports repo connected to GitHub; repo path, branch, remote, history and existing implementation not inspected in this documentation workspace. No code/tests/deploy verified. Do not assume empty repo.
+Last updated: 2026-12-17. Phase 1A foundation implemented; Go runtime verification blocked because Go is unavailable on this workstation.
 
 ## Current status
-- Planning: assignment brief read; approved scope, brand, customer journey, stack and 13-file structure recorded. Working technical defaults identified in DECISIONS; not all earlier exact details recoverable. Mobile visual validation pending.
-- Phase 0: baseline docs prepared; owner extraction/review/commit pending.
-- Phases 1–8: not verified/not started in this record; inspect actual repo at handoff.
-- Public URL, test results, commit hashes, demo credentials: not yet recorded.
-- AI history: planning/review conversations identified, full exports not available in this bundle. Capture existing conversations and all future sessions separately; see ai-history/README.md. Never claim these docs are the full history.
+- Documentation baseline committed (`775a45b`).
+- Frontend and Go API foundation implemented; frontend lint, typecheck and production build completed.
+- Backend formatting, vet, tests, live health request and browser-to-backend connectivity remain unverified until Go is installed.
+- npm install reported 3 vulnerabilities (2 high, 1 critical); no automatic audit fix applied.
+- AI transcript: this session's full export is not accessible to this agent; coverage is not captured. Do not treat this progress entry as transcript. Earlier planning/review coverage remains pending as documented in ai-history README.
 
-## Next action
-Owner extracts this archive at repository root after checking existing files, reviews working defaults/overwrites, and confirms deadline. Start fresh coding session with AGENTS, PROGRESS, ARCHITECTURE, DEPLOYMENT and relevant DECISIONS. Ask agent to inspect git status/remote and existing project, validate docs compatibility, then implement only Phase 1A bootstrap per IMPLEMENTATION_PLAN (report existing work before changes). Routine coding model, medium reasoning; technical partner reviews diff/build/test evidence before auth/schema tasks. Capture transcript from first prompt.
-
-## Handoff record (append after each task)
-- Date/time (timezone), task ID/title, phase, actual model/reasoning, session ID/link/transcript path
-- Goal and acceptance criteria; docs and code changed; branch and commit(s) or uncommitted status
-- Verification: commands/results, manual checks/evidence; skipped/failing checks and reason
-- Decision IDs or docs updated; limitations/risks; reviewer outcome (pending/accepted/rework)
-- Full transcript capture status and gaps; next focused action with exact prerequisites
-- No secrets or raw purchased keys. Keep an accurate compact current status at top; retain essential history below. Large logs/screenshots referenced by path, not pasted here.
-
-## Task records
-| Date | Task | Outcome | Verification | Next |
-|---|---|---|---|---|
-| 2026-12-17 | Documentation baseline | 13 docs authored; pending owner review | Archive structure checked separately; no app tests | Phase 0 review, then Phase 1A |
+## Phase 1A record
+Date: 2026-12-17. Task: project foundation. Branch: main.
+Files: root ignore/setup docs, frontend Next app and lockfile, backend Go API and health test.
+Verification: `npm --prefix frontend run lint` exit 0 (one config warning); `npm --prefix frontend run typecheck` exit 0; `npm --prefix frontend run build` exit 0. `go version` failed because command is not recognized. No backend checks or live connectivity test run.
+Limitations: install Go 1.23+ and rerun required Go checks/integration. Frontend-backend runtime connectivity is not yet demonstrated.
+Next: install Go 1.23+, run `gofmt -w cmd internal`, `go vet ./...`, `go test ./...`, launch API and verify `/healthz`, then launch frontend and verify status.
