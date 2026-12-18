@@ -109,3 +109,6 @@ The current visible user request was copied privately as `2026-12-18-phase7a-vis
 ## Phase 7B AI history (2026-12-18)
 
 Antigravity session `9bcf8b8e-20da-4cfa-8eca-fa63e50bc4f9` raw `transcript.jsonl` and `transcript_full.jsonl` were copied privately into KeyDistrict-AI-History. Current Codex session `01a288bf-fa5d-7d91-8c8f-6823ec0e37f3` active raw snapshot `2026-12-18-phase7b-raw.jsonl` was copied privately; recapture after closure to include the final response. The separate ChatGPT image-generation conversation is unavailable in the local Codex archive; owner export remains pending. Earlier coverage gaps and private review remain pending.
+
+## Phase 7D capture (2026-12-18)
+The previous closed integration rollout 01a28985-324c-7dd0-9b8c-5b8fc5d38839 and current active rollout 01a289b9-0a52-7ac2-a7a8-b88c33d5ab66 were privately copied to the KeyDistrict-AI-History directory as 2026-12-18-phase7c-integration-closed-raw.jsonl and 2026-12-18-phase7d-active-raw.jsonl. The exact Phase 7D attachment is also preserved as 2026-12-18-phase7d-request.txt. Current session requires recapture after closure, and private review for completeness and sensitive material. Earlier missing planning and image-generation conversations remain pending. Raw transcripts are private and excluded from Git.

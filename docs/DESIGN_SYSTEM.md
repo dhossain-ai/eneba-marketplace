@@ -162,3 +162,9 @@ Moss & Moon was absent from the source archive; its existing SVG remains. All or
 ## Phase 7C discovery (implementation checkpoint)
 
 Autocomplete uses the existing catalog endpoint, debounces requests and cancels obsolete queries. Catalog filters use collapsible groups and a native mobile modal; customer-entered decimal EUR values are converted to integer cents in URL parameters. Product details display an explicitly selected seller and bounded quantity. See PROGRESS for incomplete acceptance.
+
+## Phase 7D customer experience
+
+The customer cart uses original cover artwork, seller and available platform/region metadata, a bounded 44px quantity stepper, unit and line prices, and a separate order summary. At narrow widths the summary follows stacked line cards. Guest resolution continues to gate totals. The guest checkout action goes through the branded account form with a safe return path. Auth forms have password visibility, submit feedback and existing confirmation handling. Account overview shows recent receipt summaries and account details. Orders & Library leads to protected purchased-product details with initially masked demo keys and copy confirmation. The order contract has no product slug or artwork URL in immutable purchase snapshots, so order details use the stored product, platform, region and seller labels without joining a current catalog record. Shared purple surfaces, yellow primary actions, Montserrat, existing artwork, focus and reduced-motion styles are retained.
+
+Checkout review aligns item totals with price and inventory warnings and uses a primary simulated payment action and secondary decline test action. Interrupted attempts retain and replay the existing per-account session-storage snapshot. See TESTING for fixture and isolated database acceptance.
