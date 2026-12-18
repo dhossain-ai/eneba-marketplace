@@ -3,7 +3,7 @@ import Link from "next/link";
 import { usePathname, useSearchParams } from "next/navigation";
 import { Suspense } from "react";
 import { CartLink } from "./cart-store";
-import { Icon } from "./icons";
+import Search from "./search";
 
 const categories = [
   { href: "/products?kind=game_key", label: "All games", key: "kind", value: "game_key" },
@@ -12,13 +12,6 @@ const categories = [
   { href: "/products?sort=price_asc", label: "Deals", key: "sort", value: "price_asc" },
 ];
 
-function Search({ query = "" }: { query?: string }) {
-  return <form className="search" action="/products" role="search">
-    <label className="sr-only" htmlFor="global-search">Search games and gift cards</label>
-    <input id="global-search" name="q" key={query} defaultValue={query} placeholder="Search games, gift cards and more" />
-    <button type="submit" aria-label="Search"><Icon name="search" /></button>
-  </form>;
-}
 function CatalogSearch() {
   const params = useSearchParams();
   return <Search query={params.get("q") ?? ""} />;
