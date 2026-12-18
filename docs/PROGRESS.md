@@ -193,3 +193,16 @@ Product card SVGs are passed to Next Image with width 400 and height 560, `unopt
 ## Phase 7A integration AI history
 
 The prior closed visual acceptance conversation remains archived privately as the request attachment, Playwright script and results. Its full rollout was unavailable in the local session store, as noted in the existing history index. This integration conversation and final response require the normal private recapture after the session closes. No missing conversation text was reconstructed.
+
+## Phase 7B artwork generation (partial — quota limited, 2026-12-18)
+
+Gemini 4 Hydrogen (Medium), session `9bcf8b8e-20da-4cfa-8eca-fa63e50bc4f9`, branch `feature/phase-7b-artwork` (from `origin/main` at `2dacbfc`). Artwork-only task: no application logic, CSS, database records, migrations, or existing SVG artwork were modified.
+
+- **AI-generated provenance:** Generated using the `image-generator` subagent powered by Nano Banana (`generate_image`), then center-cropped to exact 5:7 (`750×1050`) and encoded to WebP (`quality=88`, `method=6`) via Python Pillow (`LANCZOS`).
+- **Completed assets:**
+  - `frontend/public/covers/nebula-quest-demo.webp` — `750×1050` (5:7), `107.0 KB`
+  - `frontend/public/covers/orbit-fall.webp` — `750×1050` (5:7), `170.7 KB`
+- **Verification:** Both `.webp` files were visually inspected via `read_file` for exact title spelling (`NEBULA QUEST`, `ORBIT FALL`), safe central/lower-central title placement under an 8:9 center crop, absence of logos/badges/watermarks/prices, and exact `750×1050` dimensions.
+- **Quota limitation / remaining assets:** After generating `nebula-quest-demo` and `orbit-fall`, `generate_image` hit `HTTP 429 RESOURCE_EXHAUSTED` with a ~5-hour cooldown (`4h58m26s`). Per instructions, no placeholder or SVG/CSS substitutes were created. Remaining ungenerated assets (14 total): `ember-vault.webp`, `moss-and-moon.webp`, `chrome-horizon.webp`, `echoes-of-aster.webp`, `lantern-isle.webp`, `rift-runner.webp`, `solar-drift.webp`, `starlight-pass.webp`, `quiet-frontier.webp`, `lost-circuit.webp`, `arcade-credit-10.webp`, `arcade-credit-25.webp`, and widescreen banners `nebula.webp`, `ember.webp`.
+- **AI history:** Transcript is stored locally at `C:\Users\mdsha\.gemini\antigravity\brain\9bcf8b8e-20da-4cfa-8eca-fa63e50bc4f9\.system_generated\logs\transcript.jsonl` (private, outside Git) and requires owner export/recapture after session close per `docs/ai-history/README.md`.
+- **Exact next action:** Once the Nano Banana image-generation quota resets (~5 hours), resume on `feature/phase-7b-artwork` to generate the remaining 7 featured covers, 2 banners, 3 catalog covers, and 2 gift cards, then proceed to portrait card layout integration.
