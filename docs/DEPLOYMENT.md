@@ -30,3 +30,7 @@ Live checks passed for both HTTPS services, Render health and database-backed ho
 ## Phase 6B deployment status (2026-12-18)
 
 The linked Supabase migration 20261218000100 was applied and the allocated-key trigger verified enabled. Application commit f4a9880 was pushed to main. The existing Vercel CLI identity returned “Not authorized” when deploying to the linked project, so the stable frontend did not receive the new admin page. The Render API initially returned 404 for the new admin overview route and its updated deployment requires verification. Follow the first-administrator procedure in DATABASE.md after the owner identifies and authorizes the target account.
+
+## Phase 6B deployment completion (2026-12-18)
+
+Vercel deployment dpl_6CjrrRNsLJmwRFQycRv7gjqQB5oC is READY on the existing production domain, built from tracked frontend files at 70f801f through the authorized Vercel connection. The local CLI account could not access that project. Render deployment dep-dcieh85bedkc73ek3ukg is live at the same commit, triggered manually after the configured automatic commit deployment did not appear. Investigate the automatic trigger before relying on future backend deploys. Live smoke results and remaining browser checks are recorded in PROGRESS and TESTING.

@@ -123,3 +123,11 @@ The integrated application commit f4a9880 was pushed to origin/main. The origina
 Vercel CLI deploy failed with “Not authorized” while signed in as shahadat99x. The stable frontend /admin returned 404. Render health, homepage content, catalog, product and offers returned 200, and unsigned /admin/check returned 401, but the new /admin/overview returned 404 during the initial check. Render's deployment of the new backend requires verification. The existing account and storefront pages returned 200. No administrator was created.
 
 The prior Phase 6B rollout was recopied privately, though its last visible assistant phase was commentary and completeness requires review. This session requires private capture after closure. Next action is restore Vercel access to the existing eneba6/keydistrict project, deploy the integrated frontend, verify Render has deployed f4a9880, and repeat the Phase 6B live smoke checks.
+
+## Phase 6B deployment completion (2026-12-18)
+
+GPT-6.1 Codex. The linked Vercel CLI account lacked access to the existing project. The authorized Vercel connection deployed tracked frontend files from main commit 70f801f to the existing keydistrict project. Deployment dpl_6CjrrRNsLJmwRFQycRv7gjqQB5oC is READY and assigned to https://keydistrict.vercel.app. Existing project settings and environment values were retained.
+
+Render was configured for automatic deploys from main, but its deployment history showed no automatic deployment for the integrated backend. A manual deployment of commit 70f801f to the existing service succeeded and is live as dep-dcieh85bedkc73ek3ukg. The cause of the missing automatic deployment remains unverified.
+
+Live HTTP checks returned 200 for storefront, catalog, admin and account pages, API health, homepage banners, product catalog, Nebula product detail and offers. Anonymous admin overview, admin check and orders returned 401. No production purchase or administrator assignment was made. Authenticated admin interaction and the browser acceptance checklist remain unverified. Next action is investigate the Render automatic deployment trigger separately and complete isolated browser acceptance. Current session transcript snapshot remains private and needs recapture after closure.
