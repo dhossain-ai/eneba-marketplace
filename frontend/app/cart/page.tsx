@@ -4,13 +4,12 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import {
   api,
-  CartLink,
   useCart,
   type Offer,
   type Item,
 } from "../cart-store";
 import { AuthForm } from "../auth-form";
-import { subtotal } from "../cart-logic";
+import { subtotal, guestResolutionReady } from "../cart-logic";
 import { euros, type Product } from "../components";
 type GuestLine = {
   item: Item;
@@ -47,10 +46,12 @@ function CartContents() {
     removeUnresolved,
     request,
   } = useCart();
-  const [resolved, setResolved] = useState<GuestLine[]>([]),
+  const [resolution, setResolution] = useState<{ items: Item[]; lines: GuestLine[] } | null>(null),
     [checking, setChecking] = useState(false),
     [message, setMessage] = useState(""),
     [quote, setQuote] = useState<Quote | null>(null);
+  const guestReady = guestResolutionReady(loading, guest, resolution?.items);
+  const resolved = guestReady && resolution?.items === guest ? resolution.lines : [];
   useEffect(() => {
     let active = true;
     if (session) return;
@@ -80,7 +81,7 @@ function CartContents() {
         }
       }),
     ).then((x) => {
-      if (active) setResolved(x);
+      if (active) setResolution({ items: guest, lines: x });
     });
     return () => {
       active = false;
@@ -181,15 +182,6 @@ function CartContents() {
   }
   return (
     <>
-      <header className="site-header">
-        <div className="header-main shell">
-          <Link className="brand" href="/">
-            KEY<span>DISTRICT</span>
-          </Link>
-          <Link href="/products">Browse products</Link>
-          <CartLink />
-        </div>
-      </header>
       <main className="shell detail-page">
         <h1>Your cart</h1>
         {session && (
@@ -225,7 +217,7 @@ function CartContents() {
             </button>
           </section>
         )}
-        {loading && <p>Loading cart…</p>}
+        {(loading || (!session && !guestReady)) && <p className="status-box" role="status">Loading cart…</p>}
         {error && <p role="alert">{error}</p>}
         {session
           ? lines.map((i) => (
@@ -300,10 +292,13 @@ function CartContents() {
                 </button>
               </div>
             ))}
-        {!session && !loading && (
+        {!session && guestReady && resolved.some(r => r.error) && (
+          <p className="status-box" role="alert">Subtotal unavailable. Refresh to check current prices and stock.</p>
+        )}
+        {!session && guestReady && !error && !resolved.some(r => r.error) && (
           <p>Available items subtotal: {euros(subtotal(resolved))}</p>
         )}
-        {!loading && (session ? lines.length === 0 : guest.length === 0) && (
+        {!loading && !error && (session ? lines.length === 0 : guestReady && guest.length === 0) && (
           <p>
             Your cart is empty. <Link href="/products">Explore products</Link>
           </p>
