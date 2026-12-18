@@ -9,7 +9,7 @@ const categories = [
   { href: "/products?kind=game_key", label: "All games", key: "kind", value: "game_key" },
   { href: "/products?platform=steam", label: "Steam", key: "platform", value: "steam" },
   { href: "/products?kind=gift_card", label: "Gift cards", key: "kind", value: "gift_card" },
-  { href: "/products?sort=price_asc", label: "Deals", key: "sort", value: "price_asc" },
+  { href: "/products?deals=true", label: "Deals", key: "deals", value: "true" },
 ];
 
 function CatalogSearch() {
