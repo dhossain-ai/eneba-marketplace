@@ -124,3 +124,28 @@ Use an isolated frontend production build with placeholder public API origin htt
 For the database test, start a new disposable postgres:17-alpine container bound only to 127.0.0.1:55472 with the test-only connection settings in `frontend/tests/fixtures/phase7d/local-api.go`. Create auth schema, auth.users(id uuid primary key), and roles anon/authenticated. Apply migrations in lexical order and seed.sql. Insert the fixture UUIDs 10000000-0000-0000-0000-000000000001 and 10000000-0000-0000-0000-000000000002 into auth.users. Copy backend/go.mod, go.sum and internal into a separate directory and copy the fixture harness there as main.go. Run go run . in that isolated directory; it binds 127.0.0.1:18092 and uses only the disposable local database. Run node frontend/tests/phase7d-database.cjs. Use a fresh fixture database and accounts for each rerun, since successful checkout allocates inventory. The harness is only for local testing.
 
 Actual Supabase email/password sign-in, email confirmation and provider session expiry were not tested in this phase because authorized test credentials were unavailable. The earlier Supabase email-quota failure remains documented; quota availability was not retested. Real database acceptance used local signed tokens and verified API authorization and account isolation. Physical devices, other browsers, and live production pipeline execution remain unverified. No backend application behavior changed, so the backend unit suite was not rerun.
+
+## Phase 7D final acceptance (2026-12-18)
+
+The owner approved representative visual and technical review. Hosted Supabase Auth was tested through the actual frontend SDK on an isolated production build (localhost:3203), the unchanged Go API (localhost:18095) using the hosted project's real JWKS, and a fresh loopback PostgreSQL 17 container with repository migrations and seed. Only the hosted Auth identities were temporary; marketplace writes were local.
+
+| Acceptance check | Observed result |
+|---|---|
+| Public email registration | HTTP 200; UI displayed confirmation instructions; no session issued |
+| Correct password before confirmation | HTTP 400, email_not_confirmed |
+| Email confirmation | Hosted Auth user showed confirmed timestamp after the owner received and followed the link |
+| Confirmed password sign-in | Passed on the newly confirmed registration account and two disposable administrator-confirmed accounts |
+| Invalid password | Invalid login credentials displayed; no session |
+| Guest cart and checkout return | Preserved on reload, merged into the signed-in account; returned to cart and protected cart API contained the expected line |
+| Protected access and account switching | Missing tokens 401; owner order 200; switched account received 404 for the same order and had empty own orders/cart |
+| Logout | UI cleared local session and returned to sign-in |
+| Invalidated session | Real hosted logout revoked the second test account's refresh session; advancing its cached expiry triggered a real provider refresh and the UI returned to sign-in with no cached session |
+| Isolated purchase | One simulated order, one allocated fictional key, total 1799 cents in the disposable database |
+
+Natural JWT lifetime expiry was not timed for an hour. Revoked refresh-session recovery was exercised against the real provider with an advanced local expiry timestamp. The first post-confirmation assertion ran before cart synchronization completed; the rerun waited for the enabled checkout review action and passed. No application changes were warranted. All three newly created hosted Auth identities were removed after verification; the isolated database was stopped. Production marketplace inventory and provider configuration were untouched.
+
+The previous email rate-limit failure did not recur on the single owner-authorized address. Supabase documents a shared built-in email quota of two messages per hour and a restriction to project organization members ([rate limits](https://supabase.com/docs/guides/auth/rate-limits), [test auth flows](https://supabase.com/docs/guides/auth/testing-auth-flows)). No settings were changed; bulk email delivery and the exact installed SMTP configuration were not tested.
+
+`frontend/tests/phase7d-auth-acceptance.cjs` is the reusable password/account isolation browser test. Run only against the loopback disposable backend and database, with a localhost:3203 frontend built using the hosted Supabase URL and publishable key and localhost:18095 API. Provide QA_SUPABASE_URL, QA_SUPABASE_KEY, QA_BROWSER, NODE_PATH and QA_ACCOUNTS pointing to a private JSON array of two confirmed disposable identities (id, email, password; fixture emails match the script's documented test prefix). Seed matching auth.users IDs in the isolated database. Public email registration and confirmation were verified separately with an owner-controlled inbox. Do not retain passwords or authentication tokens in Git.
+
+Branch CI run [50328777498](https://github.com/dhossain-ai/eneba-marketplace/actions/runs/50328777498) on 1210ed0 passed frontend and backend jobs, including lint, type checking, Node tests, production build, Go vet and Go tests. Deployment was skipped. The subsequent final-acceptance test/documentation commit requires its own branch CI dispatch.

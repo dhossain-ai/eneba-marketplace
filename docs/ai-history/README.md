@@ -112,3 +112,6 @@ Antigravity session `9bcf8b8e-20da-4cfa-8eca-fa63e50bc4f9` raw `transcript.jsonl
 
 ## Phase 7D capture (2026-12-18)
 The previous closed integration rollout 01a28985-324c-7dd0-9b8c-5b8fc5d38839 and current active rollout 01a289b9-0a52-7ac2-a7a8-b88c33d5ab66 were privately copied to the KeyDistrict-AI-History directory as 2026-12-18-phase7c-integration-closed-raw.jsonl and 2026-12-18-phase7d-active-raw.jsonl. The exact Phase 7D attachment is also preserved as 2026-12-18-phase7d-request.txt. Current session requires recapture after closure, and private review for completeness and sensitive material. Earlier missing planning and image-generation conversations remain pending. Raw transcripts are private and excluded from Git.
+
+## Phase 7D final acceptance recapture (2026-12-18)
+The prior Phase 7D rollout and current continuation share session 01a289b9-0a52-7ac2-a7a8-b88c33d5ab66. A fresh private snapshot named 2026-12-18-phase7d-recaptured-raw.jsonl includes the prior final response and the final-acceptance prompt; the continuation must be recaptured after closure. Review private evidence for sensitive material before submission.
