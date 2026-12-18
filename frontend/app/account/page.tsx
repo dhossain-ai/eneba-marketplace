@@ -4,7 +4,7 @@ import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { AuthForm } from "../auth-form";
 import { safeReturnPath } from "../account-navigation";
-import { CartLink, supabase, useCart } from "../cart-store";
+import { supabase, useCart } from "../cart-store";
 import { euros } from "../components";
 
 type Order = { order_id: string; created_at: string; status: string; total_cents: number };
@@ -32,5 +32,5 @@ export default function Account() {
   const router = useRouter();
   useEffect(() => { if (!session) return; const next = safeReturnPath(new URLSearchParams(window.location.search).get("next")); if (next !== "/account") router.replace(next); }, [session, router]);
   function signedIn() { const next = safeReturnPath(new URLSearchParams(window.location.search).get("next")); if (next !== "/account") router.replace(next); }
-  return <><header className="site-header"><div className="header-main shell"><Link className="brand" href="/">KEY<span>DISTRICT</span></Link><Link href="/products">Browse products</Link><CartLink /></div></header><main className="shell detail-page account-page">{session ? <Overview key={session.user.id} /> : loading ? <p role="status">Checking session…</p> : <section className="purchase-panel"><h1>Welcome to KeyDistrict</h1>{error && <p role="alert">{error}</p>}<AuthForm returnTo={typeof window === "undefined" ? "/account" : safeReturnPath(new URLSearchParams(window.location.search).get("next"))} onSignedIn={signedIn} /></section>}</main></>;
+  return <><main className="shell detail-page account-page">{session ? <Overview key={session.user.id} /> : loading ? <p role="status">Checking session…</p> : <section className="purchase-panel"><h1>Welcome to KeyDistrict</h1>{error && <p role="alert">{error}</p>}<AuthForm returnTo={typeof window === "undefined" ? "/account" : safeReturnPath(new URLSearchParams(window.location.search).get("next"))} onSignedIn={signedIn} /></section>}</main></>;
 }

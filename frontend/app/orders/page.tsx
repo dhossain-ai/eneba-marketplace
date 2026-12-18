@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useParams } from "next/navigation";
 import { useEffect, useState } from "react";
-import { CartLink, useCart } from "../cart-store";
+import { useCart } from "../cart-store";
 import { euros } from "../components";
 import { hasNextPage } from "../account-navigation";
 
@@ -149,14 +149,6 @@ export default function Orders() {
   const { id } = useParams<{ id?: string }>();
   return (
     <>
-      <header className="site-header">
-        <div className="header-main shell">
-          <Link className="brand" href="/">
-            KEY<span>DISTRICT</span>
-          </Link>
-          <CartLink />
-        </div>
-      </header>
       <main className="shell detail-page orders">
         {session ? (
           <Purchases key={session.user.id + ":" + id} id={id} />

@@ -1,4 +1,5 @@
 "use client";
+import { Icon } from "./icons";
 import {createContext,useCallback,useContext,useEffect,useMemo,useRef,useState} from "react";
 import {createClient,type Session} from "@supabase/supabase-js";
 import Link from "next/link";
@@ -29,6 +30,6 @@ export function CartProvider({children}:{children:React.ReactNode}){
  return <Context.Provider value={{session,loading,error,lines,guest,unresolved,add,setQuantity,removeUnresolved,request}}>{children}</Context.Provider>
 }
 export function useCart(){const c=useContext(Context);if(!c)throw Error("Missing cart provider");return c}
-export function CartLink(){const {session,lines,guest}=useCart();const count=session?lines.reduce((n,i)=>n+i.quantity,0):cartCount(guest);return <><AccountLink/><Link href="/cart" aria-label={`Cart, ${count} items`}>♧ <span>Cart</span> <span className="cart-count">{count}</span></Link></>}
+export function CartLink(){const {session,lines,guest}=useCart();const path=usePathname();const count=session?lines.reduce((n,i)=>n+i.quantity,0):cartCount(guest);return <><AccountLink/><Link href="/cart" aria-label={`Cart, ${count} items`} className="cart-control" aria-current={path==="/cart"?"page":undefined}><Icon name="cart"/><span className="action-label">Cart</span><span className="cart-count" key={count}>{count}</span></Link></>}
 
-export function AccountLink(){const {session}=useCart();const path=usePathname();const router=useRouter();const href=session||path==="/account"?"/account":`/account?next=${encodeURIComponent(path)}`;return <Link href={href} onClick={e=>{if(!session&&path!=="/account"&&!e.metaKey&&!e.ctrlKey&&!e.shiftKey&&!e.altKey&&e.button===0){e.preventDefault();router.push(`/account?next=${encodeURIComponent(path+window.location.search)}`)}}}>{session?"My account":"Sign in"}</Link>}
+export function AccountLink(){const {session}=useCart();const path=usePathname();const router=useRouter();const href=session||path==="/account"?"/account":`/account?next=${encodeURIComponent(path)}`;return <Link href={href} onClick={e=>{if(!session&&path!=="/account"&&!e.metaKey&&!e.ctrlKey&&!e.shiftKey&&!e.altKey&&e.button===0){e.preventDefault();router.push(`/account?next=${encodeURIComponent(path+window.location.search)}`)}}} className="account-control" aria-current={path==="/account"?"page":undefined} aria-label={session?"My account":"Sign in"}><Icon name="account"/><span className="action-label">{session?"My account":"Sign in"}</span></Link>}

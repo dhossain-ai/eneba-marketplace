@@ -23,3 +23,73 @@ html,body{min-width:0}.header-main,.search,.product-card,.banner,.banner-content
 .detail-page button.pay{background:var(--cta);color:var(--ink);font-weight:bold}
 .detail-page button:disabled{opacity:.55;cursor:wait}
 .account-page{max-width:900px}.auth-form{max-width:420px}.auth-form label{display:block;margin:1rem 0}.auth-form input{display:block;width:100%;margin-top:.4rem;padding:.7rem;border:1px solid var(--border);border-radius:var(--radius);background:white;color:var(--ink)}.auth-form .account-buttons{margin-top:1rem}.account-page .offer-row{overflow-wrap:anywhere}.header-main>a{white-space:nowrap}@media(max-width:760px){.header-main>a{white-space:normal}.header-main:has(>a:nth-child(3)){display:flex;flex-wrap:wrap;min-height:80px;gap:12px}.header-main:has(>a:nth-child(3)) .brand{margin-right:auto}}
+
+/* Phase 7A shared storefront foundations */
+:root {
+  --bg: #35166a; --header: #28114e; --surface: #402478; --surface-2: #50338b;
+  --border: #8065ad; --text: #fff; --muted: #e2d6f1; --cta: #f8e34f; --ink: #23123a;
+  --success: #a5e8b8; --info: #b6d6ff; --warning: #ffe599; --error: #ffb8b8;
+  --focus: #f8e34f; --radius: 6px; --radius-small: 4px;
+  --font-ui: 'Montserrat Variable', Arial, Helvetica, sans-serif;
+  --space-1: 4px; --space-2: 8px; --space-3: 12px; --space-4: 16px; --space-6: 24px; --space-8: 32px;
+  --content-max: 1440px; --gutter: clamp(12px, 2vw, 24px); --control-height: 44px;
+  --elevation: 0 6px 16px #170b3640; --motion-fast: 150ms; --motion-standard: 250ms; --motion-slow: 300ms;
+  --ease-ui: cubic-bezier(.2,.8,.2,1);
+}
+@theme inline {
+  --font-sans: var(--font-ui); --color-market-bg: var(--bg); --color-market-surface: var(--surface);
+  --color-market-cta: var(--cta); --color-market-muted: var(--muted);
+}
+body { font-family: var(--font-ui); font-size: 15px; line-height: 1.55; }
+h1 { font-size: clamp(26px,3vw,40px); font-weight: 800; line-height: 1.15; letter-spacing: -.025em; }
+h2 { font-size: clamp(21px,2vw,26px); font-weight: 750; line-height: 1.25; }
+.shell { max-width: var(--content-max); padding-inline: var(--gutter); }
+.site-header .header-main { min-height: 76px; height: auto; gap: var(--space-6); padding-block: 14px; }
+.site-header .brand { font-size: 19px; font-weight: 900; flex-shrink: 0; }
+.site-header .brand-mark { width: 36px; height: 36px; font-size: 24px; }
+.site-header .search { height: 48px; border-radius: var(--radius); }
+.search input { font-weight: 600; font-size: 15px; }
+.search button { display: grid; place-items: center; }
+.search:focus-within { outline: 2px solid var(--focus); outline-offset: 3px; }
+.search input:focus-visible { outline: none; }
+.site-header .header-actions { gap: 12px; }
+.site-header .header-actions a { min-height: var(--control-height); min-width: var(--control-height); padding: 6px; justify-content: center; font-weight: 650; border-radius: var(--radius); }
+.header-actions a:hover, .nav a:hover { background: var(--surface-2); text-decoration: none; }
+.cart-control { position: relative; }
+.cart-count { min-width: 20px; width: auto; padding-inline: 5px; height: 20px; font-variant-numeric: tabular-nums; animation: count-in var(--motion-standard) var(--ease-ui); }
+@keyframes count-in { from { transform: scale(.8); } to { transform: scale(1); } }
+.nav { height: auto; min-height: 44px; gap: 8px; }
+.nav a { padding: 10px 12px; border-radius: var(--radius-small); white-space: nowrap; }
+.nav a[aria-current="page"] { color: var(--cta); box-shadow: inset 0 -2px var(--cta); }
+button, .cta, .header-actions a, .nav a, .product-card, input, select { transition: background-color var(--motion-fast) var(--ease-ui), color var(--motion-fast) var(--ease-ui), border-color var(--motion-fast) var(--ease-ui), transform var(--motion-fast) var(--ease-ui), box-shadow var(--motion-fast) var(--ease-ui); }
+button:enabled:hover, .cta:hover { filter: brightness(1.09); }
+button:enabled:active { transform: translateY(1px); }
+button:disabled { cursor: not-allowed; }
+.product-card:hover, .product-card:focus-visible { box-shadow: var(--elevation); }
+.price strong { font-weight: 800; }
+.offer-row { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); }
+.detail-cover img { border-radius: var(--radius); }
+.detail-page button, .filters button, .pagination button, .account-buttons button { min-height: var(--control-height); font-weight: 700; }
+.auth-form input, .filters input, .filters select, .catalog-toolbar select { min-height: var(--control-height); font-size: 14px; }
+.status-box[role="alert"] { border-color: var(--error); color: var(--error); }
+:where(a,button,input,select,summary):focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+@media (max-width: 900px) {
+  .site-header .header-main { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 10px; }
+  .site-header .search { grid-row: 2; grid-column: 1 / -1; max-width: none; width: 100%; }
+  .site-header .header-actions { grid-row: 1; grid-column: 2; gap: 6px; }
+  .site-header .header-actions .action-label { display: none; }
+  .cart-count { position: absolute; top: 0; right: 0; }
+  .site-header .nav { overflow-x: auto; gap: 4px; }
+  .site-header .nav a { flex: 0 0 auto; padding-inline: 10px; }
+}
+@media (max-width: 350px) { .site-header .brand { font-size: 15px; gap: 6px; } .site-header .brand-mark { width: 30px; height: 30px; } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; animation-iteration-count: 1 !important; } .product-card:hover { transform: none; } }
+.header-actions a[aria-current="page"] { color: var(--cta); background: var(--surface-2); }
+/* Shared surfaces for future accessible native dialogs and drawers. */
+.market-dialog { max-width: min(480px, calc(100vw - 32px)); max-height: calc(100dvh - 32px); overflow: auto; margin: auto; padding: var(--space-6); color: var(--text); background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--elevation); }
+.market-dialog::backdrop { background: #170b36b3; }
+.market-dialog[open] { animation: surface-in var(--motion-standard) var(--ease-ui); }
+.market-drawer { margin: 0 0 0 auto; max-height: 100dvh; height: 100dvh; width: min(360px, 100vw); border-radius: 0; }
+.market-drawer[open] { animation: drawer-in var(--motion-standard) var(--ease-ui); }
+@keyframes surface-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes drawer-in { from { transform: translateX(100%); } to { transform: translateX(0); } }
