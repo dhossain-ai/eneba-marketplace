@@ -100,3 +100,9 @@ Full-page screenshots of all five page types at 390, 768 and 1440 CSS pixels wer
 ## Phase 7C checkpoint
 
 `frontend/tests/phase7c-smoke.cjs` runs a partial intercepted-response browser smoke at 320, 390, 768 and 1440 CSS pixels against a local server on port 3197; it currently requires locally available `playwright-core` and Chromium. It does not replace the complete search, catalog, Deals, cart and error acceptance matrix recorded in PROGRESS.
+
+## Phase 7C targeted acceptance (2026-12-18)
+
+`frontend/tests/phase7c-acceptance.cjs` passed against the real Go API and isolated PostgreSQL 17 seed plus post-seed Phase 4 competing-offer fixture. Before running, in the disposable database only, set Quiet Frontier reference to 899 cents and Solar Drift reference to null; start API at `localhost:18087` and Next at `localhost:3198` with matching CORS and `NEXT_PUBLIC_API_BASE_URL`. Set `NODE_PATH` to an existing Playwright Core installation and optionally `QA_BROWSER`, `QA_API`, and `QA_SITE`. The script reads real API data, temporarily intercepts browser GETs for delays/errors, and writes screenshot evidence. It expects seeded IDs to be dynamic and does not touch production.
+
+Passed: complete genuine-deal inclusion/exclusion, partial and fuzzy search, combined filters and integer-cent bounds, ascending sort and pagination; browser stale-response race, keyboard selection, empty/error states, mobile drawer, EUR conversion, refresh/history, exact competing seller in guest local storage, unavailable and missing product. Images `screenshots/phase7c-acceptance/` contain original artwork; local browser overlays are visible. Authenticated cart and physical devices were not tested. No application fixes were needed. Earlier viewport smoke and build were not repeated.
