@@ -8,7 +8,7 @@ import (
 
 func (a API) catalog(w http.ResponseWriter, r *http.Request) {
 	q := r.URL.Query()
-	allowed := map[string]bool{"q": true, "platform": true, "region": true, "kind": true, "min_price_cents": true, "max_price_cents": true, "sort": true, "page": true, "limit": true}
+	allowed := map[string]bool{"q": true, "platform": true, "region": true, "kind": true, "min_price_cents": true, "max_price_cents": true, "sort": true, "page": true, "limit": true, "deals": true}
 	for k, v := range q {
 		if !allowed[k] || len(v) != 1 {
 			catalogBad(w)
@@ -20,6 +20,11 @@ func (a API) catalog(w http.ResponseWriter, r *http.Request) {
 	region := q.Get("region")
 	kind := q.Get("kind")
 	sort := q.Get("sort")
+	deals := q.Get("deals")
+	if deals != "" && deals != "true" {
+		catalogBad(w)
+		return
+	}
 	if len(term) > 100 || len(platform) > 80 || len(region) > 80 || (kind != "" && kind != "game_key" && kind != "gift_card") {
 		catalogBad(w)
 		return
@@ -62,14 +67,14 @@ func (a API) catalog(w http.ResponseWriter, r *http.Request) {
 	}
 	// Escape SQL LIKE metacharacters so search input is treated as literal text.
 	escaped := strings.NewReplacer(`\`, `\\`, `%`, `\%`, `_`, `\_`).Replace(term)
-	base := `with catalog as (select p.id,p.slug,p.title,p.kind,p.artwork_url,pl.label platform,rg.label region,pl.slug platform_slug,rg.slug region_slug,price.from_price_cents,p.reference_price_cents, case when lower(p.title)=lower($1) then 3 when p.title ilike '%' || $2 || '%' then 2 else greatest(similarity(p.title,$1),word_similarity($1,p.title)) end rank from public.products p join public.platforms pl on pl.id=p.platform_id join public.regions rg on rg.id=p.region_id left join lateral (select min(o.price_cents) from_price_cents from public.offers o join public.sellers s on s.id=o.seller_id and s.active where o.product_id=p.id and o.active and exists(select 1 from public.digital_keys k where k.offer_id=o.id and k.allocated_order_item_id is null)) price on true where p.active), filtered as (select * from catalog where ($1='' or title ilike '%' || $2 || '%' or word_similarity($1,title)>=0.3) and ($3='' or platform_slug=$3) and ($4='' or region_slug=$4) and ($5='' or kind=$5) and (($6=0 and $7=100000000) or from_price_cents between $6 and $7)) `
-	args := []any{term, escaped, platform, region, kind, min, max}
+	base := `with catalog as (select p.id,p.slug,p.title,p.kind,p.artwork_url,pl.label platform,rg.label region,pl.slug platform_slug,rg.slug region_slug,price.from_price_cents,p.reference_price_cents, case when lower(p.title)=lower($1) then 3 when p.title ilike '%' || $2 || '%' then 2 else greatest(similarity(p.title,$1),word_similarity($1,p.title)) end rank from public.products p join public.platforms pl on pl.id=p.platform_id join public.regions rg on rg.id=p.region_id left join lateral (select min(o.price_cents) from_price_cents from public.offers o join public.sellers s on s.id=o.seller_id and s.active where o.product_id=p.id and o.active and exists(select 1 from public.digital_keys k where k.offer_id=o.id and k.allocated_order_item_id is null)) price on true where p.active), filtered as (select * from catalog where ($1='' or title ilike '%' || $2 || '%' or word_similarity($1,title)>=0.3) and ($3='' or platform_slug=$3) and ($4='' or region_slug=$4) and ($5='' or kind=$5) and (($6=0 and $7=100000000) or from_price_cents between $6 and $7) and (not $8 or (from_price_cents is not null and reference_price_cents > from_price_cents))) `
+	args := []any{term, escaped, platform, region, kind, min, max, deals == "true"}
 	var total int
 	if err := a.DB.QueryRow(r.Context(), base+`select count(*) from filtered`, args...).Scan(&total); err != nil {
 		catalogError(w)
 		return
 	}
-	rows, err := a.DB.Query(r.Context(), base+`select id::text,slug,title,kind,artwork_url,platform,region,from_price_cents,reference_price_cents,(from_price_cents is not null) from filtered order by `+order+` limit $8 offset $9`, append(args, limit, (page-1)*limit)...)
+	rows, err := a.DB.Query(r.Context(), base+`select id::text,slug,title,kind,artwork_url,platform,region,from_price_cents,reference_price_cents,(from_price_cents is not null) from filtered order by `+order+` limit $9 offset $10`, term, escaped, platform, region, kind, min, max, deals == "true", limit, (page-1)*limit)
 	if err != nil {
 		catalogError(w)
 		return

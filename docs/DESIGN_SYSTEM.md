@@ -158,3 +158,7 @@ The owner supplied `KeyDistrict-artwork.zip` and its extracted folder. The two a
 | `banners/ember.webp` | 169244 |
 
 Moss & Moon was absent from the source archive; its existing SVG remains. All original SVGs are preserved. The gift-card artwork is denomination-specific; the displayed selling price still comes from current offers. The database migration updates unchanged demo URLs only, and the seed uses new references on insert. Deploy assets before applying the migration after owner approval.
+
+## Phase 7C discovery (implementation checkpoint)
+
+Autocomplete uses the existing catalog endpoint, debounces requests and cancels obsolete queries. Catalog filters use collapsible groups and a native mobile modal; customer-entered decimal EUR values are converted to integer cents in URL parameters. Product details display an explicitly selected seller and bounded quantity. See PROGRESS for incomplete acceptance.
