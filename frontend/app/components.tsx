@@ -24,7 +24,7 @@ export function ProductCard({product:p}:{product:Product}) {
       <div className="labels"><span><Icon name="platform" width="14" height="14"/>{p.platform}</span><span><Icon name="globe" width="14" height="14"/>{p.region}</span></div>
       <h3 title={p.title}>{p.title}</h3>
       <div className="card-price-label">{p.from_price_cents !== null ? "From" : "Availability"}</div>
-      <PriceDisplay price={p.from_price_cents} reference={p.reference_price_cents}/>
+      <PriceDisplay price={p.from_price_cents} reference={p.reference_price_cents}/><span className="card-mobile-action">{p.available ? "Compare offers" : "View details"} →</span>
     </div>
   </a>;
 }
