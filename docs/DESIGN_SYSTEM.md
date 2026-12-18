@@ -103,3 +103,25 @@ Home skeletons were observed during initial loading; catalog subsequently loaded
 - [ ] P2: refine motion and footer only after measured behavior and accessibility checks.
 
 **Limitations:** no complete cross-width journey matrix, no populated Eneba cart preview, checkout, recovery, confirmation or signed-in pages, no live error-state induction, and no comprehensive visual/motion measurements. No reference screenshots were committed; rights for redistribution were not assessed. No credentials entered, orders placed, inventory consumed, data modified or deployment changed. A complete audit still requires these checks.
+
+## Phase 7A shared storefront foundation (2026-12-18)
+
+The shared root layout mounts one storefront header for customer routes, including order details, with the admin workspace retaining its own navigation. `StorefrontHeader` reuses the established category URLs and cart/account provider, reflects active links, and keeps the URL search value on catalog pages. At 900px and below, the search occupies a full second row, icon controls retain accessible names and the single category row scrolls horizontally. The cart badge uses tabular numerals and a brief scale transition.
+
+| Foundation | Implemented value |
+|---|---|
+| Background / header | #35166a / #28114e |
+| Surface / raised surface | #402478 / #50338b |
+| Border / muted text | #8065ad / #e2d6f1 |
+| CTA / CTA ink | #f8e34f / #23123a |
+| Success / info / warning / error | #a5e8b8 / #b6d6ff / #ffe599 / #ffb8b8 |
+| Typography | Locally bundled Montserrat Variable with Arial/Helvetica fallback, 15px body at 1.55 line height; headings 26–40px and 21–26px; 800 display/price weight |
+| Space / radius | 4/8/12/16/24/32px; 4/6px radius |
+| Container / controls | 1440px maximum, 12–24px fluid gutters, 44px minimum control height |
+| Motion | 150/250/300ms, cubic-bezier(.2,.8,.2,1); reduced motion override |
+
+Theme aliases are available to Tailwind. Existing ProductCard, PriceDisplay, BannerCard, AuthForm, status boxes, skeletons and form styling are retained and aligned to the new tokens. Shared SVG icons support search, cart and account. Native dialog/drawer surface styles are available for later phases; no new dialog interaction is wired. Promotional artwork and page-specific redesigns remain deferred. The visual values are implementation decisions, subject to contrast and browser review.
+
+Cart fixes: the guest cart's product/offer resolution is bound to the exact guest item snapshot; a new snapshot cannot display a prior subtotal. Current request errors suppress the subtotal and show feedback. A genuinely empty cart still resolves immediately after initial storage/auth loading. No change to payment or key allocation.
+
+Visual acceptance remains open. Browser host unavailable; native Chrome showed the local homepage with loaded content and the new header, but a foreground overlay prevented reliable capture and device emulation. No genuine 320/360/390/768/1024/1440 viewport results or representative screenshots were obtained for Phase 7A. Prior research screenshots and coverage refer to the earlier deployment.

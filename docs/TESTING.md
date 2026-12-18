@@ -71,3 +71,9 @@ Run in an isolated environment using authorized disposable admin and customer ac
 - Create and edit a product and seller, add an offer, change its price, import fictional keys and retry a duplicate import. Confirm low/out-of-stock labels and verify the new price and availability as a customer.
 - Complete one simulated purchase, then deactivate catalog records. Confirm the admin listing shows the original products, sellers and totals and the customer receipt retains its key and snapshots.
 - Add and reorder banners and product placements, hide a visible item, then reload the storefront and verify the rendered change. The existing storefront renders up to six products per section and uses a single banner on narrow screens.
+
+## Phase 7A verification checklist
+
+- Unit regression `node --test tests/*.test.mjs`: 10 passing, including unresolved populated guest snapshot, resolved snapshot, quantity edit, and legitimate empty cart.
+- Browser gate pending: at CSS widths 320/360/390/768/1024/1440 record actual innerWidth and scrollWidth, verify one header across homepage/catalog/product/cart/account/orders, search query preservation, active navigation, badge and touch targets. Capture 390/768/1440 screenshots and visually review.
+- Throttle guest product/offer fetch after adding an offer, open cart, then change quantity and remove last item. Verify loading status until current snapshot resolves, no transient false subtotal, correct EUR amount when resolved, and legitimate empty state. Test failed availability request and retry via refresh. No checkout submission needed.
