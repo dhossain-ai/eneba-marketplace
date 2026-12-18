@@ -32,3 +32,7 @@ D08 implemented under the approved simulated checkout scope. The existing PAID o
 ## Phase 8A.2 runtime database role (2026-12-17)
 
 The owner approved using the existing `postgres` login for the initial Render deployment after read-only inspection found table ownership, `BYPASSRLS`, `CREATEROLE` and `CREATEDB`. Its Render connection requires TLS. A dedicated runtime role remains a final-release security task. See DEPLOYMENT for the live configuration.
+
+## Phase 7C discovery decisions (working, 2026-12-18)
+
+Use the existing catalog endpoint for debounced suggestions and `deals=true` for purchasable offers below stored reference prices. Keep URL prices in integer cents while accepting decimal EUR at the interface. Use a native modal dialog for mobile filters and explicit seller selection on the detail page. These are implementation decisions pending acceptance testing and owner review.

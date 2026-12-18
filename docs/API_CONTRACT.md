@@ -79,3 +79,7 @@ All paths below start with `/api/v1/admin`. Go verifies the Supabase bearer toke
 | `/home/{section}/{productId}` | PUT | Adds or updates the placement with `sort_order` and `active`. Section accepts `best-sellers` or `deals`. |
 
 Collection endpoints other than orders return the complete administrative list for the demo catalog. Updates submit the editable fields as a single record. Creates return 201 with `data.id` and updates return 200 with `data.id`. Invalid JSON or unsupported fields return 400, invalid field values or references return 422, missing records return 404, and uniqueness conflicts return 409. Artwork accepts local image paths and HTTPS references that fit the storefront image fields. Inventory import accepts 1–200 fictional codes per request, trimmed and uppercased before validation. Each begins with `DEMO-`, consists of hyphen-separated alphanumeric segments and is at most 64 characters. Orders use existing purchase snapshots. Admin API responses omit raw key values and order owner identifiers.
+
+## Phase 7C Deals filter
+
+`GET /api/v1/products?deals=true` restricts results to products with a non-null current purchasable offer price strictly below the stored reference price. The filter composes with existing catalog filters and sorts. Values other than `true` or an omitted/empty parameter are rejected. Current price remains integer EUR cents. Isolated database integration verification remains pending.
