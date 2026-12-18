@@ -77,3 +77,22 @@ Run in an isolated environment using authorized disposable admin and customer ac
 - Unit regression `node --test tests/*.test.mjs`: 10 passing, including unresolved populated guest snapshot, resolved snapshot, quantity edit, and legitimate empty cart.
 - Browser gate pending: at CSS widths 320/360/390/768/1024/1440 record actual innerWidth and scrollWidth, verify one header across homepage/catalog/product/cart/account/orders, search query preservation, active navigation, badge and touch targets. Capture 390/768/1440 screenshots and visually review.
 - Throttle guest product/offer fetch after adding an offer, open cart, then change quantity and remove last item. Verify loading status until current snapshot resolves, no transient false subtotal, correct EUR amount when resolved, and legitimate empty state. Test failed availability request and retry via refresh. No checkout submission needed.
+
+## Phase 7A visual acceptance (2026-12-18)
+
+Passed on the local implementation worktree, `feature/phase-7a`, with UI fixes in `c30ef19`. Playwright 1.66.1 used the existing Chromium headless shell (revision 1255). The production Next.js build ran at `http://localhost:3108` with placeholder auth configuration. Public demo API GET responses were retrieved and cached within the isolated browser test, then fulfilled through Playwright routing. Non-GET API requests were blocked by the test. No production frontend, authenticated operations or database writes were involved.
+
+| Actual CSS width | Home | Catalog | Product | Populated guest cart | Signed-out account | Document scroll width |
+|---|---|---|---|---|---|---|
+| 320 | Pass | Pass | Pass | Pass | Pass | 320 |
+| 360 | Pass | Pass | Pass | Pass | Pass | 360 |
+| 390 | Pass | Pass | Pass | Pass | Pass | 390 |
+| 768 | Pass | Pass | Pass | Pass | Pass | 768 |
+| 1024 | Pass | Pass | Pass | Pass | Pass | 1024 |
+| 1440 | Pass | Pass | Pass | Pass | Pass | 1440 |
+
+All 30 combinations had exactly one storefront header, loaded Montserrat Variable in `document.fonts`, no document horizontal overflow, and 3px solid keyboard focus on the first Tab stop. Account/cart controls were at least 44x44px, search submit 50x48px. The search form focus-within outline measured 2px; mobile touch-emulated search for Nebula routed to `/products?q=Nebula`, displayed a matching product and preserved the input. Gift cards touch navigation routed to `/products?kind=gift_card` with an active link. Reduced motion measured `0.00001s` transition and animation durations. No page errors were recorded. This covers Chromium and emulated touch, not physical devices or other browsers.
+
+Cart regression: an actual guest add-to-cart action selected Nebula Quest at €17.99. Product detail response was delayed by 1800ms on cart navigation, quantity change and refresh; a MutationObserver recorded main text before hydration and after each DOM mutation. Loading appeared and there was no false €0.00 or empty cart text in 26 initialization snapshots, 2 quantity-change snapshots, or 26 refresh snapshots. Resolved subtotals were €17.99, €35.98 after quantity 2, and €35.98 after refresh. Removing the last line produced the genuine empty state. A failed availability request was not induced in this run. Final affected checks: production `npm run build` exited 0 (including lint/type validation); `node --test frontend/tests/cart.test.mjs` exited 0, 6/6 tests. Existing backend tests were not repeated.
+
+Full-page screenshots of all five page types at 390, 768 and 1440 CSS pixels were captured and visually reviewed after fixes. Files are in [screenshots/phase7a](screenshots/phase7a), named `home-{width}.png`, `catalog-{width}.png`, `product-{width}.png`, `cart-{width}.png`, `account-{width}.png`. Images are un-cropped captures of demo content. A small green shield overlay is visible in the browser capture environment; its origin was not investigated. The isolated test script and quantitative JSON are preserved privately under the AI history directory as `2026-12-18-phase7a-visual-audit.cjs` and `2026-12-18-phase7a-visual-results.json`. There is no Playwright dependency change in the project.

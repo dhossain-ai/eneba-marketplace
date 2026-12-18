@@ -96,3 +96,7 @@ GPT-6 Codex session `01a28861-adeb-7a41-a749-9db0caa94ad5`: private active snaps
 ## Phase 7A AI history (2026-12-18)
 
 Previous closed research continuation `01a28861-adeb-7a41-a749-9db0caa94ad5` was recopied privately; its last assistant message is marked `final_answer`. The exact current request attachment was saved privately as `2026-12-18-phase7a-request.txt`. No current Phase 7A rollout was located in the available local Codex sessions, so full prompt/response coverage is pending owner export. Do not reconstruct absent messages. Review private evidence for sensitive material before submission.
+
+## Phase 7A visual acceptance history (2026-12-18)
+
+The current visible user request was copied privately as `2026-12-18-phase7a-visual-acceptance-request.txt`; the actual Playwright script and result JSON were also archived privately. The local Codex sessions inventory still ends with the already archived research continuation; no Phase 7A implementation or acceptance rollout is available. Full prompt/response exports for both Phase 7A turns remain pending. Earlier gaps and sensitive-data review remain open; the QA script and result JSON are verification evidence, not conversation exports.
