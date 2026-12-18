@@ -27,6 +27,7 @@ type Detail = Summary & { items: Item[] };
 
 function CopyKey({ value }: { value: string }) {
   const [label, setLabel] = useState("Copy key");
+  const [revealed, setRevealed] = useState(false);
   async function copy() {
     try {
       await navigator.clipboard.writeText(value);
@@ -37,8 +38,9 @@ function CopyKey({ value }: { value: string }) {
   }
   return (
     <div className="offer-row">
-      <code>{value}</code>
-      <button aria-live="polite" onClick={copy}>
+      <code>{revealed ? value : "•••• •••• ••••"}</code>
+      <button aria-pressed={revealed} onClick={() => { setRevealed(!revealed); setLabel("Copy key"); }}>{revealed ? "Hide key" : "Reveal key"}</button>
+      <button disabled={!revealed} aria-live="polite" onClick={copy}>
         {label}
       </button>
     </div>
@@ -48,7 +50,7 @@ function CopyKey({ value }: { value: string }) {
 function SummaryRow({ order }: { order: Summary }) {
   return (
     <div>
-      <strong>Order {order.order_id}</strong>
+      <strong>Order #{order.order_id.slice(0, 8)}</strong>
       <p>
         {new Date(order.created_at).toLocaleString()} · {order.status}{" "}
         (simulated) · {euros(order.total_cents)}
@@ -90,12 +92,12 @@ function Purchases({ id }: { id?: string }) {
         {error} <Link href="/orders">View order history</Link>
       </p>
     );
-  if (!data) return <p>Loading purchase details…</p>;
+  if (!data) return <p className="status-box" role="status">Loading purchase details…</p>;
   if (Array.isArray(data))
     return (
       <>
         <Link href="/account" className="order-link">← Account overview</Link>
-        <h1>My orders</h1>
+        <h1>Orders &amp; library</h1><nav className="customer-nav" aria-label="Account navigation"><Link href="/account">Overview</Link><Link href="/orders" aria-current="page">Orders &amp; library</Link></nav>
         {!data.length && <p>No purchases yet. <Link className="order-link" href="/products">Explore games</Link> to get started.</p>}
         {data.map((order) => (
           <Link
@@ -104,7 +106,7 @@ function Purchases({ id }: { id?: string }) {
             href={`/orders/${order.order_id}`}
           >
             <SummaryRow order={order} />
-            <span className="order-link">View keys →</span>
+            <span className="order-link">View purchase →</span>
           </Link>
         ))}
         {page > 1 && <button onClick={() => change(page - 1)}>Previous</button>}
@@ -118,7 +120,7 @@ function Purchases({ id }: { id?: string }) {
       <Link href="/orders" className="order-link">
         ← All orders
       </Link>
-      <h1>Purchase confirmed</h1>
+      <h1>Purchase confirmed</h1><p className="customer-success">Payment simulation successful. Your demo keys are ready.</p>
       <SummaryRow order={data} />
       <p>
         These demonstration keys cannot be redeemed. For a real purchase, check

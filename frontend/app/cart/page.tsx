@@ -10,7 +10,7 @@ import {
 } from "../cart-store";
 import { AuthForm } from "../auth-form";
 import { subtotal, guestResolutionReady } from "../cart-logic";
-import { euros, type Product } from "../components";
+import { euros, ProductArtwork, type Product } from "../components";
 type GuestLine = {
   item: Item;
   product: Product | null;
@@ -180,129 +180,73 @@ function CartContents() {
       setChecking(false);
     }
   }
+  const [products, setProducts] = useState<Record<string, Product>>({});
+  useEffect(() => {
+    let active = true;
+    if (!session) return;
+    Promise.all([...new Set(lines.map(line => line.slug))].map(async slug => {
+      try {
+        const response = await fetch(`${api}/api/v1/products/${encodeURIComponent(slug)}`);
+        return response.ok ? (await response.json()).data as Product : null;
+      } catch { return null; }
+    })).then(results => {
+      if (active) setProducts(Object.fromEntries(results.filter((p): p is Product => !!p).map(p => [p.slug, p])));
+    });
+    return () => { active = false; };
+  }, [session, lines]);
+  const ready = !loading && (session || guestReady) && (!error || (!session && error.includes("session has expired"))) && !resolved.some(r => r.error);
+  const total = session ? lines.reduce((sum, i) => sum + (i.available && i.quantity <= i.available_quantity ? i.price_cents * i.quantity : 0), 0) : subtotal(resolved);
+  const count = session ? lines.length : guest.length;
+  const cartRows = session ? lines.map(i => ({
+    id: i.offer_id, slug: i.slug, title: i.title, seller: i.seller,
+    product: products[i.slug], quantity: i.quantity, price: i.price_cents,
+    stock: i.available ? i.available_quantity : 0, seen: i.last_seen_price_cents
+  })) : resolved.map(r => ({
+    id: r.item.offerId, slug: r.item.slug, title: r.product?.title ?? r.item.slug,
+    seller: r.offer?.seller.name ?? "Unavailable", product: r.product,
+    quantity: r.item.quantity, price: r.offer?.price_cents ?? null,
+    stock: r.offer?.available_quantity ?? 0, seen: 0
+  }));
+  const [editing, setEditing] = useState(false);
+  async function update(id: string, quantity: number, seen: number) {
+    setEditing(true);
+    setQuote(null);
+    try { await setQuantity(id, quantity, seen); }
+    catch { /* Provider reports the error. */ }
+    finally { setEditing(false); }
+  }
   return (
-    <>
-      <main className="shell detail-page">
+      <main className="shell detail-page customer-cart">
+        <Link className="order-link" href="/products">← Continue shopping</Link>
         <h1>Your cart</h1>
-        {session && (
-          <p>
-            <Link className="order-link" href="/orders">
-              My orders and keys →
-            </Link>
-          </p>
-        )}
-        {pending && (
-          <section className="purchase-panel">
-            <h2>
-              {paying
-                ? "Processing simulated payment…"
-                : "Unconfirmed checkout"}
-            </h2>
-            <p>
-              Demo only. No money changes hands. Retrying can complete the
-              original purchase.
-            </p>
-            <button disabled={paying} onClick={() => void pay()}>
-              Retry{" "}
-              {pending.body.simulate_failure
-                ? "declined simulation"
-                : "payment"}{" "}
-              ·{" "}
-              {euros(
-                pending.body.items.reduce(
-                  (n, i) => n + i.quantity * i.accepted_unit_price_cents,
-                  0,
-                ),
-              )}
-            </button>
-          </section>
-        )}
-        {(loading || (!session && !guestReady)) && <p className="status-box" role="status">Loading cart…</p>}
-        {error && <p role="alert">{error}</p>}
-        {session
-          ? lines.map((i) => (
-              <div className="offer-row" key={i.offer_id}>
-                <div>
-                  <strong>{i.title}</strong>
-                  <p>
-                    {i.seller} · {euros(i.price_cents)} each ·{" "}
-                    {i.available_quantity} available
-                  </p>
-                  {(!i.available || i.available_quantity < i.quantity) && (
-                    <p>Requested quantity is unavailable.</p>
-                  )}
-                </div>
-                <label>
-                  Quantity{" "}
-                  <input
-                    type="number"
-                    disabled={!!pending || paying}
-                    min="1"
-                    max="99"
-                    value={i.quantity}
-                    onChange={(e) => {
-                      const n = Number(e.target.value);
-                      if (Number.isInteger(n) && n >= 1 && n <= 99)
-                        void setQuantity(
-                          i.offer_id,
-                          n,
-                          i.last_seen_price_cents,
-                        ).catch(() => {});
-                    }}
-                  />
-                </label>
-                <button
-                  disabled={!!pending || paying}
-                  onClick={() =>
-                    void setQuantity(i.offer_id, 0, 0).catch(() => {})
-                  }
-                >
-                  Remove
-                </button>
+        <div className="customer-grid">
+          <div className="cart-items">
+            {(loading || (!session && !guestReady)) && <p className="status-box" role="status">Loading cart…</p>}
+            {error && <p className="status-box" role="alert">{error}</p>}
+            {cartRows.map(row => <article className="cart-line" key={row.id}>
+              <Link className="cart-art" href={`/products/${row.slug}`}><ProductArtwork url={row.product?.artwork_url ?? null}/></Link>
+              <div className="cart-info">
+                <Link href={`/products/${row.slug}`}><strong>{row.title}</strong></Link>
+                <p>{row.seller}</p>
+                {row.product && <div className="labels"><span>{row.product.platform}</span><span>{row.product.region}</span></div>}
+                <p>{row.price !== null ? euros(row.price) + " each" : "Price unavailable"}</p>
+                {row.stock < row.quantity && <p className="customer-warning">Requested quantity unavailable</p>}
               </div>
-            ))
-          : resolved.map((r) => (
-              <div className="offer-row" key={r.item.offerId}>
-                <div>
-                  <strong>{r.product?.title ?? r.item.slug}</strong>
-                  <p>
-                    {r.error
-                      ? "Unable to check availability"
-                      : r.offer
-                        ? `${r.offer.seller.name} · ${euros(r.offer.price_cents)} each · ${r.offer.available_quantity} available`
-                        : "This offer is unavailable"}
-                  </p>
+              <div className="cart-quantity">
+                <span>Quantity</span>
+                <div className="quantity-stepper">
+                  <button aria-label={`Decrease quantity of ${row.title}`} disabled={editing || checking || !!pending || paying || row.quantity <= 1} onClick={() => void update(row.id, row.quantity - 1, row.seen)}>−</button>
+                  <output aria-label={`Quantity of ${row.title}`}>{row.quantity}</output>
+                  <button aria-label={`Increase quantity of ${row.title}`} disabled={editing || checking || !!pending || paying || row.quantity >= Math.min(99, row.stock)} onClick={() => void update(row.id, row.quantity + 1, row.seen)}>+</button>
                 </div>
-                <label>
-                  Quantity{" "}
-                  <input
-                    type="number"
-                    min="1"
-                    max="99"
-                    value={r.item.quantity}
-                    onChange={(e) => {
-                      const n = Number(e.target.value);
-                      if (Number.isInteger(n) && n >= 1 && n <= 99)
-                        void setQuantity(r.item.offerId, n, 0);
-                    }}
-                  />
-                </label>
-                <button onClick={() => void setQuantity(r.item.offerId, 0, 0)}>
-                  Remove
-                </button>
               </div>
-            ))}
-        {!session && guestReady && resolved.some(r => r.error) && (
-          <p className="status-box" role="alert">Subtotal unavailable. Refresh to check current prices and stock.</p>
-        )}
-        {!session && guestReady && !error && !resolved.some(r => r.error) && (
-          <p className="cart-subtotal">Available items subtotal: <strong>{euros(subtotal(resolved))}</strong></p>
-        )}
-        {!loading && !error && (session ? lines.length === 0 : guestReady && guest.length === 0) && (
-          <p>
-            Your cart is empty. <Link href="/products">Explore products</Link>
-          </p>
-        )}
+              <div className="cart-line-total">
+                <strong>{row.price !== null && row.stock >= row.quantity ? euros(row.price * row.quantity) : "Unavailable"}</strong>
+                <button className="subtle-action" disabled={editing || checking || !!pending || paying} onClick={() => void update(row.id, 0, 0)}>Remove</button>
+              </div>
+            </article>)}
+            {ready && !count && <section className="purchase-panel"><h2>Your cart is empty</h2><p>Find your next game in the marketplace.</p><Link className="cta" href="/products">Explore products</Link></section>}
+            {!session && guestReady && resolved.some(r => r.error) && <p className="status-box" role="alert">Subtotal unavailable. Refresh to check current prices and stock.</p>}
         {unresolved.length > 0 && (
           <section>
             <h2>Items not merged</h2>
@@ -320,29 +264,23 @@ function CartContents() {
             ))}
           </section>
         )}
-        {!loading && !session && (
-          <section className="purchase-panel">
-            <h2>Sign in to continue to checkout</h2>
-            <AuthForm returnTo="/cart" />
-          </section>
-        )}
-        {session && !pending && (
-          <>
-            <button
-              disabled={loading || checking || !lines.length}
-              onClick={() => void getQuote()}
-            >
-              Review checkout
-            </button>
-            {quote && (
-              <section className="purchase-panel">
+          </div>
+          <aside className="purchase-panel cart-summary">
+            <h2>Order summary</h2>
+            <div className="summary-total"><span>Available items subtotal</span><strong>{ready ? euros(total) : "—"}</strong></div>
+            <p className="customer-muted">Simulated purchases only. No real money is charged.</p>
+            {!session && !loading && (count > 0 || error) && <><h3>Sign in to continue to checkout</h3><AuthForm returnTo="/cart" /></>}
+            {session && !pending && <button className="primary-action full-action" disabled={!ready || checking || editing || !lines.length} onClick={() => void getQuote()}>{checking ? "Checking prices and stock…" : "Review checkout"}</button>}
+            {pending && <><h3>Unconfirmed checkout</h3><p>Retry the original payment attempt to recover its outcome.</p><p><strong>{euros(pending.body.items.reduce((sum, item) => sum + item.quantity * item.accepted_unit_price_cents, 0))}</strong> · <Link className="order-link" href="/orders">Check your orders</Link></p><button className="primary-action full-action" disabled={paying} onClick={() => void pay()}>{paying ? "Processing simulated payment…" : "Retry payment"}</button></>}
+            {quote && !pending && (
+              <section className="checkout-review" aria-busy={paying || checking}>
                 <h2>Checkout review</h2>
                 {quote.items.map((i) => (
-                  <div key={i.offer_id}>
+                  <div className="quote-line" key={i.offer_id}>
                     <p>
-                      {i.title} · {i.seller} · {i.quantity} ×{" "}
-                      {euros(i.price_cents)} = {euros(i.line_total_cents)}
+                      <strong>{i.title}</strong><br />{i.seller} · {i.quantity} × {euros(i.price_cents)}
                     </p>
+                    <strong className="quote-price">{euros(i.line_total_cents)}</strong>
                     {i.price_changed && (
                       <p>
                         {i.last_seen_price_cents === 0
@@ -351,7 +289,7 @@ function CartContents() {
                       </p>
                     )}
                     {i.stock_unavailable && (
-                      <p>
+                      <p className="customer-warning">
                         Insufficient stock or offer unavailable. Update your
                         cart.
                       </p>
@@ -374,17 +312,18 @@ function CartContents() {
                       charged.
                     </p>
                     <button
-                      className="pay"
-                      disabled={checking || paying}
+                      className="pay full-action"
+                      disabled={editing || checking || paying}
                       onClick={() => void pay()}
                     >
-                      Simulate payment · {euros(quote.subtotal_cents)}
+                      {paying ? "Processing simulated payment…" : `Simulate payment · ${euros(quote.subtotal_cents)}`}
                     </button>{" "}
                     <button
-                      disabled={checking || paying}
+                      className="subtle-action full-action"
+                      disabled={editing || checking || paying}
                       onClick={() => void pay(true)}
                     >
-                      Simulate decline
+                      Simulate decline (test)
                     </button>
                   </>
                 )}
@@ -394,13 +333,12 @@ function CartContents() {
                 </p>
               </section>
             )}
-          </>
-        )}
-        {message && <p role="status">{message}</p>}
+          </aside>
+        </div>
+        {message && <p className="status-box" role="status">{message}</p>}
         {session && message && !pending && (
           <button onClick={() => window.location.reload()}>Refresh cart</button>
         )}
       </main>
-    </>
   );
 }

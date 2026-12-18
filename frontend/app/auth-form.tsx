@@ -7,11 +7,13 @@ import { safeReturnPath } from "./account-navigation";
 export function AuthForm({ returnTo, onSignedIn }: { returnTo: string; onSignedIn?: () => void }) {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [visible, setVisible] = useState(false);
   const [mode, setMode] = useState<"signIn" | "signUp">("signIn");
   const [message, setMessage] = useState("");
   const [busy, setBusy] = useState(false);
   async function submit(event: FormEvent) {
     event.preventDefault();
+    if (busy) return;
     if (!supabase) { setMessage("Sign-in is unavailable. Please try again later."); return; }
     setBusy(true); setMessage("");
     try {
@@ -26,10 +28,10 @@ export function AuthForm({ returnTo, onSignedIn }: { returnTo: string; onSignedI
     } catch { setMessage("Unable to reach the authentication service. Please try again."); }
     finally { setBusy(false); }
   }
-  return <form className="auth-form" onSubmit={submit}>
-    <p>{mode === "signIn" ? "Sign in to your account." : "Create an account to see your purchases and keys."}</p>
+  return <form className="auth-form" onSubmit={submit} aria-busy={busy}>
+    <h2>{mode === "signIn" ? "Sign in" : "Create your account"}</h2><p>{mode === "signIn" ? "Access your purchases and continue shopping." : "Keep your purchases and digital keys together."}</p>
     <label>Email<input type="email" autoComplete="email" required value={email} onChange={e => setEmail(e.target.value)} /></label>
-    <label>Password<input type="password" autoComplete={mode === "signIn" ? "current-password" : "new-password"} required value={password} onChange={e => setPassword(e.target.value)} /></label>
+    <label>Password</label><div className="password-field"><input aria-label="Password" type={visible ? "text" : "password"} autoComplete={mode === "signIn" ? "current-password" : "new-password"} required value={password} onChange={e => setPassword(e.target.value)} /><button type="button" aria-pressed={visible} onClick={() => setVisible(!visible)}>{visible ? "Hide" : "Show"}</button></div>
     <div className="account-buttons"><button type="submit" disabled={busy}>{busy ? "Please wait…" : mode === "signIn" ? "Sign in" : "Register"}</button><button type="button" disabled={busy} onClick={() => { setMode(mode === "signIn" ? "signUp" : "signIn"); setMessage(""); }}>{mode === "signIn" ? "Create account" : "Already have an account? Sign in"}</button></div>
     <p role="status" aria-live="polite">{message}</p>
   </form>;
