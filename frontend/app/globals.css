@@ -140,11 +140,11 @@ button:disabled { cursor: not-allowed; }
 .product-card .cover { aspect-ratio: 5 / 7; position: relative; }
 .product-card .cover img { transition: transform var(--motion-slow) var(--ease-ui); }
 .product-card .card-content { padding: 12px; }
-.product-card .labels { display: flex; gap: 5px 8px; min-height: 36px; align-content: start; }
+.product-card .labels { display: flex; gap: 5px 8px; min-height: 36px; align-content: flex-start; }
 .product-card .labels span { display: inline-flex; gap: 4px; align-items: center; border: 0; padding: 0; font-size: 11px; }
 .product-card h3 { margin: 4px 0 12px; min-height: 2.6em; line-height: 1.3; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 .card-price-label { font-size: 11px; color: var(--muted); margin-top: auto; }
-.product-card .price, .product-card .unavailable { margin-top: 0; padding-top: 0; min-height: 54px; align-content: start; }
+.product-card .price, .product-card .unavailable { margin-top: 0; padding-top: 0; min-height: 54px; align-content: flex-start; }
 .product-card .price strong { flex-basis: 100%; }
 .card-reveal { position: absolute; inset: auto 8px 8px; text-align: center; padding: 10px 6px; border-radius: var(--radius); background: var(--cta); color: var(--ink); font-size: 12px; font-weight: 800; transition: opacity var(--motion-fast) var(--ease-ui), transform var(--motion-standard) var(--ease-ui); }
 @media (hover: hover) and (pointer: fine) {
@@ -155,3 +155,9 @@ button:disabled { cursor: not-allowed; }
 @media (max-width: 520px) { .product-card .card-content { padding: 9px; } }
 .skeleton-card { height: auto; aspect-ratio: 5 / 10; }
 @media (prefers-reduced-motion: reduce) { .product-card:hover .cover img { transform: none; } }
+
+@media (hover: none), (pointer: coarse) {
+  .card-reveal { inset: auto 0 0; border-radius: 0; transform: translateY(100%); }
+  .product-card .cover { overflow: visible; margin-bottom: 38px; }
+  .product-card .cover img { border-radius: var(--radius) var(--radius) 0 0; }
+}
