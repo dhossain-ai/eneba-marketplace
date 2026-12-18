@@ -9,6 +9,12 @@ on:
 permissions:
   contents: read
 
+# Serialize runs for each ref so older CI jobs cannot enqueue deployments
+# after a newer run has completed its checks. Pending runs may be coalesced.
+concurrency:
+  group: keydistrict-ci-${{ github.ref }}
+  cancel-in-progress: false
+
 jobs:
   frontend:
     runs-on: ubuntu-latest
