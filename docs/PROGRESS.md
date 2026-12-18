@@ -149,3 +149,47 @@ GPT-6.2 Codex, session ID unavailable. Research handoff `6dc7c2c`, shared header
 GPT-6.2 Codex, session ID unavailable. Final branch UI fixes `c30ef19`. Playwright headless Chromium completed all 30 page/width checks on the rebuilt local implementation at port 3108, using read-only cached demo API data. Montserrat loaded, no horizontal document overflow, one header, keyboard focus, touch search/category navigation and reduced-motion checks passed. The deliberately delayed 1800ms guest-cart product response passed initialization, quantity edit and reload without misleading zero or empty text; removal showed legitimate empty state. Production build including lint/type validation and six affected cart tests exited 0. Fifteen reviewed screenshots at 390/768/1440 in `docs/screenshots/phase7a`. TESTING and DESIGN_SYSTEM supersede the earlier outstanding visual gate. Physical devices, signed-in operations and real auth remain outside this acceptance. Current request and private audit/results archived; current full conversation export still unavailable locally. Next action: owner reviews the screenshots and accepts Phase 7A before the next phase; no merge or deployment performed.
 
 **Phase 7C backlog:** Deals navigation and the homepage deals Explore all link currently route to `/products?sort=price_asc`, which sorts every product by price. Implement a genuine URL-driven discount filter based on a valid stored reference price greater than the current purchasable price, with backend semantics and matching active navigation. Keep ascending price sorting as a separate sort option. Defer this change to Phase 7C.
+
+## Phase 7A integration and artwork inventory (2026-12-18)
+
+Fast-forward integrated the six approved Phase 7A commits `6dc7c2c`, `7d622a7`, `cdc9648`, `57d267c`, `c30ef19`, and `392f7d3` into main. Pushed `392f7d35735c3614cb83ace0da9384529e560df4` to origin/main. Local main and origin/main resolve to the same commit. Original main had two deployment-related commits and local `.gitignore` and `.vercel/` work. Preserved them under `backup/local-main-before-phase7a` and `deployment/vercel-deferred`; saved uncommitted workspace changes in a local stash. No deployments were triggered. Phase 7A visual acceptance was already completed and was not repeated here.
+
+### Existing seeded catalog artwork
+
+Inventory is derived from `supabase/seed.sql` and the corrective artwork migration. Product types, descriptions, artwork references and homepage membership are recorded as seeded. Descriptions for the five generic demo products are stored as `Fictional demonstration product`; named game descriptions are fictional genre summaries.
+
+| Product | Slug | Type | Existing artwork | Description / genre | Homepage membership |
+|---|---|---|---|---|---|
+| Nebula Quest | `nebula-quest-demo` | Game key | `/covers/nebula-quest-demo.svg` | Fictional space adventure demonstration game | Best sellers #1, deals #1, banner destination |
+| Ember Vault | `ember-vault` | Game key | `/covers/ember-vault.svg` | Fictional dungeon exploration game | Best sellers #2, deals #4, banner destination |
+| Orbit Fall | `orbit-fall` | Game key | `/covers/orbit-fall.svg` | Fictional zero gravity adventure | Best sellers #3, deals #6 |
+| Moss & Moon | `moss-and-moon` | Game key | `/covers/moss-and-moon.svg` | Fictional woodland puzzle game | Best sellers #4, deals #5 |
+| Chrome Horizon | `chrome-horizon` | Game key | `/covers/chrome-horizon.svg` | Fictional racing game | Best sellers #5, deals #7 |
+| Echoes of Aster | `echoes-of-aster` | Game key | `/covers/echoes-of-aster.svg` | Fictional starbound strategy game | Best sellers #6 |
+| Lantern Isle | `lantern-isle` | Game key | `/covers/lantern-isle.svg` | Fictional island mystery game | Best sellers #7 |
+| Rift Runner | `rift-runner` | Game key | `/covers/rift-runner.svg` | Fictional arcade platformer | Deals #2 |
+| Solar Drift | `solar-drift` | Game key | `/covers/solar-drift.svg` | Fictional space racing game | Deals #3 |
+| Arcade Credit 10 | `arcade-credit-10` | Gift card | `/covers/catalog-demo.svg` | Fictional demonstration product | None |
+| Arcade Credit 25 | `arcade-credit-25` | Gift card | `/covers/catalog-demo.svg` | Fictional demonstration product | None |
+| Starlight Pass | `starlight-pass` | Game key | `/covers/catalog-demo.svg` | Fictional demonstration product | None |
+| Quiet Frontier | `quiet-frontier` | Game key | `/covers/catalog-demo.svg` | Fictional demonstration product | None |
+| Lost Circuit | `lost-circuit` | Game key | `/covers/catalog-demo.svg` | Fictional demonstration product | None |
+
+**Artwork need:** the five generic demo records need distinct original artwork if the catalog is to present each as a unique product. Nine named products already have separate named SVG artwork paths. The current SVGs are original stylized placeholder graphics rather than game key art; if Phase 7B means production-quality bespoke cover artwork, all nine named games and the five generic records remain candidates. Preserve the existing five product/offer/key relationships and use the exact fictional metadata rather than matching fictional titles to real games. Do not overwrite or redistribute protected third-party artwork.
+
+### Existing banners
+
+| Banner title | Image | Destination |
+|---|---|---|
+| Discover Nebula Quest | `/banners/nebula.svg` | `/products/nebula-quest-demo` |
+| Enter the Ember Vault | `/banners/ember.svg` | `/products/ember-vault` |
+
+These seed placements use sort orders 1 and 2. At narrow widths the existing CSS shows only the first banner. Banner artwork is rendered as `background-image` with `background-size: cover`, centered positioning, and a 290px minimum height on desktop or 220px on mobile. Text overlays occupy up to 70% width, 85% below 760px and 90% below 520px.
+
+### Artwork rendering constraints
+
+Product card SVGs are passed to Next Image with width 400 and height 560, `unoptimized`, then fill a CSS crop box using `object-fit: cover`. The current card ratio is `4 / 4.5` after refinement, equivalent to 8:9, so source art is cropped to that frame. Product detail passes the same 400x560 dimensions and renders width 100%, natural aspect ratio, up to 300px desktop column width and 220px mobile max width. New original portrait covers should target a consistent 8:9 master or anticipate center cropping in cards. Avoid embedding key-like text in artwork because the card crop and responsive resize may clip it. No current image width/height metadata exists beyond the component's intrinsic 400x560 hint. Five generic products all share the same catalog-demo SVG, making them indistinguishable by artwork.
+
+## Phase 7A integration AI history
+
+The prior closed visual acceptance conversation remains archived privately as the request attachment, Playwright script and results. Its full rollout was unavailable in the local session store, as noted in the existing history index. This integration conversation and final response require the normal private recapture after the session closes. No missing conversation text was reconstructed.
