@@ -129,3 +129,32 @@ Visual acceptance remains open. Browser host unavailable; native Chrome showed t
 ### Phase 7A visual acceptance update (2026-12-18)
 
 Headless Playwright resolved the previous browser limitation. The final implementation was checked on all five requested pages at 320/360/390/768/1024/1440 CSS pixels, with 15 representative full-page screenshots reviewed. The acceptance fixes give quantity fields a visible white surface and 44px height, use yellow for primary auth/add-to-cart actions, separate the cart subtotal and sign-in section, restore the 900px account container, constrain auth panels, and align current prices and comparison rows within narrow cards. Navigation targets are at least 44px high. This is a bounded visual refinement; artwork, promotion layout, catalog filter redesign and checkout behavior remain deferred. See TESTING for measured results and evidence paths.
+## Phase 7B original artwork and storefront interaction (2026-12-18)
+
+Homepage promotions sit immediately beneath navigation. Desktop panels expand on hover, focus and explicit controls; smaller viewports use native horizontal scroll snapping with previous/next and individual promotion buttons. The controls support arrow keys and indicate the selected promotion. Three independent homepage content requests retain their loading, empty and error states. The existing deals sort destination remains the Phase 7C backlog.
+
+Shared product cards use 5:7 portrait frames, two-line titles, platform and region indicators with text, a From price label and real stored reference comparisons. The card opens the product page for explicit seller selection. Pointer hover and keyboard focus reveal the action; touch layouts show it below the cover. Missing or failed artwork uses the original catalog SVG. Motion uses the existing 150/250/300ms tokens and reduced-motion override. Purple, Montserrat and yellow primary actions remain the approved identity.
+
+### Artwork inventory
+
+The owner supplied `KeyDistrict-artwork.zip` and its extracted folder. The two approved covers from Antigravity (Gemini 4 Hydrogen / Nano Banana, commit `43c7849`) were retained byte-for-byte. The remaining originals are supplied ChatGPT image-generation artwork; individual generation prompts and full session export are pending owner recovery. All supplied WebPs were inspected through a contact sheet. No recompression was performed. Covers are 750 × 1050; banners are 1920 × 600. Banner artwork has no embedded title; titles and links come from the API.
+
+| Asset (filename) | Bytes |
+|---|---:|
+| `covers/nebula-quest-demo.webp` | 109612 |
+| `covers/orbit-fall.webp` | 174834 |
+| `covers/ember-vault.webp` | 249050 |
+| `covers/chrome-horizon.webp` | 234584 |
+| `covers/echoes-of-aster.webp` | 200366 |
+| `covers/lantern-isle.webp` | 225106 |
+| `covers/rift-runner.webp` | 219610 |
+| `covers/solar-drift.webp` | 198938 |
+| `covers/starlight-pass.webp` | 245602 |
+| `covers/quiet-frontier.webp` | 250970 |
+| `covers/lost-circuit.webp` | 265138 |
+| `covers/arcade-credit-10.webp` | 85672 |
+| `covers/arcade-credit-25.webp` | 94280 |
+| `banners/nebula.webp` | 138432 |
+| `banners/ember.webp` | 169244 |
+
+Moss & Moon was absent from the source archive; its existing SVG remains. All original SVGs are preserved. The gift-card artwork is denomination-specific; the displayed selling price still comes from current offers. The database migration updates unchanged demo URLs only, and the seed uses new references on insert. Deploy assets before applying the migration after owner approval.
