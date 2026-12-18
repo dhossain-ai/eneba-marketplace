@@ -59,5 +59,8 @@ func TestCORSExplicitOrigins(t *testing.T) {
 		if got := w.Header().Get("Access-Control-Allow-Origin"); got != tc.want {
 			t.Errorf("origin %q: got %q, want %q", tc.origin, got, tc.want)
 		}
+		if got := w.Header().Get("Vary"); got != "Origin" {
+			t.Errorf("origin %q: Vary = %q, want Origin", tc.origin, got)
+		}
 	}
 }
