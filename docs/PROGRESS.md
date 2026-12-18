@@ -1,5 +1,9 @@
 # Progress — read first after AGENTS.md
 
+## Render automatic deployment verification (2026-12-18)
+
+GPT-6 Codex, continuing session `01a28985-324c-7dd0-9b8c-5b8fc5d38839`. Confirmed the owner's Render GitHub App installation includes only the intended repository. Added a CORS `Vary: Origin` regression assertion in backend test commit `6f66889cf8d07a8a58227d57b80529ac8eb408af`; local `go test ./...` and `go vet ./...` exited 0. Pushed to main; GitHub Actions run 50322660862 passed both test jobs and the deployment job (Vercel steps skipped for backend-only change) by 15:07:30 UTC. Render automatic deployment `dep-dcikods9v7es73b51eig` started at 15:07:35 UTC and is live at `6f66889`. Post-deploy API health was ok; 13 deals all had available stock and reference above current price; fuzzy `nebla` found Nebula Quest and its offer endpoint returned two offers. Vercel stays at `7383b5d` with identical frontend content. No production data migration or manual deployment. Render automatic deployment is now verified; the Vercel overlapping-push limitation in DEPLOYMENT remains. Active private transcript snapshot requires final recapture and sensitive-material review after session closure; earlier gaps remain. Next: review the documented Vercel concurrency limitation before relying on rapid overlapping pushes.
+
 ## Phase 7C integration and deployment (2026-12-18)
 
 GPT-6 Codex, continuing session `01a28985-324c-7dd0-9b8c-5b8fc5d38839`. Preserved both histories with merge `7383b5d3214dc5d07743ad8b243e3be717d77d5d`; CI configuration commit `f08a57c` and merge refinement add a post-check Vercel job and Render `checksPass`. GitHub Actions run 50317580377 passed frontend lint/typecheck/10 tests/build and Go vet/tests, then deployed Vercel `dpl_382btPxp4qKKEJRx1QtBLYf6NwFx` with merge SHA metadata. Local equivalent checks passed; DB-dependent Go integration tests require a separate test database and were not run here.
