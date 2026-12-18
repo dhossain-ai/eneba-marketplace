@@ -195,7 +195,9 @@ button:disabled { cursor: not-allowed; }
 .quote-line p { margin: 0; }
 .quote-line p:not(:first-child) { grid-column: 1 / -1; color: var(--warning); }
 .password-field { display: flex; align-items: stretch; gap: 8px; }
-.password-field input { margin-top: 0; min-width: 0; }
+.password-field input { margin-top: 0; min-width: 0; flex: 1; width: auto; }
+.password-field button { flex: 0 0 auto; white-space: nowrap; }
+.cart-summary .full-action { text-align: center; }
 .auth-form h2 { margin-bottom: 8px; }
 .auth-form .account-buttons { display: grid; }
 .auth-form [role="status"]:empty { display: none; }

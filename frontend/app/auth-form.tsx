@@ -31,7 +31,7 @@ export function AuthForm({ returnTo, onSignedIn }: { returnTo: string; onSignedI
   return <form className="auth-form" onSubmit={submit} aria-busy={busy}>
     <h2>{mode === "signIn" ? "Sign in" : "Create your account"}</h2><p>{mode === "signIn" ? "Access your purchases and continue shopping." : "Keep your purchases and digital keys together."}</p>
     <label>Email<input type="email" autoComplete="email" required value={email} onChange={e => setEmail(e.target.value)} /></label>
-    <label>Password</label><div className="password-field"><input aria-label="Password" type={visible ? "text" : "password"} autoComplete={mode === "signIn" ? "current-password" : "new-password"} required value={password} onChange={e => setPassword(e.target.value)} /><button type="button" aria-pressed={visible} onClick={() => setVisible(!visible)}>{visible ? "Hide" : "Show"}</button></div>
+    <label htmlFor="auth-password">Password</label><div className="password-field"><input id="auth-password" type={visible ? "text" : "password"} autoComplete={mode === "signIn" ? "current-password" : "new-password"} required value={password} onChange={e => setPassword(e.target.value)} /><button type="button" aria-pressed={visible} onClick={() => setVisible(!visible)}>{visible ? "Hide" : "Show"}</button></div>
     <div className="account-buttons"><button type="submit" disabled={busy}>{busy ? "Please wait…" : mode === "signIn" ? "Sign in" : "Register"}</button><button type="button" disabled={busy} onClick={() => { setMode(mode === "signIn" ? "signUp" : "signIn"); setMessage(""); }}>{mode === "signIn" ? "Create account" : "Already have an account? Sign in"}</button></div>
     <p role="status" aria-live="polite">{message}</p>
   </form>;

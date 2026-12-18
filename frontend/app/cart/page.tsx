@@ -8,7 +8,6 @@ import {
   type Offer,
   type Item,
 } from "../cart-store";
-import { AuthForm } from "../auth-form";
 import { subtotal, guestResolutionReady } from "../cart-logic";
 import { euros, ProductArtwork, type Product } from "../components";
 type GuestLine = {
@@ -269,7 +268,7 @@ function CartContents() {
             <h2>Order summary</h2>
             <div className="summary-total"><span>Available items subtotal</span><strong>{ready ? euros(total) : "—"}</strong></div>
             <p className="customer-muted">Simulated purchases only. No real money is charged.</p>
-            {!session && !loading && (count > 0 || error) && <><h3>Sign in to continue to checkout</h3><AuthForm returnTo="/cart" /></>}
+            {!session && !loading && (count > 0 || error) && <Link className="cta full-action" href="/account?next=%2Fcart">Sign in to checkout →</Link>}
             {session && !pending && <button className="primary-action full-action" disabled={!ready || checking || editing || !lines.length} onClick={() => void getQuote()}>{checking ? "Checking prices and stock…" : "Review checkout"}</button>}
             {pending && <><h3>Unconfirmed checkout</h3><p>Retry the original payment attempt to recover its outcome.</p><p><strong>{euros(pending.body.items.reduce((sum, item) => sum + item.quantity * item.accepted_unit_price_cents, 0))}</strong> · <Link className="order-link" href="/orders">Check your orders</Link></p><button className="primary-action full-action" disabled={paying} onClick={() => void pay()}>{paying ? "Processing simulated payment…" : "Retry payment"}</button></>}
             {quote && !pending && (
