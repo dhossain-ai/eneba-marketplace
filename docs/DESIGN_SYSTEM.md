@@ -42,3 +42,64 @@ The account page uses the existing Supabase session and Go order endpoints, show
 ## Phase 6B admin interface
 
 The `/admin` workspace uses the existing KeyDistrict purple surfaces and yellow primary actions. Its sidebar becomes wrapping navigation on narrow screens. Management tables preserve column labels in a keyboard-focusable scrolling region. Stock and visibility states use text labels, form errors appear beside the save controls, and successful writes refresh the affected list. The order view presents immutable purchase facts. The storefront keeps its existing layouts and homepage sections.
+
+## Competitive research checkpoint (2026-12-18; incomplete)
+
+The live browser access host was unavailable. The Eneba text-only web retrieval reports JavaScript disabled, and the same retrieval could not access KeyDistrict. No rendered interactions, CSS properties, screenshots or genuine viewport checks were obtained. The user's desktop observations (accordion promotions, search backdrop, hover reveals, sidebar, detail layout, auth and cart preview; durations 150/250/300ms) remain **unverified inputs**, not measurements. Do not treat this checkpoint as a completed competitive audit.
+
+Official [Eneba purchase guidance](https://www.eneba.com/us/support/article/how-to-buy-on-eneba) describes checkout review and delivery through the confirmation email or registered user's library. KeyDistrict's requirements instead specify simulated checkout and owner-protected demo keys; preserve that scope. No transaction or account was created.
+
+### Research plan and provisional priorities
+
+| Journey | Comparison to verify | Priority if confirmed |
+|---|---|---|
+| Home, category, search, catalog | Backend-fed sections, global search, URL filters, clear loading/empty/error states; compare suggestions and navigation | P0 for failures of R01–R03; P1 for visual clarity |
+| Product and sellers | Readable artwork, explicit seller, platform, region, stock and price; compare offer selection | P0 for R04 failures; P1 for hierarchy |
+| Cart, checkout, confirmation, library | Guest cart survives sign-in, price reconfirmation, owner-only demo keys; compare preview and public guidance | P0 for R05–R07 failures; P1 for usability |
+| Login, registration, recovery | Compare form layout and error handling; recovery scope requires separate decision | P0 for R07 failures; P1 for clarity |
+| Footer | Check wrapping, useful links and touch accessibility | P2 |
+
+Responsive matrix: 360, 390, 768 and 1440 CSS pixels: **not inspected on either site**. At each width inspect navigation/search, hero, card density, filters, product stacking, purchase actions, cart/checkout, auth and footer; record actual `innerWidth`, screenshots and overflow. No sticky action or filter drawer is claimed to exist on Eneba without observation.
+
+Motion: no computed values measured. Recheck user-supplied durations with computed transition property, duration, easing and delay; test keyboard focus, touch, closing, loading and `prefers-reduced-motion`. Recommendations: make revealed actions keyboard accessible, keep touch actions discoverable and suppress nonessential motion under reduced-motion preference.
+
+Use the existing working tokens and component inventory above as proposals, not samples from Eneba. Prioritize requirement failures first, then product hierarchy and responsive navigation; defer animation polish. Do not introduce fake discounts, fabricated ratings, duplicate navigation or hardcoded homepage content.
+
+Artwork: retain original fictional covers and product IDs/offer relationships. Commission or create original art, or use individually licensed assets with recorded provenance and terms. [IGDB API documentation](https://api-docs.igdb.com/) describes metadata access, local caching and attribution/partnership conditions; API access alone does not establish rights to redistribute every image. Assess individual image rights before use, store approved assets locally, and never hotlink. Fictional products should retain fictional metadata rather than being incorrectly matched to real titles.
+
+Next: restore browser access and complete the full two-site viewport and journey matrix, measured CSS/motion, private evidence capture and page-by-page comparison before implementation.
+
+## Live competitive research continuation (2026-12-18)
+
+**Evidence status:** direct rendered observations below are a focused sample, not full acceptance testing. Viewport override was checked via `innerWidth`; `documentElement.scrollWidth` measures 7–15px less than viewport due to scrollbar. No crop was used. Location defaults selected RON on Eneba; KeyDistrict remains EUR-only. Live data and promotions change.
+
+| Width | Eneba homepage observed | KeyDistrict homepage observed |
+|---|---|---|
+| 360 | Menu, logo and search/cart/account icons; four narrow promotional panels; icon category strip; recommendation cards become horizontal rows | Logo/account/cart, search on its own row, category row; two skeleton columns while data was loading |
+| 390 | Same compact navigation with wishlist; four banners, horizontally arranged category icons; search opens trending list and typed results | Same stacked header; two skeleton columns; no horizontal document overflow observed |
+| 768 | Compact icon header, four panels, horizontal category strip and three gift-card tiles | Desktop-style search/header and category row; four skeleton columns |
+| 1440 | Full search and desktop category bar, expanded first banner with adjacent narrow panels; recommendation cards in columns | Full search/header, six skeleton columns |
+
+Home skeletons were observed during initial loading; catalog subsequently loaded 14 results. This does **not** prove a persistent homepage failure. Test slower connections and failure handling separately. At 390 on catalog, KeyDistrict's filter disclosure initially expanded, placing fields ahead of results; Eneba's Sort and filter button opens a left overlay with collapsible groups and a bottom Show results action. KeyDistrict price inputs are labeled in cents: prefer user-facing euros with clear validation while preserving server cents. No actual filter selection or URL/history behavior was verified.
+
+| Journey | Direct observation and comparison | Action |
+|---|---|---|
+| Search | Eneba mobile search opens trending queries; typing “elden” returned query suggestions, matching products and show-all count. KeyDistrict has a prominent search input; suggestions were not tested. | P1: explore accessible suggestions only if justified; P0: independently verify required search and no-results behavior. |
+| Product / seller | Eneba 390 stacks compact cover/title, featured offer and purchase controls, then activation and region information; 26 additional offers listed seller, price and ratings. KeyDistrict 390 stacks large original cover, title, EUR price and two explicitly labelled demo seller offers with availability and add-to-cart. | P1: improve purchase/offer hierarchy and cross-page shell consistency; retain demo rating labels and real offer data. Sticky purchase behavior was not verified. |
+| Cart | Eneba 390 empty cart is a focused illustration/message and return CTA. KeyDistrict empty cart shows subtotal and embedded sign-in. Adding a guest offer updated cart count and eventually showed item and €17.99 subtotal; immediately after navigation count was 1 while subtotal briefly displayed €0.00 and item was absent. | P0 candidate: verify loading regression under throttling; do not present a definitive empty or zero total until cart data resolves. No checkout submitted. |
+| Auth | Eneba desktop login has a compact elevated panel and email magic link; 390 registration stacks email, optional marketing and social options. KeyDistrict cart switches between email/password sign-in and registration. | P1: consistent focused form hierarchy and contextual continuation; do not add providers or alter auth architecture based on this comparison. Recovery was not tested. |
+| Checkout / library | Official [purchase guide](https://www.eneba.com/us/support/article/how-to-buy-on-eneba) describes order review; [key delivery guide](https://www.eneba.com/support/article/where-to-find-purchased-product-key) says registered users can view keys in My Library or receive them by email. Signed-in and confirmation screens were not inspected. | P0: verify simulated checkout, owner-only demo key access and retry safety against R05–R07; never introduce real payments or email delivery as assumed scope. |
+| Footer | Eneba has grouped help/company links and locale controls; KeyDistrict home footer is minimal. | P2: consider useful assignment-relevant links without introducing unnecessary features. Mobile footer layout was not fully inspected. |
+
+**Measured CSS at Eneba 1440 homepage:** sampled visible header elements use `metropolis, Arial, Helvetica, sans-serif`; navigation 16px/16px, weight 600, and `color`/`background` transitions 0.15s ease-in-out; search input 19px/19px weight 800 and 55px high; sampled icon controls 44px wide and 56px high. This is a sample, not a complete token extraction. The existing KeyDistrict working token table remains the recommended starting point; validate contrast and responsive typography before changing values. No copied font or assets are proposed.
+
+**Motion evidence:** measured desktop navigation transition above; 150ms banner hover, 250ms expansion and 300ms card transform remain user-provided estimates, not measured here. Search, drawer and registration state changes were observed, but their timing/easing, close behavior, keyboard focus and reduced motion were not measured. Recommend testing keyboard and touch equivalents, visible focus, and reduced-motion behavior before specifying animation values.
+
+**Implementation checklist (research recommendations, not authorization to implement):**
+- [ ] P0: investigate transient misleading cart subtotal and verify required flows, independent loading/error states, URL navigation and owner-only key access.
+- [ ] P1: compact mobile filter entry with clear active state, accessible close/apply and focus management; express prices in EUR for customers.
+- [ ] P1: unify storefront and product/cart header, improve seller comparison and make search/navigation practical by keyboard and touch.
+- [ ] P1: reuse Shell, Search, ProductCard, PriceDisplay, FilterPanel, OfferRow, CartLine, AuthForm and StatusAlert primitives; preserve backend-driven homepage and original artwork.
+- [ ] P2: refine motion and footer only after measured behavior and accessibility checks.
+
+**Limitations:** no complete cross-width journey matrix, no populated Eneba cart preview, checkout, recovery, confirmation or signed-in pages, no live error-state induction, and no comprehensive visual/motion measurements. No reference screenshots were committed; rights for redistribution were not assessed. No credentials entered, orders placed, inventory consumed, data modified or deployment changed. A complete audit still requires these checks.

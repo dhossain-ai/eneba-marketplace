@@ -84,3 +84,11 @@ Session `01a285ea-73d7-74b3-a287-10742cce49db` has a private message extract and
 - The previous closed Codex rollout `01a285ea-73d7-74b3-a287-10742cce49db` includes the GitHub Actions continuation and ends with a final answer. Recaptured the raw rollout and verbatim text messages privately as `2026-12-18-vercel-actions-raw.jsonl` and `2026-12-18-vercel-actions-messages.md`.
 - Phase 6B rollout `01a28618-ed11-7310-8273-dbd21f36ef60` has private active snapshots `2026-12-18-phase6b-raw.jsonl` and `2026-12-18-phase6b-messages.md`. Recapture after closure to include the final answer.
 - Evidence remains under the existing private KeyDistrict AI history directory. Review coverage and sensitive material before submission. Earlier gaps remain open.
+
+## Competitive UX research checkpoint (2026-12-18)
+
+GPT-6 Codex session `01a28852-5375-7dc2-a891-64851e9d1bbe`: private active-session raw snapshot `2026-12-18-competitive-ux-raw.jsonl` under the existing private history directory. Snapshot excludes later messages and final response; recapture after closure and review for completeness and sensitive material. Prior gaps remain.
+
+## Competitive UX continuation (2026-12-18)
+
+GPT-6 Codex session `01a28861-adeb-7a41-a749-9db0caa94ad5`: private active snapshot `2026-12-18-competitive-ux-continuation-raw.jsonl`; final messages require recapture after closure and private review. Previous session `01a28852-5375-7dc2-a891-64851e9d1bbe` raw snapshot was recopied after closure; completeness and sensitive-material review remain pending. Earlier gaps remain.
