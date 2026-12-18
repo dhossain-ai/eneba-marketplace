@@ -24,8 +24,34 @@ function Overview() {
     catch { setError("Could not sign out. Please try again."); }
     finally { setSigningOut(false); }
   }
-  return <><h1>My account</h1><nav className="customer-nav" aria-label="Account navigation"><Link aria-current="page" href="/account">Overview</Link><Link href="/orders">Orders &amp; library</Link><Link href="/products">Browse games</Link></nav><section className="purchase-panel"><h2>Account overview</h2><p>Email: {session?.user.email ?? "Not available"}</p><button disabled={signingOut} onClick={() => void signOut()}>{signingOut ? "Signing out…" : "Sign out"}</button></section>
-    <section className="purchase-panel"><h2>Recent purchases</h2>{error && <p role="alert">{error}</p>}{!orders && !error && <p role="status">Loading purchases…</p>}{orders?.length === 0 && <p>You haven’t made any purchases yet. <Link className="order-link" href="/products">Explore games</Link>.</p>}{orders?.map(order => <Link className="offer-row" key={order.order_id} href={`/orders/${order.order_id}`}><span>Order {order.order_id}<br />{new Date(order.created_at).toLocaleDateString()} · {order.status} · {euros(order.total_cents)}</span><span className="order-link">View keys →</span></Link>)}<p><Link className="order-link" href="/orders">View purchase history →</Link></p></section></>;
+  return <>
+    <h1>My account</h1>
+    <nav className="customer-nav" aria-label="Account navigation">
+      <Link aria-current="page" href="/account">Overview</Link>
+      <Link href="/orders">Orders &amp; library</Link>
+      <Link href="/products">Browse games</Link>
+    </nav>
+    <div className="account-grid">
+      <section className="purchase-panel account-profile">
+        <h2>Account details</h2>
+        <p className="customer-muted">Email address</p>
+        <strong>{session?.user.email ?? "Not available"}</strong>
+        <button className="full-action" disabled={signingOut} onClick={() => void signOut()}>{signingOut ? "Signing out…" : "Sign out"}</button>
+      </section>
+      <section className="purchase-panel account-purchases">
+        <h2>Recent purchases</h2>
+        {error && <p className="status-box" role="alert">{error}</p>}
+        {!orders && !error && <p role="status">Loading purchases…</p>}
+        {orders?.length === 0 && <div className="account-empty"><h3>Your library is empty</h3><p>Purchase a demo game to find it and its digital keys here.</p><Link className="cta" href="/products">Explore games</Link></div>}
+        {orders?.map(order => <Link className="account-order" key={order.order_id} href={`/orders/${order.order_id}`}>
+          <div><strong>Order #{order.order_id.slice(0, 8)}</strong><p>{new Date(order.created_at).toLocaleDateString()}</p></div>
+          <div><span className="purchase-status">{order.status}</span><strong>{euros(order.total_cents)}</strong></div>
+          <span className="order-link">View purchase →</span>
+        </Link>)}
+        <Link className="order-link" href="/orders">View all orders &amp; library →</Link>
+      </section>
+    </div>
+  </>;
 }
 export default function Account() {
   const { session, loading, error } = useCart();
