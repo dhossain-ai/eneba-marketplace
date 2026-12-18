@@ -56,3 +56,7 @@ The linked Supabase migration 20261218000100 was applied and the allocated-key t
 ## Phase 6B deployment completion (2026-12-18)
 
 Vercel deployment dpl_6CjrrRNsLJmwRFQycRv7gjqQB5oC is READY on the existing production domain, built from tracked frontend files at 70f801f through the authorized Vercel connection. The local CLI account could not access that project. Render deployment dep-dcieh85bedkc73ek3ukg is live at the same commit, triggered manually after the configured automatic commit deployment did not appear. Investigate the automatic trigger before relying on future backend deploys. Live smoke results and remaining browser checks are recorded in PROGRESS and TESTING.
+
+## Phase 7D frontend deployment recovery
+
+Each successful main push and manual CI dispatch is eligible for a frontend deployment. This includes changes confined to documentation or the backend, so the latest main tree can recover an obsolete frontend deployment. Both CI jobs must pass. Production deployment jobs share the existing concurrency group, and the final main-head check skips obsolete commits. This trades an additional frontend build/deploy on unrelated main pushes for simpler recovery; the final head-check race and GitHub's pending-job replacement behavior remain possible. If a deployment is missed, dispatch the CI workflow against main, wait for both checks and the deployment job, then verify the Vercel production commit metadata. Do not rerun an obsolete commit or start a competing production deployment.
