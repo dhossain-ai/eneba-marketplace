@@ -1,5 +1,15 @@
 # Deployment and submission
 
+## CI/CD investigation (2026-12-18)
+
+GitHub Actions workflow `.github/workflows/ci.yml` runs frontend lint, typecheck, Node tests and build, and backend Go vet and tests for pushes to main and pull requests. CI passed on `7aa9306`; it is not currently a production deployment gate. GitHub main has no branch protection. Database integration tests needing an isolated database are not configured in CI.
+
+The Vercel connection can access existing project `eneba6/keydistrict`, but its Git context reports no linked project or GitHub namespace. A Git-source deployment failed with `git_info_fail`. Repository secrets include `VERCEL_ORG_ID` and `VERCEL_PROJECT_ID`, but not `VERCEL_TOKEN`. Deferred commits `017de41` and `e51d573` were reviewed; their workflow is preserved on `deployment/vercel-deferred` and has not been activated. It lacks backend checks and must be revised to gate and serialize deployment safely before use. Do not enable both native and Actions deployment triggers.
+
+Source-upload deployment `dpl_CWR7hJ885CsV8euh176rVJNXEAT9` is READY and serves the production domain. Its 67 uploaded files were the tracked frontend at `7aa9306`; GitHub CI passed first. This was an explicit API deployment, not an automatic Git deployment. All 15 WebP assets returned 200 and matched the local tracked files by SHA-256. Only after that verification, Supabase migration `20261218000200` was applied; migration history now matches locally and remotely. Live HTTP smoke checks passed for the homepage, catalog, product, account, API health, homepage banners and best sellers, product and offers; unauthenticated orders returned 401. Live API banners and best sellers include WebP references. No browser journey or purchase was tested in this session.
+
+Render was previously configured for native commits on main, but its latest documented backend deployment was manually triggered. No authenticated Render API or dashboard session was available in this investigation; the reason for missing triggers and current dashboard settings remain unverified. Its configured native trigger would not wait for GitHub CI. To meet the requested gate, configure one verified post-CI deployment path per service, remove competing triggers, and guard against older queued runs deploying after newer commits. Do not assume push filtering or branch protection gates deployments.
+
 The [KeyDistrict storefront](https://keydistrict.vercel.app) and [Go API health endpoint](https://keydistrict-api-4re1.onrender.com/healthz) are live on Vercel Hobby and Render Free. Both initially deployed application commit `68c8ddc`. They use the existing Supabase project `mzdbwggbtricsghgyrgj`.
 
 ## Render dashboard
