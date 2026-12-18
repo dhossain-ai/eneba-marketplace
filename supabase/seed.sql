@@ -11,7 +11,7 @@ insert into public.home_section_products(section,product_id,sort_order) select '
 insert into public.platforms(slug,label) values ('epic','Epic Games'),('gog','GOG'),('xbox','Xbox') on conflict(slug) do nothing;
 insert into public.regions(slug,label) values ('europe','Europe') on conflict(slug) do nothing;
 insert into public.products(slug,title,description,kind,platform_id,region_id,artwork_url,reference_price_cents)
-select v.slug,v.title,v.description,'game_key',pl.id,rg.id,'/covers/'||v.slug||'.svg',v.reference_price
+select v.slug,v.title,v.description,'game_key',pl.id,rg.id,'/covers/'||v.slug||case when v.slug='moss-and-moon' then '.svg' else '.webp' end,v.reference_price
 from (values
  ('ember-vault','Ember Vault','A fictional dungeon exploration game','steam','global',2999),
  ('orbit-fall','Orbit Fall','A fictional zero gravity adventure','epic','global',3499),
@@ -24,7 +24,7 @@ from (values
 ) as v(slug,title,description,platform_slug,region_slug,reference_price)
 join public.platforms pl on pl.slug=v.platform_slug join public.regions rg on rg.slug=v.region_slug
 on conflict(slug) do update set artwork_url=excluded.artwork_url;
-update public.products set artwork_url='/covers/nebula-quest-demo.svg' where slug='nebula-quest-demo';
+update public.products set artwork_url='/covers/nebula-quest-demo.webp' where slug='nebula-quest-demo';
 insert into public.offers(product_id,seller_id,price_cents)
 select p.id,s.id,v.price from (values
  ('ember-vault',1899),('orbit-fall',2799),('moss-and-moon',1599),('chrome-horizon',2999),
@@ -41,14 +41,14 @@ select v.section,p.id,v.sort_order from (values
  ('deals','rift-runner',2),('deals','solar-drift',3),('deals','ember-vault',4),('deals','moss-and-moon',5),('deals','orbit-fall',6),('deals','chrome-horizon',7)
 ) v(section,slug,sort_order) join public.products p on p.slug=v.slug
 on conflict(section,product_id) do nothing;
-update public.home_banners set image_url='/banners/nebula.svg' where title='Discover Nebula Quest';
+update public.home_banners set image_url='/banners/nebula.webp' where title='Discover Nebula Quest';
 insert into public.home_banners(title,image_url,target_path,sort_order)
-select 'Enter the Ember Vault','/banners/ember.svg','/products/ember-vault',2
+select 'Enter the Ember Vault','/banners/ember.webp','/products/ember-vault',2
 where not exists(select 1 from public.home_banners where title='Enter the Ember Vault');
 
 -- Fictional catalog additions; no existing product, offer or key is overwritten.
 insert into public.products(slug,title,description,kind,platform_id,region_id,artwork_url,reference_price_cents)
-select v.slug,v.title,'Fictional demonstration product',v.kind,pl.id,rg.id,'/covers/catalog-demo.svg',v.ref
+select v.slug,v.title,'Fictional demonstration product',v.kind,pl.id,rg.id,'/covers/'||v.slug||'.webp',v.ref
 from (values ('arcade-credit-10','Arcade Credit 10','gift_card','xbox','global','ember-vault',1200),('arcade-credit-25','Arcade Credit 25','gift_card','xbox','europe','orbit-fall',2800),('starlight-pass','Starlight Pass','game_key','gog','europe','solar-drift',4999),('quiet-frontier','Quiet Frontier','game_key','steam','global','lantern-isle',1499),('lost-circuit','Lost Circuit','game_key','epic','global','chrome-horizon',1999)) v(slug,title,kind,platform,region,art,ref)
 join public.platforms pl on pl.slug=v.platform join public.regions rg on rg.slug=v.region on conflict(slug) do nothing;
 insert into public.offers(product_id,seller_id,price_cents)
