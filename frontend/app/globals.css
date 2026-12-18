@@ -109,3 +109,29 @@ button:disabled { cursor: not-allowed; }
 .account-page.shell { max-width: 900px; }
 .detail-page .purchase-panel:has(> .auth-form) { max-width: 640px; }
 .site-header .nav a { min-height: var(--control-height); display: flex; align-items: center; }
+
+/* Phase 7B promotional panels */
+.home-page { padding-top: var(--space-4); }
+.home-page .market-section { margin: 28px 0 36px; }
+.promo-strip { display: flex; gap: 12px; height: clamp(240px, 26vw, 360px); }
+.promo-panel { position: relative; isolation: isolate; overflow: hidden; min-width: 0; flex: 1 1 0; display: flex; align-items: flex-end; border-radius: var(--radius); background: var(--surface-2); transition: flex-grow var(--motion-slow) var(--ease-ui); }
+.promo-panel.is-active { flex-grow: 3.5; }
+.promo-image { position: absolute; inset: 0; z-index: -2; background-size: cover; background-position: right center; }
+.promo-panel::before { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, #180d32ed, #180d3265 60%, transparent), linear-gradient(0deg,#180d3299,transparent 55%); }
+.promo-copy { padding: clamp(16px,3vw,40px); max-width: 100%; }
+.promo-copy h2 { font-size: clamp(19px,2.4vw,36px); font-weight: 800; line-height: 1.15; margin: 0 0 16px; overflow-wrap: anywhere; }
+.promo-panel:not(.is-active) .promo-copy h2 { font-size: clamp(16px,1.5vw,23px); }
+.promo-panel:not(.is-active) .cta { font-size: 13px; }
+.promo-panel:focus-visible { outline-offset: -4px; }
+.promo-controls { display: flex; justify-content: center; align-items: center; gap: 4px; margin-top: 4px; }
+.promo-controls button { display: grid; place-items: center; min-width: 44px; min-height: 44px; color: white; font-size: 26px; border-radius: var(--radius); }
+.promo-controls button span { width: 18px; height: 5px; background: var(--muted); border-radius: 6px; }
+.promo-controls button[aria-pressed=true] span { background: var(--cta); width: 26px; }
+.promo-controls button:hover { background: var(--surface-2); }
+.promo-controls button:active, .cta:active { transform: scale(.96); }
+@media (max-width: 900px) {
+  .promo-strip { height: clamp(215px,39vw,320px); gap: 0; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+  .promo-panel, .promo-panel.is-active { flex: 0 0 100%; scroll-snap-align: start; }
+  .promo-panel:not(.is-active) .promo-copy h2 { font-size: clamp(19px,3vw,32px); }
+  .promo-panel:not(.is-active) .cta { font-size: inherit; }
+}
