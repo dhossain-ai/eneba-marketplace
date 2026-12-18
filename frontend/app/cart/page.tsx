@@ -296,7 +296,7 @@ function CartContents() {
           <p className="status-box" role="alert">Subtotal unavailable. Refresh to check current prices and stock.</p>
         )}
         {!session && guestReady && !error && !resolved.some(r => r.error) && (
-          <p>Available items subtotal: {euros(subtotal(resolved))}</p>
+          <p className="cart-subtotal">Available items subtotal: <strong>{euros(subtotal(resolved))}</strong></p>
         )}
         {!loading && !error && (session ? lines.length === 0 : guestReady && guest.length === 0) && (
           <p>
@@ -321,7 +321,7 @@ function CartContents() {
           </section>
         )}
         {!loading && !session && (
-          <section>
+          <section className="purchase-panel">
             <h2>Sign in to continue to checkout</h2>
             <AuthForm returnTo="/cart" />
           </section>
