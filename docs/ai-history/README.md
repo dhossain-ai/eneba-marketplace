@@ -11,6 +11,18 @@ Eneba requires full agent conversation history (both prompts and responses), as 
 6. Before submission verify every project session captured, all prompts/responses present, chronological order, share links work for evaluator without your account or use sanitized Markdown files. If incomplete, record gap honestly and recover if possible. Submit transcripts through the requested method; no need to put private raw data in a public repo. Provide actual Markdown bundle or links to Eneba along with GitHub/public app.
 
 ## Session index (update as work proceeds)
+
+Cloudinary final production release (2026-12-21), continuing GPT-6 Codex session `01a2979e-adf2-7ef2-b0b6-44daee3f3ae3`: private active raw history includes configuration, CI/deployment, approved 16-image migration and actual production acceptance. Credentials were never printed. Private `.cache`/history backups of Render environment and QA credentials are NOT submission conversation exports and must remain private. Refresh native raw/message export after the final assistant response, verify first/last messages and review sensitive material; earlier gaps remain open. Live screenshots/results are separate verification artifacts, not substitutes for full conversation text.
+
+Admin media-selector refinement continuation (2026-12-21): same GPT-6 Codex session; new request, implementation, security tests, browser fixes and real-provider probe are included in the private active Cloudinary raw snapshot. No API credentials, passwords or tokens were printed. Refresh after closure for the final response and review privately before export. Synthetic screenshots are QA evidence, not transcript substitutes.
+
+Cloudinary production authorization continuation (2026-12-21): owner approved the safeguarded release. Implementation is committed and release-branch CI passed; Render private configuration remains blocked. Current full raw continuation is copied privately with the Cloudinary active-session snapshot; final response requires recapture after closure. No provider credential values were printed or staged. Private production-reference backups are kept separately in `2026-12-21-cloudinary-production-backup` and are not conversation exports.
+
+Cloudinary implementation continuation (2026-12-21), GPT-6 Codex session `01a2979e-adf2-7ef2-b0b6-44daee3f3ae3`: active raw transcript saved privately as `KeyDistrict-AI-History/2026-12-21-cloudinary-active-raw.jsonl`. No Cloudinary credential values were printed or included in frontend/Git. Recapture after closure to include the final response, verify first/last message coverage and review privately for sensitive material. Prior transcript gaps remain. Plugin-management skill used to check Cloudinary connector availability; no connector installed or connected.
+
+Administrator provisioning continuation: owner approved a dedicated address and agent-assisted signup. No generated password or token was printed in conversation/tool output. Refresh the same private raw transcript after this continuation closes; final-answer coverage and private sensitivity review remain pending.
+
+2026-12-21 administrator acceptance: GPT-6 Codex session `01a2979e-adf2-7ef2-b0b6-44daee3f3ae3` has an active raw snapshot privately saved as `KeyDistrict-AI-History/2026-12-21-admin-acceptance-active-raw.jsonl`. It requires recapture after closure to include subsequent messages and final response, plus private completeness/sensitive-material review. Earlier transcript gaps remain; this entry is not a full transcript export.
 | Session | Provider/model | Date | Task/commit | Evidence location | Coverage |
 |---|---|---|---|---|---|
 | Assignment Plan | ChatGPT, actual model to confirm | 2026-12-17 | planning | export/link pending | not captured in bundle |

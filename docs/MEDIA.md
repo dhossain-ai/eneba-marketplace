@@ -10,7 +10,7 @@ URL import accepts only HTTPS on port 443, with no userinfo, fragment or redirec
 
 Offers and digital key inventory inherit current artwork from their existing product joins; admin order items derive current artwork through the original offer/product. A missing image uses the local fallback. No duplicate media upload, image column, order snapshot write or schema migration was added. Order titles, sellers, prices and quantities remain immutable purchase snapshots; the thumbnail is explicitly current catalog artwork.
 
-Owner authorized implementation on 2026-12-21. Production deployment and database URL migration require separate approval.
+Owner authorized implementation and final production release on 2026-12-21. Application `96a3538` is deployed; the approved 14-cover/2-banner migration is applied and verified. Both local assets and guarded rollback artifacts remain available. See MEDIA_MIGRATION_REVIEW and PROGRESS for final production evidence; earlier preparation notes are retained as history.
 
 ## Configuration and upload
 

@@ -1,6 +1,6 @@
 # Cloudinary production migration review — 2026-12-21
 
-Status: prepared and verified; **not applied**. Deployment remains separately unapproved.
+Status: **owner-approved, applied and verified on 2026-12-21**, after application `96a3538` deployed successfully. Exactly 14 product and 2 banner URLs changed; every other field on these rows matches the private preflight backup. All 16 CDN originals match their local hashes; all local files remain available. The forward/rollback artifacts and hashes below remain the approved bundle. A read-only post-acceptance recheck passed. Rollback remains available under its exact-current-value guards.
 
 Scope: replace only `artwork_url` on 14 existing products and `image_url` on 2 existing homepage banners. No schema, identity, role, order, inventory, logo, icon or fallback changes. Existing local files remain available. Target is the existing linked Supabase project `mzdbwggbtricsghgyrgj` using the current private backend connection.
 
