@@ -20,7 +20,10 @@ type mediaTransport func(*http.Request) (*http.Response, error)
 func (f mediaTransport) RoundTrip(r *http.Request) (*http.Response, error) { return f(r) }
 func testMedia() *media.Cloudinary {
 	var counter atomic.Int64
-	return &media.Cloudinary{Cloud: "test-cloud", Key: "test-key", Secret: "test-secret", Client: &http.Client{Transport: mediaTransport(func(*http.Request) (*http.Response, error) {
+	return &media.Cloudinary{Cloud: "test-cloud", Key: "test-key", Secret: "test-secret", Client: &http.Client{Transport: mediaTransport(func(r *http.Request) (*http.Response, error) {
+		if r.Method == "GET" {
+			return &http.Response{StatusCode: 200, Body: io.NopCloser(strings.NewReader(`{"resources":[{"secure_url":"https://res.cloudinary.com/test-cloud/image/upload/v1/library.webp","public_id":"keydistrict/covers/library","width":2,"height":2,"format":"webp"}]}`))}, nil
+		}
 		body := fmt.Sprintf(`{"secure_url":"https://res.cloudinary.com/test-cloud/image/upload/v1/test-%d.png","public_id":"test","width":2,"height":2}`, counter.Add(1))
 		return &http.Response{StatusCode: 200, Body: io.NopCloser(strings.NewReader(body))}, nil
 	})}}

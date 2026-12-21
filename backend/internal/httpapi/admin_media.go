@@ -5,6 +5,7 @@ import (
 	"io"
 	"keydistrict/backend/internal/media"
 	"net/http"
+	"net/url"
 )
 
 func (a API) adminUploadImage(w http.ResponseWriter, r *http.Request) {
@@ -58,4 +59,54 @@ func (a API) adminUploadImage(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	write(w, 201, map[string]any{"data": asset})
+}
+
+func (a API) adminImportImage(w http.ResponseWriter, r *http.Request) {
+	if !a.Media.Configured() {
+		cartError(w, 503, "MEDIA_UNAVAILABLE", "Image imports are not configured.")
+		return
+	}
+	var body *struct {
+		URL  string `json:"url"`
+		Kind string `json:"kind"`
+	}
+	if !adminReadBody(w, r, &body) {
+		return
+	}
+	if body.Kind != "covers" && body.Kind != "banners" {
+		cartError(w, 422, "INVALID_IMPORT", "Choose product cover or homepage banner.")
+		return
+	}
+	b, err := media.Download(r.Context(), body.URL)
+	if err != nil {
+		status := 422
+		if errors.Is(err, media.ErrTooLarge) {
+			status = 413
+		}
+		cartError(w, status, "IMPORT_FAILED", err.Error())
+		return
+	}
+	asset, err := a.Media.Upload(r.Context(), b, body.Kind)
+	if err != nil {
+		cartError(w, 502, "UPLOAD_FAILED", "The image service could not store the image. Please try again.")
+		return
+	}
+	write(w, 201, map[string]any{"data": asset})
+}
+func (a API) adminMediaLibrary(w http.ResponseWriter, r *http.Request) {
+	if !a.Media.Configured() {
+		cartError(w, 503, "MEDIA_UNAVAILABLE", "The media library is not configured.")
+		return
+	}
+	q, err := url.ParseQuery(r.URL.RawQuery)
+	if err != nil || len(q) > 1 || len(q["cursor"]) > 1 || len(q.Get("cursor")) > 512 || (len(q) == 1 && !q.Has("cursor")) {
+		cartError(w, 400, "INVALID_PARAMETERS", "Invalid library cursor.")
+		return
+	}
+	library, err := a.Media.List(r.Context(), q.Get("cursor"))
+	if err != nil {
+		cartError(w, 502, "LIBRARY_UNAVAILABLE", "Unable to load the media library. Please try again.")
+		return
+	}
+	write(w, 200, map[string]any{"data": library})
 }

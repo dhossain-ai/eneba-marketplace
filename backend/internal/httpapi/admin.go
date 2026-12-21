@@ -16,6 +16,8 @@ import (
 func (a API) adminRoutes() http.Handler {
 	mux := http.NewServeMux()
 	mux.HandleFunc("POST /media/images", a.adminUploadImage)
+	mux.HandleFunc("POST /media/import", a.adminImportImage)
+	mux.HandleFunc("GET /media/images", a.adminMediaLibrary)
 	mux.HandleFunc("GET /check", func(w http.ResponseWriter, r *http.Request) {
 		write(w, 200, map[string]any{"data": map[string]bool{"admin": true}})
 	})

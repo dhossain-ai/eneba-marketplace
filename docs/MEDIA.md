@@ -1,5 +1,15 @@
 # Cloudinary media management
 
+## Reusable selector (2026-12-21 refinement)
+
+Product and banner editors now open the same native modal dialog for device upload, single-image drag/drop, external HTTPS import and the existing KeyDistrict Cloudinary library. Upload/import stores the image in Cloudinary immediately; Use image selects the stored URL, and the normal parent Save writes it to PostgreSQL. Cancel preserves the parent selection. Remove image clears the reference on Save, with a local fallback; it deletes no Cloudinary/local asset. Escape closes and restores focus, the native modal traps focus, and transfers are canceled on unmount. Transfers show progress plus a processing state; imports have a bounded download/store state. The responsive library supports pagination, refresh/retry, empty/error states and selection without uploading again.
+
+New administrator-only routes: `GET /api/v1/admin/media/images?cursor=...` returns `{data:{assets:[{url,public_id,width,height}],next_cursor}}`, at most 30 provider assets per page scoped to the `keydistrict/` public-ID prefix. Raw provider metadata/credentials are excluded. This uses the documented [Cloudinary resources API](https://cloudinary.com/documentation/admin_api). `POST /api/v1/admin/media/import` accepts `{url,kind}` and returns the same 201 asset shape as file upload. All media routes share the stored-role guard; listing/import is unavailable when backend credentials are absent.
+
+URL import accepts only HTTPS on port 443, with no userinfo, fragment or redirects. A dedicated transport disables proxies and compressed responses, validates every DNS result at connection time against nonpublic/reserved ranges, then dials the checked numeric address while TLS still verifies the original hostname. Mixed public/private results are rejected, preventing DNS rebinding between checking and dialing. Downloads time out after 20 seconds, enforce declared and streamed 10 MiB limits and decode/validate the raster before uploading bytes to Cloudinary. Source URLs are never passed to Cloudinary for fetching and are not logged. Errors omit raw network/provider details.
+
+Offers and digital key inventory inherit current artwork from their existing product joins; admin order items derive current artwork through the original offer/product. A missing image uses the local fallback. No duplicate media upload, image column, order snapshot write or schema migration was added. Order titles, sellers, prices and quantities remain immutable purchase snapshots; the thumbnail is explicitly current catalog artwork.
+
 Owner authorized implementation on 2026-12-21. Production deployment and database URL migration require separate approval.
 
 ## Configuration and upload

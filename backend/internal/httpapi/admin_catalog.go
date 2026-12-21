@@ -97,7 +97,7 @@ const adminOfferStock = `from public.offers o
 
 func (a API) adminOffers(w http.ResponseWriter, r *http.Request) {
 	a.adminJSON(w, r, `select coalesce(json_agg(item order by product_title,seller_name,id),'[]') from (
-		select o.id,o.product_id,o.seller_id,p.title as product_title,s.display_name as seller_name,
+		select o.id,o.product_id,o.seller_id,p.title as product_title,p.artwork_url as product_artwork_url,s.display_name as seller_name,
 			o.price_cents,o.active,(o.active and p.active and s.active) as eligible,
 			stock.available_quantity,stock.allocated_quantity `+adminOfferStock+`
 	) item`)

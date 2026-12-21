@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { MediaThumbnail } from "./media-selector";
 import { useCart } from "../cart-store";
 import { euros } from "../components";
 import { EditForm, LoadState, Status, StockStatus, Table, useAdminData, type AdminOffer } from "./shared";
@@ -54,7 +55,7 @@ export function Inventory() {
         spellCheck={false} autoComplete="off" placeholder="DEMO-EXAMPLE-001" required /></label>
     </EditForm>}
     {rows.length ? <Table label="Digital key inventory" columns={["Product", "Seller", "Available", "Allocated", "Stock", "Actions"]}>
-      {rows.map(row => <tr key={row.id}><td><strong>{row.product_title}</strong></td><td>{row.seller_name}</td>
+      {rows.map(row => <tr key={row.id}><td><div className="admin-product-art"><MediaThumbnail url={row.product_artwork_url} alt={`${row.product_title} artwork`} small /><strong>{row.product_title}</strong></div></td><td>{row.seller_name}</td>
         <td>{row.available_quantity}</td><td>{row.allocated_quantity}</td><td><StockStatus offer={row} /></td>
         <td><button className="admin-button compact" aria-label={`Import keys for ${row.product_title} from ${row.seller_name}`}
           onClick={() => setOffer(row)}>Import keys</button></td></tr>)}
@@ -64,7 +65,7 @@ export function Inventory() {
 
 type AdminOrder = {
   id: string; created_at: string; status: string; total_cents: number; currency: "EUR";
-  items: { id: string; product_title: string; seller_name: string; quantity: number; unit_price_cents: number }[];
+  items: { id: string; product_title: string; seller_name: string; quantity: number; unit_price_cents: number; product_artwork_url?: string | null }[];
 };
 
 export function Orders() {
@@ -89,7 +90,7 @@ export function Orders() {
           <td><Status active={order.status === "PAID"} live="Paid" inactive={order.status} /></td>
           <td>{euros(order.total_cents)}</td>
           <td><ul className="admin-order-items">{order.items.map(item => <li key={item.id}>
-            <strong>{item.quantity} × {item.product_title}</strong><small>{item.seller_name} · {euros(item.unit_price_cents)} each</small>
+            <div className="admin-product-art"><MediaThumbnail url={item.product_artwork_url} alt={`${item.product_title} current artwork`} small /><div><strong>{item.quantity} × {item.product_title}</strong><small>{item.seller_name} · {euros(item.unit_price_cents)} each</small></div></div>
           </li>)}</ul></td>
         </tr>)}
       </Table> : <p className="admin-panel">No orders match this search.</p>}

@@ -117,8 +117,9 @@ func (a API) adminOrders(w http.ResponseWriter, r *http.Request) {
 		where starts_with(id::text,$1)
 	), page as (
 		select o.*, (select coalesce(json_agg(i order by i.product_title,i.seller_name,i.id),'[]')
-			from (select id,product_title,seller_name,quantity,unit_price_cents
-				from public.order_items where order_id=o.id) i) as items
+			from (select oi.id,oi.product_title,oi.seller_name,oi.quantity,oi.unit_price_cents,p.artwork_url as product_artwork_url
+				from public.order_items oi left join public.offers current_offer on current_offer.id=oi.offer_id
+				left join public.products p on p.id=current_offer.product_id where oi.order_id=o.id) i) as items
 		from matches o order by created_at desc,id desc limit $2 offset $3
 	) select coalesce((select json_agg(page order by created_at desc,id desc) from page),'[]'),
 		(select count(*) from matches)`, strings.ToLower(ref), limit, (page-1)*limit).Scan(&data, &total)

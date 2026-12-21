@@ -84,6 +84,7 @@ func TestAdminIntegration(t *testing.T) {
 
 	for _, route := range [][2]string{
 		{"POST", "/admin/media/images"},
+		{"GET", "/admin/media/images"}, {"POST", "/admin/media/import"},
 		{"GET", "/admin/check"}, {"GET", "/admin/overview"}, {"GET", "/admin/classifications"},
 		{"GET", "/admin/products"}, {"POST", "/admin/products"}, {"PUT", "/admin/products/example"},
 		{"GET", "/admin/sellers"}, {"POST", "/admin/sellers"}, {"PUT", "/admin/sellers/example"},
@@ -100,6 +101,12 @@ func TestAdminIntegration(t *testing.T) {
 	call(newUser, "GET", "/me", "", 200, `"role":"customer"`)
 	call(admin, "GET", "/admin/check", "", 200, `"admin":true`)
 	call(admin, "GET", "/admin/classifications", "", 200, "Steam")
+	call(admin, "GET", "/admin/media/images", "", 200, "keydistrict/covers/library")
+	call(admin, "POST", "/admin/media/import", `{"url":"https://127.0.0.1/image.png","kind":"covers"}`, 422, "IMPORT_FAILED")
+	if source := os.Getenv("KEYDISTRICT_MEDIA_IMPORT_SOURCE_URL"); source != "" {
+		payload, _ := json.Marshal(map[string]string{"url": source, "kind": "covers"})
+		call(admin, "POST", "/admin/media/import", string(payload), 201, "public_id")
+	}
 	upload := func(kind string) string {
 		var b bytes.Buffer
 		_ = png.Encode(&b, image.NewRGBA(image.Rect(0, 0, 2, 2)))
@@ -161,6 +168,7 @@ func TestAdminIntegration(t *testing.T) {
 	call(admin, "PUT", offerPath, `{"price_cents":9.99,"active":true}`, 400, "INVALID_REQUEST")
 	call(admin, "PUT", offerPath, `{"price_cents":1450,"active":true}`, 200, offerID)
 	call(admin, "GET", "/admin/offers", "", 200, `"price_cents":1450`)
+	call(admin, "GET", "/admin/offers", "", 200, replacementURL)
 	call(admin, "GET", "/admin/overview", "", 200, `"out_of_stock_offers":1`)
 
 	keysPath := offerPath + "/keys"
@@ -207,6 +215,7 @@ func TestAdminIntegration(t *testing.T) {
 	}
 	orderPath := "/orders/" + receipt.Data.OrderID
 	history := call(customer, "GET", orderPath, "", 200, "DEMO-ADMIN-FIRST")
+	call(admin, "GET", "/admin/orders", "", 200, replacementURL)
 	call(newUser, "GET", orderPath, "", 404, "NOT_FOUND")
 	call(admin, "GET", orderPath, "", 404, "NOT_FOUND")
 	call(admin, "GET", keysPath, "", 200, `"allocated_quantity":1`)

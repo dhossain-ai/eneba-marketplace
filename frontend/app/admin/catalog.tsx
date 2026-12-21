@@ -2,6 +2,7 @@
 
 import { euros } from "../components";
 import { ImageUpload } from "./image-upload";
+import { MediaThumbnail } from "./media-selector";
 import { ActiveField, EditForm, LoadState, SelectField, Status, Table, useAdminData, useAdminEditor, type AdminOffer, type Choice } from "./shared";
 
 export type AdminProduct = {
@@ -103,7 +104,7 @@ export function Offers() {
       <ActiveField active={offer?.active} />
     </EditForm> : null}
     {view.data.length ? <Table label="Offers" columns={["Product", "Seller", "Price", "Visibility", "Actions"]}>
-      {view.data.map(row => <tr key={row.id}><td><strong>{row.product_title}</strong></td><td>{row.seller_name}</td>
+      {view.data.map(row => <tr key={row.id}><td><div className="admin-product-art"><MediaThumbnail url={row.product_artwork_url} alt={`${row.product_title} artwork`} small /><strong>{row.product_title}</strong></div></td><td>{row.seller_name}</td>
         <td>{euros(row.price_cents)}</td><td><Status active={row.eligible} inactive={row.active ? "Product or seller inactive" : "Inactive"} /></td>
         <td><button className="admin-button compact" aria-label={`Edit ${row.product_title} offer from ${row.seller_name}`}
           onClick={() => view.setEditor(row)}>Edit</button></td></tr>)}

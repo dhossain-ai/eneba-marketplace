@@ -5,6 +5,7 @@ import { useCart } from "../cart-store";
 
 export type Choice = { id: string; label: string };
 export type AdminOffer = {
+	product_artwork_url?: string | null;
   id: string; product_id: string; seller_id: string; product_title: string; seller_name: string;
   price_cents: number; active: boolean; eligible: boolean; available_quantity: number; allocated_quantity: number;
 };
