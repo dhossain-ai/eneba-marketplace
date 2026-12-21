@@ -1,5 +1,7 @@
 # Database — PostgreSQL logical contract
 
+Cloudinary (2026-12-21): existing `products.artwork_url` and `home_banners.image_url` hold public delivery URLs after admin Save. No schema migration or new media table is needed. `cmd/migrate-media` inventories old references, optionally uploads/verifies local files, and prepares exact-prior-value guarded SQL for approval; it never writes the database. See MEDIA. Production URL changes remain pending approval.
+
 Working schema defaults, to implement in migrations and review before coding checkout. Use UUID IDs, UTC timestamptz, integer EUR cents (not floats), foreign keys, explicit constraints and indexes. Use precise names/types in generated migrations and keep this doc aligned. All prices are nonnegative; purchasable offers must have positive price. Snapshot purchase facts. Avoid hard delete for referenced catalog records.
 
 | Table | Core fields / relationships |

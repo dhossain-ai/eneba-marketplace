@@ -1,5 +1,7 @@
 # API contract — Go REST JSON v1
 
+Administrator media: `POST /api/v1/admin/media/images` accepts multipart `file` and `kind=covers|banners`, protected by the stored-role guard. Returns 201 `{data:{url,public_id,width,height}}`; save the URL through existing product/banner endpoints. JPEG/PNG/WebP only, 10 MiB and bounded dimensions. Errors: 400 malformed multipart, 401/403 authorization, 413 too large, 422 invalid image/kind, 503 unconfigured, 502 provider failure. See MEDIA for exact limits. Other endpoints retain their JSON contract.
+
 Working defaults; implement with typed frontend clients and documented examples. Prefix /api/v1 except /healthz. HTTP JSON, UTF-8, consistent status codes. Public GET endpoints cacheable if appropriate; private responses no-store. Never expose SQL details, keys on catalog routes, tokens or secrets. Authorization: Bearer <access-token> for protected endpoints. Actor resolved by server. JSON body size limits, parameter allowlists, bounded pagination and quantity. Response envelope: success {"data": ...,"meta": ...} where meta optional; errors {"error":{"code":"PRICE_CHANGED","message":"...","details":{...}}}. HTTP 400 invalid syntax/parameters, 401 missing/invalid token, 403 role denial, 404 missing/hidden owner resource, 409 state conflict, 422 valid JSON but invalid request, 429 throttling where applied, 500 sanitized error. Stable error code not free-text parsing.
 
 | Method / path | Access | Contract |

@@ -1,5 +1,7 @@
 # Design system — KeyDistrict
 
+Cloudinary admin controls (2026-12-21): product/banner editors reuse the current purple panels, yellow Save actions, focus and error styles. The image field includes a responsive preview, labeled raster file input, transfer progress, processing status and announced success/error. Save remains disabled during upload; publication requires the existing Save action. Product previews retain portrait proportions; banners use a wider frame. Existing local references remain editable. See MEDIA.
+
 ## Phase 2 implementation (2026-12-17)
 The storefront uses semantic CSS variables in `frontend/app/globals.css` for background, surfaces, borders, text and yellow CTA. Shared `ProductCard`, `PriceDisplay` and `BannerCard` are in `frontend/app/components.tsx`. Product sections use a six column desktop grid, four columns below 1100px, three below 760px and two below 520px. Original SVG covers and banner art are under `frontend/public`. Prices use EUR formatting; discount labels are computed from the API's stored reference and lowest available offer prices. The header has one search field and one navigation row. Account controls retain the Phase 1 Supabase flow. Screenshots: `docs/screenshots/phase2-desktop.png` and `phase2-mobile.png`. The mobile Chrome capture appears cropped from a wider layout, so a true device-emulated 390px review remains open.
 

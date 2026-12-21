@@ -1,5 +1,7 @@
 # Architecture — boundaries and stack
 
+Cloudinary media update (owner approved 2026-12-21): Go validates administrator uploads and authenticates server-to-server. Supabase remains responsible for PostgreSQL and Auth. Cloudinary supersedes the earlier Supabase Storage artwork target below. Existing product/banner URL fields store public delivery URLs; logos, icons, fallbacks and existing local artwork remain local. See MEDIA.
+
 Approved stack: Next.js (React/TypeScript), Tailwind + customized shadcn/ui; Go REST JSON modular monolith, Supabase PostgreSQL/Auth/Storage, Vercel frontend, Render backend, GitHub monorepo. No Next.js business API as a substitute for Go. Hosting choices are targets; availability and quotas must be verified before depending on them.
 
 ## Working defaults

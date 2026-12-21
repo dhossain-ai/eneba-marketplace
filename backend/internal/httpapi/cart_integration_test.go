@@ -138,7 +138,7 @@ func TestCartIntegration(t *testing.T) {
 	}
 }
 
-func signedAPI(t *testing.T, db *pgxpool.Pool) (http.Handler, func(string) string) {
+func signedAPI(t *testing.T, db *pgxpool.Pool, configure ...func(*API)) (http.Handler, func(string) string) {
 	key, err := rsa.GenerateKey(rand.Reader, 2048)
 	if err != nil {
 		t.Fatal(err)
@@ -148,7 +148,11 @@ func signedAPI(t *testing.T, db *pgxpool.Pool) (http.Handler, func(string) strin
 	}))
 	t.Cleanup(jwks.Close)
 	v := auth.Verifier{Issuer: "test-issuer", Audience: "authenticated", JWKSURL: jwks.URL}
-	handler := (API{DB: db, Auth: v}).Handler()
+	api := API{DB: db, Auth: v}
+	for _, apply := range configure {
+		apply(&api)
+	}
+	handler := api.Handler()
 	token := func(user string) string {
 		tok := jwt.NewWithClaims(jwt.SigningMethodRS256, jwt.RegisteredClaims{Issuer: v.Issuer, Audience: jwt.ClaimStrings{v.Audience}, Subject: user, ExpiresAt: jwt.NewNumericDate(time.Now().Add(time.Hour))})
 		tok.Header["kid"] = "test"

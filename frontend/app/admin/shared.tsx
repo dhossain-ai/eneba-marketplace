@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
+import { createContext, useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
 import { useCart } from "../cart-store";
 
 export type Choice = { id: string; label: string };
@@ -67,10 +67,13 @@ export function editorBody(form: FormData) {
   return { active: form.has("active"), sort_order: Number(form.get("sort_order")) };
 }
 
+export const UploadBusyContext = createContext<(busy: boolean) => void>(() => {});
+
 export function EditForm({ title, children, onSave, onCancel, action = "Save changes" }: {
   title: string; children: ReactNode; onSave: (form: FormData) => Promise<void>; onCancel: () => void; action?: string;
 }) {
   const [busy, setBusy] = useState(false);
+  const [uploading, setUploading] = useState(false);
   const [error, setError] = useState("");
   const formRef = useRef<HTMLFormElement>(null);
   useEffect(() => {
@@ -78,7 +81,7 @@ export function EditForm({ title, children, onSave, onCancel, action = "Save cha
   }, []);
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    if (busy) return;
+    if (busy || uploading) return;
     const form = new FormData(event.currentTarget);
     setBusy(true);
     setError("");
@@ -89,10 +92,10 @@ export function EditForm({ title, children, onSave, onCancel, action = "Save cha
   return <form ref={formRef} className="admin-panel admin-editor" onSubmit={submit}>
     <h2>{title}</h2>
     <fieldset disabled={busy}>
-      <div className="admin-fields">{children}</div>
+      <UploadBusyContext.Provider value={setUploading}><div className="admin-fields">{children}</div></UploadBusyContext.Provider>
       {error && <p role="alert" className="admin-error">{error}</p>}
       <div className="admin-actions">
-        <button className="admin-button primary" type="submit">{busy ? "Working…" : action}</button>
+        <button className="admin-button primary" type="submit" disabled={uploading}>{busy ? "Working…" : action}</button>
         <button className="admin-button" type="button" onClick={onCancel}>Cancel</button>
       </div>
     </fieldset>

@@ -163,3 +163,8 @@
   .admin-panel { padding: 14px; }
   .admin-table td, .admin-table th { padding-inline: 10px; }
 }
+.admin-image-upload { display: grid; gap: 12px; min-width: 0; }
+.admin-image-upload p { margin: 0; overflow-wrap: anywhere; }
+.admin-image-preview { max-width: 100%; height: auto; max-height: 280px; object-fit: contain; object-position: left; border: 1px solid var(--border, #765aa4); border-radius: 6px; }
+.admin-image-upload.banners .admin-image-preview { max-height: 240px; }
+.admin-image-upload progress { accent-color: #f8e34f; max-width: 100%; }

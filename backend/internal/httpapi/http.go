@@ -7,12 +7,14 @@ import (
 
 	"github.com/jackc/pgx/v5/pgxpool"
 	"keydistrict/backend/internal/auth"
+	"keydistrict/backend/internal/media"
 )
 
 type API struct {
 	DB     *pgxpool.Pool
 	Auth   auth.Verifier
 	Origin string
+	Media  *media.Cloudinary
 }
 
 func write(w http.ResponseWriter, code int, v any) {

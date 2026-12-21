@@ -1,10 +1,13 @@
 package httpapi
 
 import (
+	"bytes"
 	"context"
 	"encoding/json"
 	"errors"
 	"fmt"
+	"image"
+	"image/png"
 	"net/http/httptest"
 	"os"
 	"strings"
@@ -40,7 +43,7 @@ func TestAdminIntegration(t *testing.T) {
 		t.Fatal(err)
 	}
 
-	handler, token := signedAPI(t, db)
+	handler, token := signedAPI(t, db, func(a *API) { a.Media = testMedia() })
 	admin := token("70000000-0000-0000-0000-000000000001")
 	customer := token("70000000-0000-0000-0000-000000000002")
 	newUser := token("70000000-0000-0000-0000-000000000003")
@@ -80,6 +83,7 @@ func TestAdminIntegration(t *testing.T) {
 	}
 
 	for _, route := range [][2]string{
+		{"POST", "/admin/media/images"},
 		{"GET", "/admin/check"}, {"GET", "/admin/overview"}, {"GET", "/admin/classifications"},
 		{"GET", "/admin/products"}, {"POST", "/admin/products"}, {"PUT", "/admin/products/example"},
 		{"GET", "/admin/sellers"}, {"POST", "/admin/sellers"}, {"PUT", "/admin/sellers/example"},
@@ -96,6 +100,27 @@ func TestAdminIntegration(t *testing.T) {
 	call(newUser, "GET", "/me", "", 200, `"role":"customer"`)
 	call(admin, "GET", "/admin/check", "", 200, `"admin":true`)
 	call(admin, "GET", "/admin/classifications", "", 200, "Steam")
+	upload := func(kind string) string {
+		var b bytes.Buffer
+		_ = png.Encode(&b, image.NewRGBA(image.Rect(0, 0, 2, 2)))
+		r := imageRequest(b.Bytes(), kind)
+		r.Header.Set("Authorization", "Bearer "+admin)
+		w := httptest.NewRecorder()
+		handler.ServeHTTP(w, r)
+		if w.Code != 201 {
+			t.Fatalf("guarded upload failed: %d", w.Code)
+		}
+		var result struct {
+			Data struct {
+				URL string `json:"url"`
+			}
+		}
+		if json.Unmarshal(w.Body.Bytes(), &result) != nil || result.Data.URL == "" {
+			t.Fatal("missing uploaded URL")
+		}
+		return result.Data.URL
+	}
+	coverURL := upload("covers")
 
 	_, err = db.Exec(ctx, "set role authenticated; update public.profiles set role='admin'")
 	var dbErr *pgconn.PgError
@@ -108,12 +133,19 @@ func TestAdminIntegration(t *testing.T) {
 	call(admin, "POST", "/admin/products", product+" {}", 400, "INVALID_REQUEST")
 	call(admin, "POST", "/admin/products", strings.Replace(product, "/covers/catalog-demo.svg", "//bad.invalid/x", 1), 422, "INVALID_INPUT")
 	call(admin, "POST", "/admin/products", strings.Replace(product, "71000000", "73000000", 1), 422, "INVALID_INPUT")
-	productID := idFrom(call(admin, "POST", "/admin/products", product, 201, "id"))
+	productID := idFrom(call(admin, "POST", "/admin/products", strings.Replace(product, "/covers/catalog-demo.svg", coverURL, 1), 201, "id"))
+	call("", "GET", "/products/admin-demo", "", 200, coverURL)
 	call(admin, "POST", "/admin/products", product, 409, "DUPLICATE")
 	call(admin, "PUT", "/admin/products/"+productID, strings.Replace(product, "admin-demo", "changed-slug", 1), 404, "NOT_FOUND")
 	call("", "GET", "/products/admin-demo", "", 200, "Original description")
 	call(admin, "PUT", "/admin/products/"+productID, strings.Replace(product, "Original description", "Edited description", 1), 200, productID)
 	call("", "GET", "/products/admin-demo", "", 200, "Edited description")
+	replacementURL := upload("covers")
+	if replacementURL == coverURL {
+		t.Fatal("replacement reused original upload")
+	}
+	call(admin, "PUT", "/admin/products/"+productID, strings.Replace(product, "/covers/catalog-demo.svg", replacementURL, 1), 200, productID)
+	call("", "GET", "/products/admin-demo", "", 200, replacementURL)
 
 	call(admin, "POST", "/admin/sellers", `{"display_name":" ","active":true}`, 422, "INVALID_INPUT")
 	call(admin, "POST", "/admin/sellers", `{"display_name":"Seller","active":true,"role":"admin"}`, 400, "INVALID_REQUEST")
@@ -141,6 +173,7 @@ func TestAdminIntegration(t *testing.T) {
 	call(admin, "GET", "/admin/overview", "", 200, `"low_stock_offers":1`)
 
 	banner := `{"title":"Admin Promo","image_url":"/banners/nebula.svg","target_path":"/products/admin-demo","sort_order":3,"active":true}`
+	banner = strings.Replace(banner, "/banners/nebula.svg", upload("banners"), 1)
 	call(admin, "POST", "/admin/home/banners", strings.Replace(banner, "/products/admin-demo", "//bad.invalid", 1), 422, "INVALID_INPUT")
 	bannerID := idFrom(call(admin, "POST", "/admin/home/banners", banner, 201, "id"))
 	call(admin, "POST", "/admin/home/banners", strings.Replace(strings.Replace(banner, "Admin Promo", "Lead Promo", 1), `"sort_order":3`, `"sort_order":0`, 1), 201, "id")

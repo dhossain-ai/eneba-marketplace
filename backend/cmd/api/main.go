@@ -6,6 +6,7 @@ import (
 	"github.com/joho/godotenv"
 	"keydistrict/backend/internal/auth"
 	"keydistrict/backend/internal/httpapi"
+	"keydistrict/backend/internal/media"
 	"log"
 	"net/http"
 	"os"
@@ -39,6 +40,10 @@ func main() {
 		log.Fatal("database connection failed: ", err)
 	}
 	api := httpapi.API{DB: pool, Origin: origin, Auth: auth.Verifier{Issuer: projectURL + "/auth/v1", Audience: "authenticated", JWKSURL: projectURL + "/auth/v1/.well-known/jwks.json"}}
+	api.Media = &media.Cloudinary{Cloud: os.Getenv("CLOUDINARY_CLOUD_NAME"), Key: os.Getenv("CLOUDINARY_API_KEY"), Secret: os.Getenv("CLOUDINARY_API_SECRET")}
+	if !api.Media.Configured() {
+		log.Print("Cloudinary uploads disabled: backend media configuration incomplete")
+	}
 	srv := &http.Server{Addr: ":" + port, Handler: api.Handler(), ReadHeaderTimeout: 5 * time.Second}
 	done := make(chan os.Signal, 1)
 	signal.Notify(done, os.Interrupt)

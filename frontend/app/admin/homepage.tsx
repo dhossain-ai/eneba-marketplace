@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { ImageUpload } from "./image-upload";
 import { useCart } from "../cart-store";
 import type { AdminProduct } from "./catalog";
 import { ActiveField, EditForm, LoadState, SelectField, Status, Table, editorBody, useAdminData, useAdminEditor } from "./shared";
@@ -33,8 +34,7 @@ function Banners() {
       })}>
       <label>Title<input name="title" defaultValue={banner?.title} maxLength={150} required /></label>
       <label>Storefront link<input name="target_path" defaultValue={banner?.target_path} maxLength={110} placeholder="/products/example" required /></label>
-      <label className="admin-wide">Image reference<input name="image_url" defaultValue={banner?.image_url ?? ""}
-        maxLength={500} placeholder="/banners/example.svg or https://…" /></label>
+      <ImageUpload name="image_url" initial={banner?.image_url ?? ""} kind="banners" />
       <PlacementFields row={banner} />
     </EditForm>}
     {view.data.length ? <Table label="Promotional banners" columns={["Title", "Target", "Order", "Visibility", "Actions"]}>

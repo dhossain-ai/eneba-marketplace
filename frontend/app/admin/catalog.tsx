@@ -1,6 +1,7 @@
 "use client";
 
 import { euros } from "../components";
+import { ImageUpload } from "./image-upload";
 import { ActiveField, EditForm, LoadState, SelectField, Status, Table, useAdminData, useAdminEditor, type AdminOffer, type Choice } from "./shared";
 
 export type AdminProduct = {
@@ -39,8 +40,7 @@ export function Products() {
         <SelectField name="region_id" label="Region" value={product?.region_id} options={classifications.data.regions} />
         <label>Reference price (EUR cents)<input name="reference_price_cents" type="number" step={1} min={0} max={2147483647}
           defaultValue={product?.reference_price_cents ?? ""} /></label>
-        <label className="admin-wide">Artwork reference<input name="artwork_url" maxLength={500}
-          placeholder="/covers/example.svg or https://…" defaultValue={product?.artwork_url ?? ""} /></label>
+        <ImageUpload name="artwork_url" initial={product?.artwork_url ?? ""} kind="covers" />
         <ActiveField active={product?.active} />
       </EditForm>)}
     {view.data.length ? <Table label="Products" columns={["Product", "Platform", "Region", "Visibility", "Actions"]}>

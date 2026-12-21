@@ -16,6 +16,7 @@ Baseline 2026-12-17. Approved entries reflect recovered planning; working defaul
 | D10 | Working default | REST v1 interface and bounded pagination, partial + fuzzy name search | API_CONTRACT |
 | D11 | Working default | Proposed color tokens/responsive values; validate mobile implementation, preserve approved direction | DESIGN_SYSTEM |
 | D12 | Working default | Core flows ahead of extensions, phased gates, isolated DB integration plus E2E | IMPLEMENTATION_PLAN, TESTING |
+| D13 | Approved 2026-12-21 | Cloudinary covers/banners via Go-only upload and existing URL fields; preserve local UI/fallback assets; approval before production URL changes/deployment | Owner Cloudinary request; MEDIA |
 
 Open validations: final mobile mockup exact values not confirmed; inspect existing repo/branch; verify free-tier options and actual auth setup before deploy; confirm deadline, transcript availability and any unrecorded final technical approvals. No decisions here indicate implementation completed.
 
