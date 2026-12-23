@@ -1,5 +1,9 @@
 # AI history — Eneba submission evidence
 
+## Homepage performance continuation (2026-12-23)
+
+Continuing the same OpenAI Codex native `gpt-6.1-sol` medium-reasoning session `01a2a46d-5bb8-7470-b175-8697045e6a3b`. Private `2026-12-23-home-performance-raw.jsonl` and `-messages.md` under `C:/Users/mdsha/Documents/KeyDistrict-AI-History` preserve the full native rollout and verbatim user/visible assistant text, including earlier footer work and this new request; this is a continuation, not a new unique session. Tools remain in raw evidence. Refresh after this continuation closes; final capture must follow the latest user request, not the earlier footer final response. Review completeness/sensitive material before sharing. Previous unresolved standalone conversations remain unresolved, and the historical submission ZIP still requires this continuation merged before submission.
+
 ## Global footer session (2026-12-23)
 
 OpenAI Codex native model `gpt-6.1-sol`, medium reasoning, session `01a2a46d-5bb8-7470-b175-8697045e6a3b`: owner authorized global footer implementation, meaningful information pages, testing, commit/push and deployment. Private original raw JSONL and verbatim visible user/assistant Markdown are captured as `2026-12-23-footer-raw.jsonl` and `2026-12-23-footer-messages.md` under `C:/Users/mdsha/Documents/KeyDistrict-AI-History`. Tools remain in the private raw export. Active snapshots require a final refresh after the closing response; capture status is recorded separately. Review complete coverage and sensitive material before sharing. Previous unresolved standalone conversations remain unresolved. The 2026-12-21 submission ZIP is a historical package and does not yet include this new session. Deploy-to-vercel skill was consulted; the existing main CI path remains authoritative.

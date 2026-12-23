@@ -1,5 +1,15 @@
 # Progress — read first after AGENTS.md
 
+## Homepage performance and animation (2026-12-23)
+
+OpenAI Codex native `gpt-6.1-sol`, medium reasoning; continuing session `01a2a46d-5bb8-7470-b175-8697045e6a3b`, baseline `66138ab`. Owner authorized measurement, implementation, tests, commit/main push and deployment in one pass. Preserved the two older dirty archive documentation notes outside task commits.
+
+Measured production before editing: mobile first-cache LCP 7.428s and 1,501,055 B of images versus repeat 0.824s/0 B; desktop first-cache 0.904s/1,713,648 B. CSS hero discovery waited for client API/hydration; original Cloudinary artwork lacked responsive transforms. After 978 seconds without agent API requests, the banner API took 32.859s, followed by warm 1.022/0.949/0.397s requests. Consistent with Render spin-up, without a provider lifecycle trace. Evidence and methodology: PERFORMANCE and private `.cache` JSON/waterfalls.
+
+Implemented public-only server rendering/30-second ISR, bounded responsive Cloudinary delivery, priority hero/lazy other images, six-second rotation with pause/resume, keyboard/swipe/reduced-motion preservation, light card motion and structured skeletons. Kept stored artwork, admin-managed data/design, private no-store APIs, Go purchase validation, free-tier hosting and dependencies. A real banner body probe shrank 138,432 B to 8,558 B at 480px. No database or production content changes.
+
+Final frontend build/lint/typecheck and all 13 Node tests passed; four-width homepage and footer browser checks passed. Real-window isolated ISR tests verified 31–32 second propagation without forwarded identity, partial failure/empty states and recovery. Fixed a focus/smooth-scroll race and corrected two test assumptions; see TESTING. Physical devices/other engines and production checkout remain untested. Exact next action: commit/push this verified change, await normal CI/deployment, repeat the fixed production lab profile and record before/after results. Private full raw/messages capture refreshed as `2026-12-23-home-performance-*`; closing-response refresh and prior historical gaps remain explicit.
+
 ## Global footer production release verified (2026-12-23)
 
 Application commit `0bbd871675047696be0c9da9b7f7af52eb1988ad` pushed to main. CI [51424215599](https://github.com/dhossain-ai/eneba-marketplace/actions/runs/51424215599) passed frontend, backend and production deployment. Vercel `dpl_5g7v2GYXE7kD3FWk1YFJw5eSp8po` is READY at that exact commit on `https://keydistrict.vercel.app`. Existing CI performed the deployment; no backend/data/provider settings changed.

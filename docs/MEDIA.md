@@ -1,5 +1,9 @@
 # Cloudinary media management
 
+## Responsive public delivery (2026-12-23)
+
+`frontend/app/image-delivery.ts` optimizes supported KeyDistrict Cloudinary upload paths at render time using `f_auto,q_auto,c_limit,w_*`, preserving the version and public ID. Next Image selects bounded 160–1920px responsive candidates using layout sizes. The first homepage banner preloads with high fetch priority; remaining banners and product artwork load lazily. Local/unrelated/signed/already-transformed URLs retain existing delivery and cover-error fallbacks remain local. Stored originals, migration hashes, administrator previews and library URLs are unchanged; no provider defaults, originals or database references are rewritten. Both formats and quality depend on the requesting browser/source. Pinned original-byte URLs remain valid for verification and rollback. See PERFORMANCE for actual measured transfer sizes.
+
 ## Reusable selector (2026-12-21 refinement)
 
 Product and banner editors now open the same native modal dialog for device upload, single-image drag/drop, external HTTPS import and the existing KeyDistrict Cloudinary library. Upload/import stores the image in Cloudinary immediately; Use image selects the stored URL, and the normal parent Save writes it to PostgreSQL. Cancel preserves the parent selection. Remove image clears the reference on Save, with a local fallback; it deletes no Cloudinary/local asset. Escape closes and restores focus, the native modal traps focus, and transfers are canceled on unmount. Transfers show progress plus a processing state; imports have a bounded download/store state. The responsive library supports pagination, refresh/retry, empty/error states and selection without uploading again.

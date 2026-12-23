@@ -1,5 +1,9 @@
 # Design system — KeyDistrict
 
+## Homepage delivery and motion (2026-12-23)
+
+Existing expanding promotional panels, mobile scroll-snap, content widths, color and typography remain. The first banner is a responsive priority image; other artwork is lazy. Promotions advance every six seconds and pause on hover, hidden tabs, focus and manual interaction; manual/focus pauses require explicit Resume. Native mobile swipe, arrows/dots and keyboard arrows remain; focus alignment is immediate to avoid a pending smooth-scroll race. Reduced-motion preference disables automatic rotation and animated transitions. Cards use small 180–240ms CSS transitions and restrained shadows. Structured hero/card skeletons use the same dimensions, gutters and surfaces. No animation dependency added.
+
 ## Global storefront footer (2026-12-23)
 
 The customer route-group layout renders one compact footer using existing purple/yellow tokens, typography and 1440px `.shell` gutters. Payment strip, five navigation columns, social information, an explicitly illustrative rating card and local newsletter simulation lead to branding, English/EUR and legal/demo notices. Navigation becomes two columns on mobile; community/rating/newsletter stack without horizontal scrolling. Native focus styles, labels, status announcements and local SVG alt text support keyboard and assistive use. The locale is an indicator, not an interactive control. Social icons lead to anchored local community information; there are no unrelated external accounts.

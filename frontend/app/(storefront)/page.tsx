@@ -1,19 +1,36 @@
-"use client";
-import {useEffect,useState} from "react";
-
+import { Suspense } from "react";
 import Link from "next/link";
-import {ProductCard,type Banner,type Product} from "../components";
-import {Promotions} from "../promotions";
-const api=process.env.NEXT_PUBLIC_API_BASE_URL!;
+import { ProductCard, type Banner, type Product } from "../components";
+import { Promotions } from "../promotions";
+import { homeSection, type HomeSection } from "../home-data";
+import { ProductSkeletons, PromotionSkeleton } from "../home-skeletons";
 
-type State<T>={loading:boolean;data:T[];error:boolean};
-function useSection<T>(path:string){const [state,setState]=useState<State<T>>({loading:true,data:[],error:false});useEffect(()=>{const controller=new AbortController();fetch(`${api}/api/v1/home/${path}`,{signal:controller.signal}).then(async r=>{if(!r.ok)throw Error();return (await r.json()).data as T[]}).then(data=>setState({loading:false,data,error:false})).catch(()=>{if(!controller.signal.aborted)setState({loading:false,data:[],error:true})});return()=>controller.abort()},[path]);return state}
-function Products({state,label}:{state:State<Product>;label:string}){if(state.loading)return <div className="skeleton-grid" role="status" aria-label={`Loading ${label}`}>{Array.from({length:6},(_,i)=><div className="skeleton-card" key={i}/>)}</div>;if(state.error)return <p className="status-box" role="alert">{label} are unavailable right now. Please try again later.</p>;if(!state.data.length)return <p className="status-box">No {label.toLowerCase()} are available right now.</p>;return <div className="product-grid">{state.data.slice(0,6).map(p=><ProductCard key={p.id} product={p}/>)}</div>}
-export default function Home(){
-const banners=useSection<Banner>("banners"),best=useSection<Product>("best-sellers"),deals=useSection<Product>("deals");
-return <>
-<main className="shell home-page">
-<h1 className="sr-only">KeyDistrict marketplace</h1>
-<section aria-label="Featured promotions" className="hero-section">{banners.loading?<div className="banner-skeleton" role="status">Loading promotions…</div>:banners.error?<p className="status-box" role="alert">Promotions are unavailable right now.</p>:banners.data.length?<Promotions banners={banners.data}/>:<p className="status-box">No promotions are available right now.</p>}</section>
-<section className="market-section"><div className="section-heading"><h2 id="best-sellers">Best sellers</h2><Link href="/products">Explore all →</Link></div><Products state={best} label="Best sellers"/></section>
-<section className="market-section"><div className="section-heading"><h2>Deals worth discovering</h2><Link href="/products?deals=true">Explore all →</Link></div><Products state={deals} label="Deals"/></section></main></>}
+// Public HTML/data only. Cart, account, orders and checkout retain their existing private flows.
+export const revalidate = 30;
+export const maxDuration = 90;
+
+async function PromotionalContent() {
+  const result = await homeSection<Banner>("banners");
+  if (result.error) return <p className="status-box" role="alert">Promotions are unavailable right now.</p>;
+  return result.data.length ? <Promotions banners={result.data} /> : <p className="status-box">No promotions are available right now.</p>;
+}
+
+async function Products({ section, label }: { section: HomeSection; label: string }) {
+  const result = await homeSection<Product>(section);
+  if (result.error) return <p className="status-box" role="alert">{label} are unavailable right now. Please try again later.</p>;
+  if (!result.data.length) return <p className="status-box">No {label.toLowerCase()} are available right now.</p>;
+  return <div className="product-grid">{result.data.slice(0, 6).map(product => <ProductCard key={product.id} product={product} />)}</div>;
+}
+
+export default function Home() {
+  return <main className="shell home-page">
+    <h1 className="sr-only">KeyDistrict marketplace</h1>
+    <section aria-label="Featured promotions" className="hero-section"><Suspense fallback={<PromotionSkeleton />}><PromotionalContent /></Suspense></section>
+    <section className="market-section"><div className="section-heading"><h2 id="best-sellers">Best sellers</h2><Link href="/products">Explore all →</Link></div>
+      <Suspense fallback={<ProductSkeletons label="Best sellers" />}><Products section="best-sellers" label="Best sellers" /></Suspense>
+    </section>
+    <section className="market-section"><div className="section-heading"><h2>Deals worth discovering</h2><Link href="/products?deals=true">Explore all →</Link></div>
+      <Suspense fallback={<ProductSkeletons label="Deals" />}><Products section="deals" label="Deals" /></Suspense>
+    </section>
+  </main>;
+}

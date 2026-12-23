@@ -1,5 +1,9 @@
 # Architecture — boundaries and stack
 
+## Public homepage delivery (2026-12-23)
+
+The homepage is a server-rendered ISR route with 30-second revalidation of the three public Go homepage endpoints. `home-data.ts` forwards no browser identity, caches only explicit public sections and preserves independent error/empty states. The build seeds content; requests can use the existing public snapshot while origin revalidation wakes Render. The root client cart/auth provider and private API requests remain unchanged and use `no-store`. Product detail/cart/checkout revalidate live prices and inventory; cached homepage data is never purchase authority. Static client router retention is 30 seconds; dynamic retention stays zero. Existing open views/Back/Forward require refresh for a fresh snapshot. No keep-alive or paid cache was added. See PERFORMANCE for measured cold/warm timing, lab results and stale-content limits.
+
 ## Customer layout (2026-12-23)
 
 `frontend/app/(storefront)/layout.tsx` owns the customer header, content region and single reusable `StorefrontFooter`. All customer pages, including future routes, must live beneath `(storefront)` to inherit this shell automatically; route groups do not change public URLs. Shared cart/auth providers remain in the root layout. `/admin` stays outside the group and keeps its existing dashboard. The customer shell uses a minimum viewport height and a growing content region; the footer stays in normal flow without overlapping short or long pages.

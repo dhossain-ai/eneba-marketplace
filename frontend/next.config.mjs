@@ -6,5 +6,8 @@ export default function config(phase) {
       if (!process.env[name]) throw new Error(`Missing required build environment variable: ${name}`);
     }
   }
-  return {};
+  return {
+    images: { deviceSizes: [640, 960, 1280, 1600, 1920], imageSizes: [160, 240, 320, 480] },
+    experimental: { staleTimes: { dynamic: 0, static: 30 } },
+  };
 }
