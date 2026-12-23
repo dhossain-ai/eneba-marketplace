@@ -1,5 +1,9 @@
 # Testing and acceptance evidence
 
+## Global footer deployed acceptance (2026-12-23)
+
+CI [51424215599](https://github.com/dhossain-ai/eneba-marketplace/actions/runs/51424215599) passed all jobs for application `0bbd871`. Vercel production alias readback verified READY `dpl_5g7v2GYXE7kD3FWk1YFJw5eSp8po` and matching full commit metadata. Actual live Chromium checks passed 390/768/1440: one footer on home/catalog/cart/account/orders and information routes, twelve information destinations HTTP 200, decoded local SVGs, no horizontal overflow/content overlap, Best sellers and Discord anchor navigation, newsletter local simulation, and no customer footer/header on admin. A real homepage product card opened seller offers and retained the footer at 390px. Private screenshots/results: `.cache/footer-evidence/live-*`. No production account, cart or order mutations; no physical devices or other browser engines. Documentation follow-up uses the same application code and normal CI path.
+
 ## Global footer acceptance (2026-12-23)
 
 Local production build and final lint/typecheck passed; all 10 Node tests passed. Initial typecheck saw old ignored Next route types after the customer route-group move; `npm run build` regenerated them and the subsequent `npm run typecheck` passed. Backend `go vet ./...` and `go test ./...` passed without fresh database integration variables; backend code was unchanged.

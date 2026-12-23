@@ -1,5 +1,11 @@
 # Deployment and submission
 
+## Global footer release (2026-12-23)
+
+Application `0bbd871675047696be0c9da9b7f7af52eb1988ad` is live on [KeyDistrict](https://keydistrict.vercel.app). Main CI [51424215599](https://github.com/dhossain-ai/eneba-marketplace/actions/runs/51424215599) passed frontend/backend checks and its sole existing Vercel deploy job. Production alias readback resolved READY deployment `dpl_5g7v2GYXE7kD3FWk1YFJw5eSp8po` with matching `githubCommitSha`. No backend changes, DB migrations, secrets, service configuration or additional deployment triggers.
+
+Read-only live browser acceptance passed at 390/768/1440 for the shared footer, twelve info pages, decoded logos, anchor navigation, local newsletter simulation, responsive layout and unchanged admin separation. Actual homepage cards and product seller offers loaded. No purchase/account/data mutation. The subsequent release-documentation commit contains identical application code and may cause the existing pipeline to redeploy it; verify its current-main metadata before handoff. Test evidence and limitations are in TESTING and PROGRESS.
+
 ## Cloudinary production release (2026-12-21)
 
 Application commit `96a35387469de98e44cfbbf74123c0f1f3eecefd` deployed after successful [CI 50851493423](https://github.com/dhossain-ai/eneba-marketplace/actions/runs/50851493423). Vercel production deployment `dpl_7WXMPguNst4vSfvK5gVrsD1D3Agp` reported READY with that SHA; Render `dep-dcklkj8473hc73dv6a9g` reported live at the same SHA after its native checks-pass trigger. Render Cloudinary environment values were privately configured and verified, with unrelated environment settings preserved. Health and production frontend entry pages returned 200. Final release documentation can trigger an additional Vercel deployment; application code remains the tested release.

@@ -1,5 +1,13 @@
 # Progress — read first after AGENTS.md
 
+## Global footer production release verified (2026-12-23)
+
+Application commit `0bbd871675047696be0c9da9b7f7af52eb1988ad` pushed to main. CI [51424215599](https://github.com/dhossain-ai/eneba-marketplace/actions/runs/51424215599) passed frontend, backend and production deployment. Vercel `dpl_5g7v2GYXE7kD3FWk1YFJw5eSp8po` is READY at that exact commit on `https://keydistrict.vercel.app`. Existing CI performed the deployment; no backend/data/provider settings changed.
+
+Actual production browser checks passed 390/768/1440: home/catalog/cart/account/orders and info pages share one footer, all twelve information pages return 200, local logos decode, no overflow/overlap, Best sellers and Discord links reach the correct anchors, newsletter simulation reports no subscription, and admin has no customer chrome. The live homepage populated real catalog cards; following a card loaded actual seller offers and the shared footer at mobile width. Screenshots/results are private in `.cache/footer-evidence`. No sign-in, purchase, database mutation or external subscription was performed. Local four-width acceptance and test limitations are recorded below and in TESTING.
+
+Raw and verbatim message history refreshed privately; a background final-response capture is configured for this session, with completion recorded in `2026-12-23-footer-capture-status.json`. The historic submission ZIP is unchanged and will need this session merged before submission; prior missing conversations remain explicit. This follow-up documentation-only commit uses the same application code and follows the normal CI deployment path. Exact next action: verify its final CI/main deployment, then owner visual review of the live footer. Prior unrelated archive documentation edits remain preserved and uncommitted.
+
 ## Global storefront footer (2026-12-23)
 
 Owner reopened application work and explicitly authorized implementation, tests, commit, main push and deployment in one pass; this supersedes the older application-freeze note below. OpenAI Codex native model `gpt-6.1-sol`, medium reasoning; session `01a2a46d-5bb8-7470-b175-8697045e6a3b`. Baseline `4c92abc` on `release/cloudinary-production`, tracking main. Preserved the two pre-existing AI archive documentation edits; they remain outside this task's commits.
