@@ -2,7 +2,7 @@
 
 ## Homepage delivery and motion (2026-12-23)
 
-Existing expanding promotional panels, mobile scroll-snap, content widths, color and typography remain. The first banner is a responsive priority image; other artwork is lazy. Promotions advance every six seconds and pause on hover, hidden tabs, focus and manual interaction; manual/focus pauses require explicit Resume. Native mobile swipe, arrows/dots and keyboard arrows remain; focus alignment is immediate to avoid a pending smooth-scroll race. Reduced-motion preference disables automatic rotation and animated transitions. Cards use small 180–240ms CSS transitions and restrained shadows. Structured hero/card skeletons use the same dimensions, gutters and surfaces. No animation dependency added.
+Existing expanding promotional panels, mobile scroll-snap, content widths, color and typography remain. The first banner is a responsive priority image; other artwork is lazy. Promotions advance every six seconds and pause on hover, hidden tabs, focus and manual interaction; manual/focus pauses require explicit Resume. Native mobile swipe, arrows/dots and keyboard arrows remain; focus alignment is immediate to avoid a pending smooth-scroll race. Reduced-motion preference disables automatic rotation and animated transitions. Cards use small 180–240ms CSS transitions and restrained shadows. Cached homepage content renders directly before hydration; shared catalog loading cards use the established card dimensions, gutters and surfaces. No animation dependency added.
 
 ## Global storefront footer (2026-12-23)
 

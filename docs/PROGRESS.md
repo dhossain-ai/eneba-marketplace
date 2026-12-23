@@ -1,5 +1,11 @@
 # Progress — read first after AGENTS.md
 
+## Cached homepage render visibility refinement (2026-12-23)
+
+Initial application `6adc80d` passed CI [51431935515](https://github.com/dhossain-ai/eneba-marketplace/actions/runs/51431935515) and deployed READY as `dpl_AyE1sQ7cPj2TyHaHa9hccCeuZjt7`. The repeated production profile measured fresh mobile LCP 6.540s and 146,846 B of images (about 90% less transfer), no browser homepage API calls, and a priority image discovered at 874ms rather than 2772ms. Raw HTML/waterfall inspection found the remaining hero paint delayed by stored hidden Suspense segments.
+
+Refined the page to await its three concurrent public results before rendering the complete cached snapshot. The hero and product cards are now visible with JavaScript disabled, with no stored homepage skeletons hiding ready content. Shared structured skeletons are used for the catalog's actual live-loading state with matching responsive grid columns; card/hero design, ISR and private purchase boundaries remain unchanged. Production build passed; four-width interaction/SSR tests passed and the public cache update appeared after 32.147 seconds. Final catalog-loader regression passed at all four widths. Exact next action: commit/push this refinement, await CI/deployment and repeat the fixed production profile. No production content mutation or new service/dependency.
+
 ## Homepage performance and animation (2026-12-23)
 
 OpenAI Codex native `gpt-6.1-sol`, medium reasoning; continuing session `01a2a46d-5bb8-7470-b175-8697045e6a3b`, baseline `66138ab`. Owner authorized measurement, implementation, tests, commit/main push and deployment in one pass. Preserved the two older dirty archive documentation notes outside task commits.

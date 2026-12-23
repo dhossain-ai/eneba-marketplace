@@ -1,5 +1,9 @@
 # Testing and acceptance evidence
 
+## Critical homepage SSR visibility (2026-12-23)
+
+The initial production profile exposed a streamed-render paint delay despite much smaller images. The page now awaits concurrent public results before rendering its cached snapshot. A rebuilt production server passed a JavaScript-disabled browser assertion that the hero and product cards are visible before hydration, followed by the four-width rotation/pause/swipe/reduced-motion/fallback suite. Public cache propagation remained about 32 seconds. Catalog loading now reuses the structured cards and matching 2/3/4-column grid; the final browser suite checks the loading-to-empty transition. See PERFORMANCE for the initial-deployment diagnostic and final production measurement.
+
 ## Homepage performance and motion acceptance (2026-12-23)
 
 Final production frontend build (including lint/type validation) passed with an isolated loopback API; explicit lint/typecheck and 13 Node tests passed. `homepage-acceptance.cjs` passed 320/390/768/1440: SSR public content, first-image preload/high priority, responsive Cloudinary srcsets, lazy remaining images, automatic advance, hover/focus/manual/hidden-tab pauses, explicit resume, keyboard arrows, 390px touch swipe, reduced motion, fallback artwork and no overflow. A focus-alignment race found during the final run was corrected by immediate focus selection; the rebuilt final suite passed. Synthetic-error and serialized-HTML assertions were corrected to match Next's absolute image URLs and text-node comment separators; these were test assumptions, not product defects.

@@ -5,9 +5,3 @@ export function ProductSkeletons({ label }: { label: string }) {
     </div>)}
   </div>;
 }
-
-export function PromotionSkeleton() {
-  return <div className="promotion-skeleton" role="status" aria-label="Loading promotions">
-    <div className="promo-strip" aria-hidden="true"><div /><div /></div><div className="skeleton-controls" aria-hidden="true" />
-  </div>;
-}

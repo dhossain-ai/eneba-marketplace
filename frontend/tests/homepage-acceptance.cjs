@@ -11,6 +11,12 @@ async function run() {
   fs.mkdirSync(".cache/homepage-evidence", { recursive: true });
   const browser = await chromium.launch({ executablePath: process.env.QA_BROWSER, headless: true });
   try {
+    const noScript = await browser.newContext({ javaScriptEnabled: false });
+    const staticPage = await noScript.newPage();
+    await staticPage.goto(site);
+    assert.equal(await staticPage.locator(".promo-panel").first().isVisible(), true, "Cached hero must not depend on a hidden streamed segment or hydration");
+    assert.equal(await staticPage.locator(".product-card").first().isVisible(), true);
+    await noScript.close();
     for (const width of [320, 390, 768, 1440]) {
       const context = await browser.newContext({ viewport: { width, height: 900 }, hasTouch: width < 901 });
       const page = await context.newPage();
@@ -100,6 +106,15 @@ async function run() {
       await page.locator(".product-card img").first().evaluate(img => img.dispatchEvent(new Event("error")));
       await page.locator('.product-card img[src$="/covers/catalog-demo.svg"]').first().waitFor();
       await page.screenshot({ path: `.cache/homepage-evidence/home-${width}.png`, fullPage: true });
+      await page.route("**/api/v1/products?**", async route => {
+        await sleep(600);
+        return route.fulfill({ json: { data: [], meta: { total: 0 } } });
+      });
+      await page.goto(site + "/products");
+      await page.getByRole("status", { name: "Loading products", exact: true }).waitFor();
+      assert.equal(await page.locator(".skeleton-grid").evaluate(el => getComputedStyle(el).gridTemplateColumns.split(/\s+/).length), width > 900 ? 4 : width > 700 ? 3 : 2);
+      await page.getByText("There are no products available right now.", { exact: true }).waitFor();
+      assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
       assert.deepEqual(errors, []);
       console.log(`PASS ${width}: SSR, priority/lazy images, autoplay, manual/focus/reduced motion, fallback, layout`);
       await context.close();
