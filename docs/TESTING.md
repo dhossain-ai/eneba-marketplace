@@ -1,5 +1,11 @@
 # Testing and acceptance evidence
 
+## Final deployed performance verification (2026-12-23)
+
+Application `dc048bb` passed [CI 51434415517](https://github.com/dhossain-ai/eneba-marketplace/actions/runs/51434415517), including 13 Node tests, frontend lint/typecheck/build and Go vet/tests. Database-dependent suites were not provisioned for this frontend change. Production alias metadata matched READY `dpl_58t64NZTioRMAvSGicGDjju2LuDz`. The exact baseline lab profile was repeated: mobile fresh/repeat LCP 2.832s/0.508s and desktop 0.696s/0.304s; fresh image transfer 147,017 B / 237,891 B. See PERFORMANCE for baseline, raw evidence, initial streaming diagnosis and limitations.
+
+Rebuilt local full-snapshot acceptance passed JavaScript-disabled hero/cards, all four viewport interaction cases, responsive catalog loading/empty grids and 32.117-second public-cache propagation. Actual production Chromium passed 390/768/1440 with decoded real images, no client homepage API calls, priority/lazy transforms, auto/manual/reduced-motion, actual product seller offers, one shared footer and no customer chrome on admin. Guest orders returned 401/no-store. Desktop screenshots visually reviewed. No real sign-in, checkout, admin/content/data mutation, physical devices, alternate browser engine or second final-homepage idle cycle. The release-documentation follow-up uses identical application code.
+
 ## Critical homepage SSR visibility (2026-12-23)
 
 The initial production profile exposed a streamed-render paint delay despite much smaller images. The page now awaits concurrent public results before rendering its cached snapshot. A rebuilt production server passed a JavaScript-disabled browser assertion that the hero and product cards are visible before hydration, followed by the four-width rotation/pause/swipe/reduced-motion/fallback suite. Public cache propagation remained about 32 seconds. Catalog loading now reuses the structured cards and matching 2/3/4-column grid; the final browser suite checks the loading-to-empty transition. See PERFORMANCE for the initial-deployment diagnostic and final production measurement.

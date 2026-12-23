@@ -1,5 +1,22 @@
 # Homepage performance and motion
 
+## Final production comparison
+
+Application `dc048bb88ddb6d3e79e03ec7db1e8f8baaee7cbc`; [CI 51434415517](https://github.com/dhossain-ai/eneba-marketplace/actions/runs/51434415517) passed every job. Production alias readback resolved READY `dpl_58t64NZTioRMAvSGicGDjju2LuDz` at the matching commit. The same read-only lab script/profile produced:
+
+| Visit | Before LCP | After LCP | Before image transfer | After image transfer |
+|---|---:|---:|---:|---:|
+| Mobile, fresh browser cache | 7.428s | 2.832s | 1,501,055 B | 147,017 B |
+| Mobile, repeat | 0.824s | 0.508s | 0 B | 0 B |
+| Desktop, fresh browser cache | 0.904s | 0.696s | 1,713,648 B | 237,891 B |
+| Desktop, repeat | 0.664s | 0.304s | 840 B | 953 B |
+
+Fresh mobile image transfer fell 90.2%, desktop 86.1%. Mobile hero discovery moved from 2,772ms to 692ms (desktop: 814ms to 153ms). The delivered hero was about 14.6 KB at 640px on mobile and 43.5 KB at 1280px on desktop, with automatic JPEG XL negotiation (`image/jxl`) in this Chromium build. The explicit WebP-capable probe separately received WebP. Exact format and byte count depend on browser/source/derived-asset cache. Final browser homepage API requests: zero on all four visits; data is already in public HTML. Warm-repeat image byte differences under 1 KB are header/revalidation noise, not meaningful payload savings or regression.
+
+These are paired lab samples, not repeated-run statistics or field CWV. Existing CDN-derived variants were warm in the final run; first-time Cloudinary transformations can add latency. General network/CPU variance still applies. The free Render service itself was not made faster and can still sleep; the existing cached homepage avoids waiting for it while public revalidation proceeds. A second 16-minute idle test of the final homepage was not run. Cached prices/stock remain informational.
+
+Live Chromium acceptance passed 390/768/1440, with actual catalog data and decoded artwork, priority/lazy responsive images, auto/manual/reduced-motion behavior, product seller offers, one shared footer and unchanged admin separation. Critical public content also remained visible with JavaScript disabled. Guest production orders still returned 401 with `Cache-Control: no-store`. Desktop screenshots were visually reviewed; no sign-in, purchase, admin edit, database update or external subscription occurred. Private final results: `.cache/performance-after.json` and `.cache/homepage-evidence/live-*`. A documentation-only follow-up uses the identical application code through the same CI pipeline.
+
 ## Measurement method (2026-12-23)
 
 Read-only Chromium lab visits to the actual production site, using `frontend/tests/homepage-performance.cjs` and an external Playwright Core installation. Each viewport uses a fresh browser context for visit 0 and the same context for the warm repeat. Mobile: 390×900 CSS pixels, DPR 1, fixed 150 ms network latency, 1.6 Mbps download and 4× CPU slowdown. Desktop: 1440×900, DPR 1, unthrottled local connection/CPU. LCP candidates and the CDP network waterfall are recorded through eight seconds after the first product appears, without scrolling or input. This is a small lab sample, not field Core Web Vitals or a guarantee for every device/connection.

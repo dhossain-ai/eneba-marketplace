@@ -1,5 +1,11 @@
 # Deployment and submission
 
+## Homepage performance release (2026-12-23)
+
+Application `dc048bb88ddb6d3e79e03ec7db1e8f8baaee7cbc` is live on [KeyDistrict](https://keydistrict.vercel.app). [CI 51434415517](https://github.com/dhossain-ai/eneba-marketplace/actions/runs/51434415517) passed all jobs; production alias readback verified READY deployment `dpl_58t64NZTioRMAvSGicGDjju2LuDz` at that SHA. The existing CI remained the sole frontend deployment path. Backend source, service/hosting settings, environment values and database content were unchanged; no Render deployment or migration was needed.
+
+Fresh mobile lab LCP improved 7.428s → 2.832s with 90.2% less image transfer; desktop 0.904s → 0.696s with 86.1% less. Live three-width images/motion/product/footer/admin and no-JavaScript critical-content checks passed; guest orders retain 401/no-store. Public homepage ISR is 30 seconds; live/private operations remain outside it. Free-tier cold starts remain a limitation. PERFORMANCE contains full before/after methodology and caveats. The following documentation-only commit uses identical application code and the normal pipeline; verify its current-main deployment at handoff.
+
 ## Global footer release (2026-12-23)
 
 Application `0bbd871675047696be0c9da9b7f7af52eb1988ad` is live on [KeyDistrict](https://keydistrict.vercel.app). Main CI [51424215599](https://github.com/dhossain-ai/eneba-marketplace/actions/runs/51424215599) passed frontend/backend checks and its sole existing Vercel deploy job. Production alias readback resolved READY deployment `dpl_5g7v2GYXE7kD3FWk1YFJw5eSp8po` with matching `githubCommitSha`. No backend changes, DB migrations, secrets, service configuration or additional deployment triggers.
