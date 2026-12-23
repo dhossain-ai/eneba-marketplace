@@ -1,0 +1,5 @@
+Payment logos: https://github.com/payrexx/payment-logos/tree/a8ad14c28ead3fffb264c4d3a19cb3ddb410d6b1
+Source files: assets/card-icons/card_visa.svg, card_mastercard.svg, card_paypal.svg, card_apple-pay.svg, card_google-pay.svg (unmodified).
+Collection license: CC0-1.0; underlying brand trademarks remain with their owners.
+Display is illustrative only; no payment-provider relationship is claimed.
+American Express: https://github.com/simple-icons/simple-icons/blob/8bfa5320cbdd23ae5160ec5bb74e8464d1f48480/icons/americanexpress.svg (unmodified, CC0-1.0; see SOCIAL-LICENSE.txt).

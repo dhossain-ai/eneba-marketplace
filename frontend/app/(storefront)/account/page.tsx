@@ -2,10 +2,10 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
-import { AuthForm } from "../auth-form";
-import { safeReturnPath } from "../account-navigation";
-import { supabase, useCart } from "../cart-store";
-import { euros } from "../components";
+import { AuthForm } from "../../auth-form";
+import { safeReturnPath } from "../../account-navigation";
+import { supabase, useCart } from "../../cart-store";
+import { euros } from "../../components";
 
 type Order = { order_id: string; created_at: string; status: string; total_cents: number };
 function Overview() {

@@ -1,5 +1,5 @@
 "use client";
-import { purchaseAttempt, restoreAttempt, type Attempt } from "../checkout";
+import { purchaseAttempt, restoreAttempt, type Attempt } from "../../checkout";
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import {
@@ -7,9 +7,9 @@ import {
   useCart,
   type Offer,
   type Item,
-} from "../cart-store";
-import { subtotal, guestResolutionReady } from "../cart-logic";
-import { euros, ProductArtwork, type Product } from "../components";
+} from "../../cart-store";
+import { subtotal, guestResolutionReady } from "../../cart-logic";
+import { euros, ProductArtwork, type Product } from "../../components";
 type GuestLine = {
   item: Item;
   product: Product | null;

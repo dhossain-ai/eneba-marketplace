@@ -1,5 +1,11 @@
 # Architecture — boundaries and stack
 
+## Customer layout (2026-12-23)
+
+`frontend/app/(storefront)/layout.tsx` owns the customer header, content region and single reusable `StorefrontFooter`. All customer pages, including future routes, must live beneath `(storefront)` to inherit this shell automatically; route groups do not change public URLs. Shared cart/auth providers remain in the root layout. `/admin` stays outside the group and keeps its existing dashboard. The customer shell uses a minimum viewport height and a growing content region; the footer stays in normal flow without overlapping short or long pages.
+
+Informational footer destinations are statically generated from `(storefront)/info/content.ts`, with unknown slugs returning 404. Marketplace/account links reuse existing public routes and query filters; Best sellers targets the existing homepage section. Newsletter simulation is browser-only native email validation and a live status message, with no endpoint, persistence or provider integration.
+
 Cloudinary media update (owner approved 2026-12-21): Go validates administrator uploads and authenticates server-to-server. Supabase remains responsible for PostgreSQL and Auth. Cloudinary supersedes the earlier Supabase Storage artwork target below. Existing product/banner URL fields store public delivery URLs; logos, icons, fallbacks and existing local artwork remain local. See MEDIA.
 
 Approved stack: Next.js (React/TypeScript), Tailwind + customized shadcn/ui; Go REST JSON modular monolith, Supabase PostgreSQL/Auth/Storage, Vercel frontend, Render backend, GitHub monorepo. No Next.js business API as a substitute for Go. Hosting choices are targets; availability and quotas must be verified before depending on them.

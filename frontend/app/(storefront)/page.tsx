@@ -2,8 +2,8 @@
 import {useEffect,useState} from "react";
 
 import Link from "next/link";
-import {ProductCard,type Banner,type Product} from "./components";
-import {Promotions} from "./promotions";
+import {ProductCard,type Banner,type Product} from "../components";
+import {Promotions} from "../promotions";
 const api=process.env.NEXT_PUBLIC_API_BASE_URL!;
 
 type State<T>={loading:boolean;data:T[];error:boolean};
@@ -15,5 +15,5 @@ return <>
 <main className="shell home-page">
 <h1 className="sr-only">KeyDistrict marketplace</h1>
 <section aria-label="Featured promotions" className="hero-section">{banners.loading?<div className="banner-skeleton" role="status">Loading promotions…</div>:banners.error?<p className="status-box" role="alert">Promotions are unavailable right now.</p>:banners.data.length?<Promotions banners={banners.data}/>:<p className="status-box">No promotions are available right now.</p>}</section>
-<section className="market-section"><div className="section-heading"><h2>Best sellers</h2><Link href="/products">Explore all →</Link></div><Products state={best} label="Best sellers"/></section>
-<section className="market-section"><div className="section-heading"><h2>Deals worth discovering</h2><Link href="/products?deals=true">Explore all →</Link></div><Products state={deals} label="Deals"/></section></main><footer><div className="shell"><strong>KEYDISTRICT</strong><span>Fictional marketplace demo · Prices in EUR</span></div></footer></>}
+<section className="market-section"><div className="section-heading"><h2 id="best-sellers">Best sellers</h2><Link href="/products">Explore all →</Link></div><Products state={best} label="Best sellers"/></section>
+<section className="market-section"><div className="section-heading"><h2>Deals worth discovering</h2><Link href="/products?deals=true">Explore all →</Link></div><Products state={deals} label="Deals"/></section></main></>}

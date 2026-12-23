@@ -1,5 +1,11 @@
 # Testing and acceptance evidence
 
+## Global footer acceptance (2026-12-23)
+
+Local production build and final lint/typecheck passed; all 10 Node tests passed. Initial typecheck saw old ignored Next route types after the customer route-group move; `npm run build` regenerated them and the subsequent `npm run typecheck` passed. Backend `go vet ./...` and `go test ./...` passed without fresh database integration variables; backend code was unchanged.
+
+From repository root, run `frontend/tests/footer-acceptance.cjs` with `NODE_PATH` pointing to an external `playwright-core` installation, `QA_BROWSER` to Chromium and optionally `QA_SITE` (default loopback `http://localhost:3220`). Start the rebuilt frontend with `npm run start -- --port 3220`. The test refuses non-loopback hosts and intercepts API/auth with synthetic responses. It passed at 320, 390, 768 and 1440px: one header/footer across home/catalog/product/cart/account/order routes, short-page placement, no content overlap or horizontal overflow, every internal footer URL returning 200, twelve substantive info pages, unknown-slug 404, all eleven local logos decoded, demo disclosures, no unrelated external accounts, required/type email validation, Enter and button submission, repeated simulation without non-GET requests, keyboard focus and no storefront chrome on admin. Screenshots `.cache/footer-evidence` are private; desktop and mobile captures visually reviewed. No real purchase, account mutation, newsletter service, physical device or alternate browser-engine testing.
+
 ## Cloudinary final production acceptance (2026-12-21)
 
 [Main CI 50851493423](https://github.com/dhossain-ai/eneba-marketplace/actions/runs/50851493423) on `96a3538` passed frontend/backend/deployment jobs. Render and Vercel reported that application commit live/READY; health and entry-page checks passed. Applied/verified 16 image references, checked all original hashes, verified all other target-row fields against backup and retained all 27 local image paths (HTTP 200).

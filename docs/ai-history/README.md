@@ -1,5 +1,9 @@
 # AI history — Eneba submission evidence
 
+## Global footer session (2026-12-23)
+
+OpenAI Codex native model `gpt-6.1-sol`, medium reasoning, session `01a2a46d-5bb8-7470-b175-8697045e6a3b`: owner authorized global footer implementation, meaningful information pages, testing, commit/push and deployment. Private original raw JSONL and verbatim visible user/assistant Markdown are captured as `2026-12-23-footer-raw.jsonl` and `2026-12-23-footer-messages.md` under `C:/Users/mdsha/Documents/KeyDistrict-AI-History`. Tools remain in the private raw export. Active snapshots require a final refresh after the closing response; capture status is recorded separately. Review complete coverage and sensitive material before sharing. Previous unresolved standalone conversations remain unresolved. The 2026-12-21 submission ZIP is a historical package and does not yet include this new session. Deploy-to-vercel skill was consulted; the existing main CI path remains authoritative.
+
 Eneba requires full agent conversation history (both prompts and responses), as Markdown or a conversation link. Progress/decisions/task summaries are deliberately separate and NOT a substitute. Include planning, product/design discussion, implementation, troubleshooting, review and AI-assisted testing across all providers/models used for this assignment. Keep visible tool/command results where export provides them; do not fabricate invisible reasoning or missing messages. Capture what the user and agent actually exchanged.
 
 ## Procedure

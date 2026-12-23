@@ -1,0 +1,4 @@
+Social icons: https://github.com/simple-icons/simple-icons/tree/8bfa5320cbdd23ae5160ec5bb74e8464d1f48480
+Source files: icons/facebook.svg, instagram.svg, x.svg, discord.svg, youtube.svg (unmodified).
+Collection license: CC0-1.0; underlying trademarks remain with their owners.
+Icons lead only to local demo community information, not external accounts.

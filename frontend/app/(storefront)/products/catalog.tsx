@@ -1,7 +1,7 @@
 "use client";
 import {useEffect,useRef,useState} from "react";
 import {useSearchParams,useRouter} from "next/navigation";
-import {ProductCard,euros,type Product} from "../components";
+import {ProductCard,euros,type Product} from "../../components";
 const api=process.env.NEXT_PUBLIC_API_BASE_URL!;
 type Facet={slug:string;label:string};
 const keys=["kind","platform","region","min_price_cents","max_price_cents"];

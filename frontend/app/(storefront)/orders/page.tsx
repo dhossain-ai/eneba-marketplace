@@ -3,9 +3,9 @@
 import Link from "next/link";
 import { useParams } from "next/navigation";
 import { useEffect, useState } from "react";
-import { useCart } from "../cart-store";
-import { euros } from "../components";
-import { hasNextPage } from "../account-navigation";
+import { useCart } from "../../cart-store";
+import { euros } from "../../components";
+import { hasNextPage } from "../../account-navigation";
 
 type Summary = {
   order_id: string;

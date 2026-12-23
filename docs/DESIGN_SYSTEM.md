@@ -1,5 +1,11 @@
 # Design system — KeyDistrict
 
+## Global storefront footer (2026-12-23)
+
+The customer route-group layout renders one compact footer using existing purple/yellow tokens, typography and 1440px `.shell` gutters. Payment strip, five navigation columns, social information, an explicitly illustrative rating card and local newsletter simulation lead to branding, English/EUR and legal/demo notices. Navigation becomes two columns on mobile; community/rating/newsletter stack without horizontal scrolling. Native focus styles, labels, status announcements and local SVG alt text support keyboard and assistive use. The locale is an indicator, not an interactive control. Social icons lead to anchored local community information; there are no unrelated external accounts.
+
+Unmodified payment SVGs come from the CC0 Payrexx payment-logos collection, with American Express and social SVGs from CC0 Simple Icons. Pinned upstream revisions and licenses are in `frontend/public/brands/*-SOURCE.txt` and `*-LICENSE.txt`. Underlying trademarks remain with their owners. No payment processing, Trustpilot endorsement, real customer rating, newsletter delivery or official social presence is claimed.
+
 Media selector refinement: shared responsive native modal for upload/drop, HTTPS import and library selection, using current purple/yellow controls. Fixed header/footer keep Close/Cancel/Use image available while the body scrolls. Library uses four columns on desktop and two below 600px. Native modal focus containment plus explicit post-close focus restoration supports keyboard use; transfer and error states are announced. Parent forms preview the selected image and offer replacement/reference removal. Offers, inventory and admin orders show small inherited thumbnails with a local fallback. No additional image upload occurs for these views.
 
 Cloudinary admin controls (2026-12-21): product/banner editors reuse the current purple panels, yellow Save actions, focus and error styles. The image field includes a responsive preview, labeled raster file input, transfer progress, processing status and announced success/error. Save remains disabled during upload; publication requires the existing Save action. Product previews retain portrait proportions; banners use a wider frame. Existing local references remain editable. See MEDIA.

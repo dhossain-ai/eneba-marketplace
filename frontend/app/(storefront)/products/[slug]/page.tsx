@@ -2,8 +2,8 @@
 import Link from "next/link";
 import {useParams} from "next/navigation";
 import {useEffect,useState} from "react";
-import {api,useCart,type Offer} from "../../cart-store";
-import {ProductArtwork,PriceDisplay,euros,type Product} from "../../components";
+import {api,useCart,type Offer} from "../../../cart-store";
+import {ProductArtwork,PriceDisplay,euros,type Product} from "../../../components";
 export default function Detail(){const {add,guest,lines,session}=useCart();const {slug}=useParams<{slug:string}>();const [product,setProduct]=useState<(Product&{description:string})|null>(null),[offers,setOffers]=useState<Offer[]>([]),[status,setStatus]=useState("Loading…"),[added,setAdded]=useState(""),[selected,setSelected]=useState(""),[quantity,setQuantity]=useState(1),[busy,setBusy]=useState(false);
  useEffect(()=>{const c=new AbortController();Promise.all([fetch(`${api}/api/v1/products/${encodeURIComponent(slug)}`,{signal:c.signal}),fetch(`${api}/api/v1/products/${encodeURIComponent(slug)}/offers`,{signal:c.signal})]).then(async([p,o])=>{if(p.status===404){setStatus("Product not found.");return}if(!p.ok||!o.ok)throw Error();const list:Offer[]=(await o.json()).data;setProduct((await p.json()).data);setOffers(list);setSelected(list.find(x=>x.available_quantity>0)?.id??"");setStatus("")}).catch(()=>{if(!c.signal.aborted)setStatus("Product details are unavailable. Please try again.")});return()=>c.abort()},[slug]);
  const offer=offers.find(o=>o.id===selected),existing=offer?(session?lines.find(l=>l.offer_id===offer.id)?.quantity:guest.find(i=>i.offerId===offer.id)?.quantity)??0:0,remaining=offer?Math.max(0,Math.min(99,offer.available_quantity)-existing):0;
